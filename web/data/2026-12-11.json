@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-11",
+  "sample": true,
+  "summary": "예시 데이터예요. 첫 실제 브리핑부터 진짜 분석 결과로 바뀌어요.",
+  "market": {
+    "buffett_indicator_pct": 95.0,
+    "zone": "적정",
+    "source": "예시 값",
+    "basis": "예시"
+  },
+  "events": [
+    {
+      "date": "2026-12-16",
+      "stock": "전체 시장",
+      "event": "미국 FOMC 금리 결정",
+      "impact": "금리 방향에 따라 반도체주 변동성 확대",
+      "source": "예시"
+    },
+    {
+      "date": "2026-12-18",
+      "stock": "SK하이닉스",
+      "event": "신제품 설명회",
+      "impact": "HBM 수요 기대감 반영 가능",
+      "source": "예시"
+    },
+    {
+      "date": "미정",
+      "stock": "삼성전기",
+      "event": "주요 고객사 신제품 공개",
+      "impact": "부품 수주 기대",
+      "source": "예시"
+    }
+  ],
+  "stocks": [
+    {
+      "code": "005930",
+      "name": "삼성전자",
+      "close": 70000,
+      "change_pct": 1.2,
+      "foreign_last": -350000,
+      "foreign_prev": 120000,
+      "category": "일반",
+      "roe": 9.5,
+      "per": 13.2,
+      "pbr": 1.2
+    },
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "close": 180000,
+      "change_pct": -2.4,
+      "foreign_last": 80000,
+      "foreign_prev": -40000,
+      "category": "변동성 큼",
+      "roe": 18.1,
+      "per": 9.8,
+      "pbr": 1.9
+    },
+    {
+      "code": "009150",
+      "name": "삼성전기",
+      "close": 150000,
+      "change_pct": 3.1,
+      "foreign_last": 25000,
+      "foreign_prev": 10000,
+      "category": "변동성 큼",
+      "roe": 8.7,
+      "per": 21.4,
+      "pbr": 1.6
+    }
+  ],
+  "picks": [
+    {
+      "bucket": "단기",
+      "code": "009150",
+      "name": "삼성전기",
+      "score": null,
+      "conclusion": "5일선 위에서 종가 마감, 추세선 상단 돌파 시도",
+      "reasons": [
+        "5일선 종가 기준 상향 돌파",
+        "200일선 위 유지",
+        "외국인 이틀 연속 순매수"
+      ],
+      "rebuttal": [
+        "단기 급등 후 되돌림 가능성",
+        "이벤트 일정 미정"
+      ],
+      "ideas": [
+        "분할 진입"
+      ],
+      "answer": "진입은 분할로, 5일선 이탈 시 정리",
+      "entry": "148,000원 부근",
+      "exit": "5일선 종가 이탈 시"
+    },
+    {
+      "bucket": "장기",
+      "code": "005930",
+      "name": "삼성전자",
+      "score": 7,
+      "conclusion": "버핏 기준 대부분 충족, 분할 매수 관점",
+      "reasons": [
+        "PBR 1.5배 이하",
+        "꾸준한 이익",
+        "낮은 부채비율"
+      ],
+      "rebuttal": [
+        "ROE 15% 미달",
+        "외국인 순매도 전환"
+      ],
+      "ideas": [
+        "3회 분할 매수"
+      ],
+      "answer": "ROE 미달은 감점했지만 안전마진이 커서 7점 유지",
+      "entry": "",
+      "exit": ""
+    }
+  ],
+  "excluded": [
+    {
+      "name": "SK하이닉스",
+      "reason": "PBR 1.9배로 선호 기준 초과, 단기 차트 신호 없음"
+    }
+  ],
+  "themes": [
+    {
+      "theme": "바이오 (예시)",
+      "trigger": "주요 신약 임상 결과 발표 예정",
+      "date": "2026-12-17",
+      "source": "예시",
+      "stocks": [
+        {
+          "name": "예시바이오A",
+          "code": "000000"
+        },
+        {
+          "name": "예시바이오B",
+          "code": "000000"
+        },
+        {
+          "name": "예시바이오C",
+          "code": "000000"
+        }
+      ]
+    }
+  ]
+}
