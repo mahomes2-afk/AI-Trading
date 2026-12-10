@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 투자위원회 · 아침 브리핑</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235b8def'/><path d='M7 22l6-7 5 4 7-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 22l6-7 5 4 7-9" /></svg></span>
+      <span class="brand-text">AI 투자위원회</span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#market">시장 온도</a>
+      <a href="#events">이벤트</a>
+      <a href="#compare">전날 비교</a>
+      <a href="#themes">테마</a>
+      <a href="#picks">오늘의 추천</a>
+      <a href="#team">위원회 소개</a>
+    </nav>
+    <label class="date-pick">
+      <span class="sr-only">브리핑 날짜</span>
+      <select id="date-select" aria-label="브리핑 날짜 선택"></select>
+    </label>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">MORNING BRIEFING</p>
+        <h1>오늘의 아침 브리핑</h1>
+        <p class="hero-date" id="hero-date">불러오는 중…</p>
+        <p class="hero-summary" id="hero-summary"></p>
+        <div class="hero-stats">
+          <div class="stat stat-short"><span class="stat-label">단기투자 추천</span><span class="stat-value" id="stat-short">–</span></div>
+          <div class="stat stat-long"><span class="stat-label">장기투자 추천</span><span class="stat-value" id="stat-long">–</span></div>
+          <div class="stat stat-event"><span class="stat-label">다가올 이벤트</span><span class="stat-value" id="stat-events">–</span></div>
+        </div>
+      </div>
+      <div class="card card-market" id="market">
+        <h2>시장 온도 <small>버핏 지수</small></h2>
+        <p class="muted">주식시장 시가총액 ÷ GDP</p>
+        <div class="bi-row"><span class="bi-value" id="bi-value">–</span><span class="zone" id="bi-zone"></span></div>
+        <div class="gauge" role="img" id="gauge" aria-label="버핏 지수 위치"><span class="gauge-dot" id="gauge-dot"></span></div>
+        <div class="gauge-labels"><span>60%</span><span>80% 저평가</span><span>100% 적정</span><span>120%</span></div>
+        <p class="muted small">출처: <span id="bi-source">–</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="notice" id="sample-notice" hidden>지금 보이는 숫자는 화면 모양을 보여주기 위한 <b>예시 데이터</b>예요. 투자 판단에 쓰지 마세요.</div>
+
+    <ol class="flow" aria-label="위원회가 일하는 순서">
+      <li class="f1">종목 찾기</li><li class="f2">실적</li><li class="f3">뉴스·공시</li><li class="f4">리스크팀 반박</li><li class="f5">운용부 최종 결정</li>
+    </ol>
+
+    <section class="card card-events" id="events">
+      <div class="section-head"><h2>이벤트 알림</h2><p class="muted">주가를 크게 흔들 수 있는 다가올 일정</p></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>날짜</th><th>종목</th><th>이벤트</th><th>예상 영향</th><th>출처</th></tr></thead>
+        <tbody id="events-body"></tbody>
+      </table></div>
+    </section>
+
+    <section class="card card-compare" id="compare">
+      <div class="section-head"><h2>전날 비교</h2><p class="muted">전일 종가와 외국인 순매수(+)·순매도(−)를 그 전날과 비교해요. <span class="up">빨강</span>은 상승, <span class="down">파랑</span>은 하락.</p></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>종목</th><th class="num">전일 종가</th><th class="num">등락률</th><th class="num">외국인 (전일)</th><th class="num">외국인 (그 전날)</th><th class="num">ROE</th><th class="num">PER</th><th class="num">PBR</th><th>변동성</th></tr></thead>
+        <tbody id="stocks-body"></tbody>
+      </table></div>
+      <p class="muted small">버핏 기준: ROE 15% 이상 · PER 15배 이하 · PBR 1.5배 이하 선호(3배 이상 회피). 기준을 통과한 값은 초록색이에요.</p>
+    </section>
+
+    <section class="card card-theme" id="themes">
+      <div class="section-head"><h2>오늘의 테마</h2><p class="muted">뉴스·공시팀이 다가올 이벤트에서 찾은 테마와, 종목 찾기 팀이 고른 관련 종목(테마당 최대 3개)</p></div>
+      <div class="theme-list" id="theme-list"></div>
+    </section>
+
+    <section id="picks" class="picks-grid">
+      <div class="card card-short">
+        <div class="section-head"><h2>단기투자 종목</h2><p class="muted">변동성과 차트(5일선 종가 기준, 200일선, 추세선)로 판단</p></div>
+        <div class="pick-list" id="short-list"></div>
+      </div>
+      <div class="card card-long">
+        <div class="section-head"><h2>장기투자 종목</h2><p class="muted">운용부가 버핏 원칙으로 7점 이상 준 종목</p></div>
+        <div class="pick-list" id="long-list"></div>
+      </div>
+    </section>
+
+    <section class="card card-excluded" id="excluded-wrap">
+      <div class="section-head"><h2>추천에서 빠진 종목</h2></div>
+      <ul class="plain" id="excluded-list"></ul>
+    </section>
+
+    <section class="card card-team" id="team">
+      <div class="section-head"><h2>위원회 소개</h2><p class="muted">AI 팀들이 역할을 나눠 분석하고, 마지막에 운용부가 결정해요.</p></div>
+      <div class="team-grid">
+        <div class="team t1"><h3>종목 찾기 팀</h3><p>관심 종목을 단기·장기 후보로 나누고, 전날 종가와 외국인 매매를 비교해요.</p></div>
+        <div class="team t2"><h3>실적팀</h3><p>DART 재무제표로 매출, 이익, ROE, 부채비율을 계산해요.</p></div>
+        <div class="team t3"><h3>뉴스·공시팀</h3><p>공신력 있는 언론사와 DART 공시만 읽고, 다가올 이벤트를 따로 정리해요.</p></div>
+        <div class="team t4"><h3>리스크팀</h3><p>추천을 일부러 반박하고, 위험을 줄일 대안 아이디어를 내요.</p></div>
+        <div class="team t5"><h3>운용부</h3><p>워렌 버핏의 원칙으로 리스크팀 반박까지 검토하고 최종 결정해요.</p></div>
+        <div class="team t6"><h3>차트 분석팀</h3><p>5일선, 200일선, 추세선으로 단기 매매 시점을 참고용으로 알려줘요.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>이 사이트의 내용은 AI가 공개 자료로 정리한 <b>참고용 분석</b>이며 투자 권유가 아니에요. 자동 주문은 하지 않으며, 투자 결정과 책임은 본인에게 있어요.</p>
+    <p class="muted small">데이터 출처: 금융감독원 DART, 공신력 있는 언론사, 공개 시세 정보</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
