@@ -14,7 +14,7 @@
 
 ## AI 팀 구성
 
-팀 목록과 역할은 `src/ai_trading/teams/registry.py`, 버핏 원칙 AI의 심사 기준은 [`docs/buffett_principles.md`](docs/buffett_principles.md), 차트 분석팀 기준은 [`docs/chart_strategy.md`](docs/chart_strategy.md), 믿을 수 있는 언론사 목록은 `src/ai_trading/data/news_sources.py`에 있어요.
+팀 목록과 역할은 `src/ai_trading/teams/registry.py`, 버핏 원칙 AI의 심사 기준은 [`docs/buffett_principles.md`](docs/buffett_principles.md), 차트 분석팀 기준은 [`docs/chart_strategy.md`](docs/chart_strategy.md), 아침 브리핑 구성은 [`docs/morning_briefing.md`](docs/morning_briefing.md), 믿을 수 있는 언론사 목록은 `src/ai_trading/data/news_sources.py`에 있어요.
 
 ## 내 컴퓨터(Windows)에서 실행하기
 
