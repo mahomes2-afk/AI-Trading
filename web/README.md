@@ -5,6 +5,12 @@
 - `index.html`, `style.css`, `app.js`: 화면
 - `data/YYYY-MM-DD.json`: 날짜별 브리핑 데이터
 - `data/index.json`: 날짜 목록과 최신 날짜 (`latest`)
+- `data/stock_list.json`: 종목 검색용 상장사 목록 (DART 고유번호 파일에서 만듦, `scripts/build_stock_list.py`)
+
+## 관심 종목과 뉴스 요약
+- 관심 종목 탭에서 검색해 ☆를 누르면 **그 기기(브라우저)에** 저장돼요.
+- "AI팀에 분석 요청"을 누르면 GitHub 이슈가 열려요. **Submit new issue**를 누르면 다음 아침 브리핑에서 `config/watchlist.txt`에 추가되고, 그때부터 모든 기기에서 보이고 분석돼요.
+- 차트 그림은 네이버 증권의 공개 일봉 차트 이미지를 보여줘요. 크게 보려면 트레이딩뷰 링크를 눌러요.
 
 ## 무료로 인터넷에 올리기 (Vercel)
 

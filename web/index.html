@@ -21,6 +21,8 @@
       <a href="#compare">전날 비교</a>
       <a href="#themes">테마</a>
       <a href="#picks">오늘의 추천</a>
+      <a href="#watch">관심 종목</a>
+      <a href="#news">뉴스 요약</a>
       <a href="#team">위원회 소개</a>
     </nav>
     <label class="date-pick">
@@ -76,7 +78,7 @@
         <thead><tr><th>종목</th><th class="num">전일 종가</th><th class="num">등락률</th><th class="num">외국인 (전일)</th><th class="num">외국인 (그 전날)</th><th class="num">ROE</th><th class="num">PER</th><th class="num">PBR</th><th>변동성</th></tr></thead>
         <tbody id="stocks-body"></tbody>
       </table></div>
-      <p class="muted small">버핏 기준: ROE 15% 이상 · PER 15배 이하 · PBR 1.5배 이하 선호(3배 이상 회피). 기준을 통과한 값은 초록색이에요.</p>
+      <p class="muted small">버핏 기준: ROE 15% 이상 · PER 15배 이하 · PBR 1.5~3배 선호(3배 이상 회피). 기준을 통과한 값은 초록색이에요.</p>
     </section>
 
     <section class="card card-theme" id="themes">
@@ -92,6 +94,26 @@
       <div class="card card-long">
         <div class="section-head"><h2>장기투자 종목</h2><p class="muted">운용부가 버핏 원칙으로 7점 이상 준 종목</p></div>
         <div class="pick-list" id="long-list"></div>
+      </div>
+    </section>
+
+    <section class="card card-watch" id="watch">
+      <div class="section-head"><h2>내 관심 종목</h2><p class="muted">종목을 검색해서 ☆를 누르면 즐겨찾기에 들어가요. 차트, 뉴스, AI팀이 토론해서 정한 진입 여부를 볼 수 있어요. (최대 10개)</p></div>
+      <div class="search">
+        <label class="sr-only" for="stock-search">종목 검색</label>
+        <input id="stock-search" type="search" placeholder="종목 이름이나 코드로 검색 (예: 삼성전자, 005930)" autocomplete="off">
+        <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+      </div>
+      <p class="muted small" id="watch-msg" role="status"></p>
+      <div class="watch-list" id="watch-list"></div>
+    </section>
+
+    <section class="card card-news" id="news">
+      <div class="section-head"><h2>뉴스 3줄 요약</h2><p class="muted">공신력 있는 언론사 기사만 골라 종목별로 3줄로 요약했어요. 출처를 누르면 원문으로 가요.</p></div>
+      <div class="news-grid">
+        <div class="news-col nc-vol"><h3>변동성 큰 종목</h3><div id="news-volatile"></div></div>
+        <div class="news-col nc-hot"><h3>핫한 종목</h3><div id="news-hot"></div></div>
+        <div class="news-col nc-watch"><h3>내 관심 종목</h3><div id="news-watch"></div></div>
       </div>
     </section>
 
