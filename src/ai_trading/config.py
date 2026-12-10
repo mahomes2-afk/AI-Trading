@@ -14,6 +14,7 @@ class Settings:
     kiwoom_app_key: str
     kiwoom_app_secret: str
     kiwoom_mode: str  # "mock"(모의투자) 또는 "real"(실전)
+    kiwoom_account_no: str
 
     @property
     def is_mock(self) -> bool:
@@ -31,4 +32,5 @@ def load_settings() -> Settings:
         kiwoom_app_key=os.getenv("KIWOOM_APP_KEY", "").strip(),
         kiwoom_app_secret=os.getenv("KIWOOM_APP_SECRET", "").strip(),
         kiwoom_mode=mode,
+        kiwoom_account_no=os.getenv("KIWOOM_ACCOUNT_NO", "").strip(),
     )
