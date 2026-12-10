@@ -35,7 +35,8 @@
 
   function metric(v, ok, suffix) {
     if (!isNum(v)) return td('–', 'num muted');
-    return td(v.toFixed(1) + suffix, 'num ' + (ok(v) ? 'pass' : 'fail'));
+    const r = ok(v);
+    return td(v.toFixed(1) + suffix, 'num ' + (typeof r === 'string' ? r : (r ? 'pass' : 'fail')));
   }
 
   function renderStocks(stocks) {
@@ -48,7 +49,7 @@
       [s.foreign_last, s.foreign_prev].forEach((v) => tr.append(td(isNum(v) ? signed(v) + '주' : '확인 못 함', 'num ' + tone(v))));
       tr.append(metric(s.roe, (v) => v >= 15, '%'));
       tr.append(metric(s.per, (v) => v <= 15, '배'));
-      tr.append(metric(s.pbr, (v) => v <= 1.5, '배'));
+      tr.append(metric(s.pbr, (v) => (v >= 3 ? 'fail' : v >= 1.5 ? 'pass' : 'muted'), '배'));
       const cat = el('td'); cat.append(el('span', 'tag' + (String(s.category).includes('변동') ? ' hot' : ''), s.category || '')); tr.append(cat);
       body.append(tr);
     });
