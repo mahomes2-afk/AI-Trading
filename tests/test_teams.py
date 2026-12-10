@@ -8,3 +8,4 @@ def test_all_planned_teams_exist():
 
 def test_get_team():
     assert get_team("buffett").stage == 2
+    assert get_team("risk").stage == 2

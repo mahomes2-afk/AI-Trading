@@ -3,7 +3,7 @@ name = "ai-trading"
 version = "0.1.0"
 description = "AI 팀이 국내 주식을 분석하고 추천하는 프로그램"
 requires-python = ">=3.10"
-dependencies = ["requests>=2.31", "python-dotenv>=1.0"]
+dependencies = ["requests>=2.31", "python-dotenv>=1.0", "anthropic>=2.19"]
 
 [build-system]
 requires = ["setuptools>=68"]
