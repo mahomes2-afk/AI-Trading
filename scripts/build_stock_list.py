@@ -47,11 +47,9 @@ def parse(zip_bytes: bytes) -> list[list[str]]:
 
 def main() -> None:
     stocks = parse(load_zip(sys.argv[1] if len(sys.argv) > 1 else None))
-    OUT.write_text(
-        json.dumps({"updated": date.today().isoformat(), "source": "금융감독원 DART", "stocks": stocks},
-                   ensure_ascii=False, separators=(",", ":")) + "\n",
-        encoding="utf-8",
-    )
+    rows = ",\n".join(json.dumps(r, ensure_ascii=False) for r in stocks)
+    head = json.dumps({"updated": date.today().isoformat(), "source": "금융감독원 DART"}, ensure_ascii=False)[:-1]
+    OUT.write_text(f'{head},"stocks":[\n{rows}\n]}}\n', encoding="utf-8")
     print(f"{len(stocks)}개 종목을 {OUT} 에 저장했어요.")
 
 
