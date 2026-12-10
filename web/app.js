@@ -123,7 +123,7 @@
     renderPicks(picks, '장기', 'long-list');
     renderThemes(d.themes || []);
     renderExcluded(d.excluded || []);
-    document.title = `AI 투자위원회 · ${d.date} 아침 브리핑`;
+    document.title = `Road To Omaha · ${d.date} 아침 브리핑`;
   }
 
   async function load(date) {
