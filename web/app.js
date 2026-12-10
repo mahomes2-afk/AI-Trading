@@ -107,6 +107,194 @@
     });
   }
 
+  // ---------- 관심 종목 ----------
+  const REPO = 'https://github.com/mahomes2-afk/AI-Trading';
+  const FAV_KEY = 'rto.favorites';
+  const MAX_FAV = 10;
+  const validCode = (c) => /^[0-9A-Z]{6}$/.test(String(c || ''));
+  let current = null;
+  let stockList = null;
+
+  function loadFavs() {
+    try { const v = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); return Array.isArray(v) ? v.filter((f) => f && validCode(f.code)) : []; }
+    catch (e) { return []; }
+  }
+  function saveFavs(list) { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (e) { /* 저장 공간 없음 */ } }
+  function syncedList() { return ((current && current.watchlist) || []).filter((w) => validCode(w.code)); }
+
+  // 화면에 보일 관심 종목 = AI팀이 분석 중인 종목 + 이 기기에서 즐겨찾기한 종목
+  function allFavs() {
+    const map = new Map();
+    syncedList().forEach((w) => map.set(w.code, { code: w.code, name: w.name, synced: true }));
+    loadFavs().forEach((f) => { if (!map.has(f.code)) map.set(f.code, { code: f.code, name: f.name, synced: false }); });
+    return [...map.values()];
+  }
+  const removedKey = 'rto.removed';
+  function removedSet() { try { return new Set(JSON.parse(localStorage.getItem(removedKey) || '[]')); } catch (e) { return new Set(); } }
+
+  function issueUrl(action, f) {
+    const title = `관심종목 ${action}: ${f.name} (${f.code})`;
+    const body = `Road To Omaha 사이트에서 보낸 요청이에요.\n\n- 요청: ${action}\n- 종목: ${f.name}\n- 코드: ${f.code}\n\n다음 아침 브리핑에서 처리돼요.`;
+    return `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function msg(text) { $('watch-msg').textContent = text || ''; }
+
+  function addFav(code, name) {
+    const favs = loadFavs();
+    const shown = allFavs().filter((f) => !removedSet().has(f.code));
+    if (shown.some((f) => f.code === code)) { msg(`${name}은(는) 이미 관심 종목에 있어요.`); return; }
+    if (shown.length >= MAX_FAV) { msg(`관심 종목은 최대 ${MAX_FAV}개까지예요. 하나를 빼고 추가해 주세요.`); return; }
+    favs.push({ code, name }); saveFavs(favs);
+    const rm = removedSet(); rm.delete(code); localStorage.setItem(removedKey, JSON.stringify([...rm]));
+    msg(`${name}을(를) 추가했어요. AI팀 분석을 받으려면 카드의 "AI팀에 분석 요청"을 눌러 주세요.`);
+    renderWatch(); renderNews();
+  }
+  function removeFav(f) {
+    saveFavs(loadFavs().filter((x) => x.code !== f.code));
+    if (f.synced) { const rm = removedSet(); rm.add(f.code); localStorage.setItem(removedKey, JSON.stringify([...rm])); }
+    msg(f.synced ? `${f.name}을(를) 화면에서 뺐어요. AI 분석도 멈추려면 아래 "분석 중단 요청"을 눌러 주세요.` : `${f.name}을(를) 뺐어요.`);
+    renderWatch(f.synced ? f : null); renderNews();
+  }
+
+  function linkA(text, href, cls) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+  const safeUrl = (u) => /^https?:\/\//i.test(String(u || '')) ? u : null;
+
+  const ENTRY_CLS = { '진입': 'go', '분할 진입': 'go', '관망': 'wait', '회피': 'stop' };
+
+  function newsFor(code) {
+    const nd = (current && current.news_digest) || {};
+    return [...(nd.watchlist || []), ...(nd.volatile || []), ...(nd.hot || [])].find((n) => n.code === code);
+  }
+
+  function renderWatch(undoSynced) {
+    const box = $('watch-list'); box.replaceChildren();
+    const rm = removedSet();
+    const favs = allFavs().filter((f) => !rm.has(f.code));
+    if (undoSynced) {
+      const tip = el('p', 'notice-inline');
+      tip.append(`${undoSynced.name}의 AI 분석을 멈추려면 `, linkA('분석 중단 요청', issueUrl('삭제', undoSynced)), '을 눌러 주세요.');
+      box.append(tip);
+    }
+    if (!favs.length) { box.append(el('p', 'empty', '아직 관심 종목이 없어요. 위에서 검색해서 추가해 보세요.')); return; }
+    const data = new Map(syncedList().map((w) => [w.code, w]));
+    favs.forEach((f) => {
+      const w = data.get(f.code);
+      const card = el('article', 'watch');
+      const head = el('div', 'watch-head');
+      const nm = el('span', 'pick-name', f.name); nm.append(el('span', 'stock-code', f.code)); head.append(nm);
+      if (w && w.entry) head.append(el('span', 'entry ' + (ENTRY_CLS[w.entry] || 'wait'), w.entry));
+      const star = el('button', 'star on', '★'); star.type = 'button'; star.title = '관심 종목에서 빼기'; star.setAttribute('aria-label', `${f.name} 관심 종목에서 빼기`);
+      star.addEventListener('click', () => removeFav(f)); head.append(star);
+      card.append(head);
+
+      const fig = el('figure', 'chart');
+      const img = el('img'); img.loading = 'lazy'; img.alt = `${f.name} 일봉 차트`; img.referrerPolicy = 'no-referrer';
+      img.src = `https://ssl.pstatic.net/imgfinance/chart/item/candle/day/${f.code}.png`;
+      img.addEventListener('error', () => { fig.replaceChildren(el('p', 'empty', '차트 이미지를 불러오지 못했어요. 아래 링크로 확인해 주세요.')); });
+      fig.append(img); card.append(fig);
+      const links = el('div', 'chart-links');
+      links.append(linkA('트레이딩뷰에서 크게 보기', `https://www.tradingview.com/chart/?symbol=KRX%3A${f.code}`), linkA('네이버 증권', `https://finance.naver.com/item/main.naver?code=${f.code}`));
+      card.append(links);
+
+      if (w) {
+        if (w.chart) {
+          const c = w.chart; const row = el('div', 'price-row');
+          if (isNum(c.close)) row.append(el('span', 'price', '종가 ' + fmt.format(c.close) + '원'));
+          if (isNum(c.ma5)) row.append(el('span', 'price', '5일선 ' + fmt.format(c.ma5)));
+          if (isNum(c.ma200)) row.append(el('span', 'price', '200일선 ' + fmt.format(c.ma200)));
+          if (c.trend) row.append(el('span', 'price', '추세 ' + c.trend));
+          card.append(row);
+          line(card, '차트 분석팀', c.note);
+        }
+        line(card, 'AI팀 토론 결과', w.entry_reason, 'ops');
+        block(card, '리스크팀 반박', w.rebuttal, 'risk');
+        if (w.entry_price || w.exit_price) {
+          const row = el('div', 'price-row');
+          if (w.entry_price) row.append(el('span', 'price', '진입 참고 · ' + w.entry_price));
+          if (w.exit_price) row.append(el('span', 'price', '이탈 참고 · ' + w.exit_price));
+          card.append(row);
+        }
+        const n = newsFor(f.code);
+        if (n) { const wrap = el('div'); wrap.append(el('p', 'pick-label', '뉴스 3줄 요약')); wrap.append(newsBody(n)); card.append(wrap); }
+      } else {
+        const wait = el('div', 'pending');
+        wait.append(el('p', null, 'AI팀 분석 전이에요. 분석을 요청하면 다음 아침 브리핑부터 차트·뉴스·진입 여부가 여기에 나와요.'));
+        wait.append(linkA('AI팀에 분석 요청', issueUrl('추가', f), 'btn'));
+        card.append(wait);
+      }
+      box.append(card);
+    });
+  }
+
+  async function ensureStockList() {
+    if (stockList) return stockList;
+    try { stockList = (await (await fetch('data/stock_list.json')).json()).stocks || []; }
+    catch (e) { stockList = []; }
+    return stockList;
+  }
+
+  function setupSearch() {
+    const input = $('stock-search'); const ul = $('search-results');
+    const close = () => { ul.hidden = true; ul.replaceChildren(); };
+    input.addEventListener('focus', ensureStockList);
+    input.addEventListener('input', async () => {
+      const q = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      if (!q) { close(); return; }
+      const list = await ensureStockList();
+      const hits = [];
+      for (const [name, code] of list) {
+        const n = name.toLowerCase().replace(/\s+/g, '');
+        if (code.startsWith(q) || n.includes(q)) hits.push([name, code, n.startsWith(q) || code === q ? 0 : 1]);
+        if (hits.length > 60) break;
+      }
+      hits.sort((a, b) => a[2] - b[2] || a[0].length - b[0].length);
+      ul.replaceChildren();
+      if (!hits.length) { ul.append(el('li', 'muted', list.length ? '검색 결과가 없어요.' : '종목 목록을 불러오지 못했어요.')); ul.hidden = false; return; }
+      hits.slice(0, 8).forEach(([name, code]) => {
+        const li = el('li'); const b = el('button', 'result'); b.type = 'button';
+        b.append(el('span', 'stock-name', name), el('span', 'stock-code', code), el('span', 'star', '☆'));
+        b.addEventListener('click', () => { addFav(code, name); input.value = ''; close(); });
+        li.append(b); ul.append(li);
+      });
+      ul.hidden = false;
+    });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.search')) close(); });
+  }
+
+  // ---------- 뉴스 3줄 요약 ----------
+  function newsBody(n) {
+    const wrap = el('div', 'news-body');
+    const ol = el('ol', 'news-lines'); asList(n.lines).slice(0, 3).forEach((t) => ol.append(el('li', null, t))); wrap.append(ol);
+    const src = el('p', 'news-src'); src.append(el('span', null, '출처 '));
+    (n.sources || []).forEach((s, i) => {
+      if (i) src.append(' · ');
+      const u = safeUrl(s.url); const label = `${s.name || '기사'}${s.date ? ' ' + s.date : ''}`;
+      src.append(u ? linkA(label, u) : el('span', null, label));
+    });
+    if (!(n.sources || []).length) src.append(el('span', null, '없음'));
+    wrap.append(src);
+    return wrap;
+  }
+  function renderNewsCol(id, items, emptyText) {
+    const box = $(id); box.replaceChildren();
+    if (!items || !items.length) { box.append(el('p', 'empty', emptyText)); return; }
+    items.forEach((n) => {
+      const card = el('article', 'news-item');
+      const h = el('p', 'news-name', n.name || ''); if (n.code) h.append(el('span', 'stock-code', n.code));
+      card.append(h, newsBody(n)); box.append(card);
+    });
+  }
+  function renderNews() {
+    const nd = (current && current.news_digest) || {};
+    renderNewsCol('news-volatile', nd.volatile, '오늘은 없음');
+    renderNewsCol('news-hot', nd.hot, '오늘은 없음');
+    const rm = removedSet();
+    const mine = new Set(allFavs().filter((f) => !rm.has(f.code)).map((f) => f.code));
+    renderNewsCol('news-watch', (nd.watchlist || []).filter((n) => mine.has(n.code)), '관심 종목 뉴스가 아직 없어요. 관심 종목의 분석을 요청하면 다음 브리핑부터 나와요.');
+  }
+
   function render(d) {
     const date = new Date(d.date + 'T00:00:00+09:00');
     $('hero-date').textContent = date.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Seoul' }) + ' 기준';
@@ -123,6 +311,9 @@
     renderPicks(picks, '장기', 'long-list');
     renderThemes(d.themes || []);
     renderExcluded(d.excluded || []);
+    current = d;
+    renderWatch();
+    renderNews();
     document.title = `Road To Omaha · ${d.date} 아침 브리핑`;
   }
 
@@ -149,5 +340,6 @@
     sel.addEventListener('change', () => { history.replaceState(null, '', '#d=' + sel.value); load(sel.value); });
     load(start);
   }
+  setupSearch();
   init();
 })();
