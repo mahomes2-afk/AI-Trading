@@ -37,10 +37,20 @@
   }
 
   function renderEvents(events) {
-    const body = $('events-body'); body.replaceChildren();
-    if (!events.length) { const tr = el('tr'); const c = td('다가올 주요 이벤트가 없어요.', 'muted'); c.colSpan = 5; tr.append(c); body.append(tr); return; }
-    events.forEach((e) => { const tr = el('tr'); [e.date, e.stock, e.event, e.impact, e.source].forEach((t) => tr.append(td(t || ''))); body.append(tr); });
+    const box = $('events-list'); box.replaceChildren();
+    if (!events.length) { box.append(el('p', 'empty', '다가올 주요 이벤트가 없어요.')); return; }
+    events.forEach((e) => {
+      const item = el('article', 'event');
+      const head = el('div', 'event-head');
+      head.append(el('span', 'event-date', e.date || ''));
+      if (e.stock) head.append(el('span', 'event-stock' + (e.stock === '전체 시장' ? ' all' : ''), e.stock));
+      item.append(head, el('p', 'event-title', e.event || ''));
+      if (e.impact) { const p = el('p', 'event-impact'); p.append(el('span', 'event-k', '예상 영향'), el('span', null, e.impact)); item.append(p); }
+      if (e.source) item.append(el('p', 'event-src', '출처 · ' + e.source));
+      box.append(item);
+    });
   }
+
 
   function metric(v, ok, suffix) {
     if (!isNum(v)) return td('–', 'num muted');
@@ -198,10 +208,25 @@
       card.append(head);
 
       const fig = el('figure', 'chart');
-      const img = el('img'); img.loading = 'lazy'; img.alt = `${f.name} 일봉 차트`; img.referrerPolicy = 'no-referrer';
-      img.src = `https://ssl.pstatic.net/imgfinance/chart/item/candle/day/${f.code}.png`;
+      const periods = [['day', '일봉 (약 3개월)'], ['week', '주봉 (약 1년)'], ['month', '월봉 (약 5년)']];
+      const tabs = el('div', 'chart-tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', `${f.name} 차트 기간`);
+      const img = el('img'); img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+      const setPeriod = (key, label) => {
+        img.src = chartUrl(f.code, key); img.alt = `${f.name} ${label} 차트`; img.dataset.label = label;
+        tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === key)));
+      };
+      periods.forEach(([key, label]) => {
+        const b = el('button', 'chart-tab', label.split(' ')[0]); b.type = 'button'; b.dataset.k = key; b.title = label;
+        b.addEventListener('click', () => setPeriod(key, label)); tabs.append(b);
+      });
+      const zoomBtn = el('button', 'chart-zoom', '🔍 크게 보기'); zoomBtn.type = 'button';
+      zoomBtn.setAttribute('aria-label', `${f.name} 차트 크게 보기 (확대·축소)`);
+      const open = () => openViewer(img.src, `${f.name} · ${img.dataset.label || ''}`);
+      zoomBtn.addEventListener('click', open); img.addEventListener('click', open);
+      const bar = el('div', 'chart-bar'); bar.append(tabs, zoomBtn);
       img.addEventListener('error', () => { fig.replaceChildren(el('p', 'empty', '차트 이미지를 불러오지 못했어요. 아래 링크로 확인해 주세요.')); });
-      fig.append(img); card.append(fig);
+      setPeriod('day', periods[0][1]);
+      card.append(bar); fig.append(img); card.append(fig);
       const links = el('div', 'chart-links');
       links.append(linkA('트레이딩뷰에서 크게 보기', `https://www.tradingview.com/chart/?symbol=KRX%3A${f.code}`), linkA('네이버 증권', `https://finance.naver.com/item/main.naver?code=${f.code}`));
       card.append(links);
@@ -386,6 +411,92 @@
     sel.addEventListener('change', () => { history.replaceState(null, '', '#d=' + sel.value); load(sel.value); });
     load(start);
   }
+
+  // ===== 차트 확대·축소 보기 (마우스 휠, 드래그, 폰 두 손가락 핀치, 두 번 탭) =====
+  const chartUrl = (code, k) => `https://ssl.pstatic.net/imgfinance/chart/item/candle/${k}/${code}.png`;
+  let viewer = null;
+  function openViewer(src, title) {
+    if (!viewer) viewer = buildViewer();
+    viewer.open(src, title);
+  }
+  function buildViewer() {
+    const MIN = 1, MAX = 8;
+    const root = el('div', 'zv'); root.hidden = true; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true');
+    const top = el('div', 'zv-top'); const ttl = el('p', 'zv-title');
+    const close = el('button', 'zv-btn zv-close', '✕'); close.type = 'button'; close.setAttribute('aria-label', '닫기');
+    top.append(ttl, close);
+    const stage = el('div', 'zv-stage'); const img = el('img', 'zv-img'); img.referrerPolicy = 'no-referrer'; img.draggable = false; stage.append(img);
+    const ctr = el('div', 'zv-ctrl');
+    const mk = (t, lab) => { const b = el('button', 'zv-btn', t); b.type = 'button'; b.setAttribute('aria-label', lab); ctr.append(b); return b; };
+    const out = mk('−', '축소'); const lvl = el('span', 'zv-level', '100%'); ctr.append(lvl); const inn = mk('+', '확대'); const reset = mk('↺', '원래 크기로');
+    const hint = el('p', 'zv-hint', '두 손가락으로 벌리거나 두 번 탭하면 확대, 끌어서 이동해요.');
+    root.append(top, stage, ctr, hint); document.body.append(root);
+
+    let s = 1, x = 0, y = 0; let lastFocus = null;
+    const apply = (anim) => {
+      const r = stage.getBoundingClientRect();
+      const mx = Math.max(0, (img.offsetWidth * s - r.width) / 2), my = Math.max(0, (img.offsetHeight * s - r.height) / 2);
+      x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+      img.style.transition = anim ? 'transform .2s ease' : 'none';
+      img.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+      lvl.textContent = Math.round(s * 100) + '%';
+      out.disabled = s <= MIN; inn.disabled = s >= MAX;
+    };
+    // (cx, cy): 화면에서 확대 중심점. 그 점이 손가락/마우스 아래 그대로 있게 계산해요.
+    const zoomTo = (ns, cx, cy, anim) => {
+      ns = Math.max(MIN, Math.min(MAX, ns));
+      const r = stage.getBoundingClientRect();
+      const px = (cx == null ? r.width / 2 : cx - r.left) - r.width / 2;
+      const py = (cy == null ? r.height / 2 : cy - r.top) - r.height / 2;
+      x = px - (px - x) * (ns / s); y = py - (py - y) * (ns / s); s = ns;
+      if (s === MIN) { x = 0; y = 0; }
+      apply(anim);
+    };
+    inn.addEventListener('click', () => zoomTo(s * 1.6, null, null, true));
+    out.addEventListener('click', () => zoomTo(s / 1.6, null, null, true));
+    reset.addEventListener('click', () => { s = 1; x = 0; y = 0; apply(true); });
+    stage.addEventListener('wheel', (e) => { e.preventDefault(); zoomTo(s * Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY, false); }, { passive: false });
+
+    const pts = new Map(); let pinch = null; let drag = null; let lastTap = 0;
+    stage.addEventListener('pointerdown', (e) => {
+      stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s }; drag = null;
+      } else if (pts.size === 1) {
+        drag = { sx: e.clientX, sy: e.clientY, x, y };
+        const now = Date.now();
+        if (now - lastTap < 300) { zoomTo(s > 1.5 ? 1 : 3, e.clientX, e.clientY, true); lastTap = 0; drag = null; } else lastTap = now;
+      }
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && pts.size >= 2) {
+        const [a, b] = [...pts.values()];
+        zoomTo(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2, false);
+      } else if (drag) { x = drag.x + e.clientX - drag.sx; y = drag.y + e.clientY - drag.sy; apply(false); }
+    });
+    const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (pts.size === 1) { const [p] = [...pts.values()]; drag = { sx: p.x, sy: p.y, x, y }; } if (!pts.size) drag = null; };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+
+    const hide = () => { root.hidden = true; document.body.classList.remove('zv-lock'); if (lastFocus) lastFocus.focus(); };
+    close.addEventListener('click', hide);
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hide();
+      else if (e.key === '+' || e.key === '=') zoomTo(s * 1.6, null, null, true);
+      else if (e.key === '-') zoomTo(s / 1.6, null, null, true);
+    });
+    window.addEventListener('resize', () => { if (!root.hidden) apply(false); });
+    return {
+      open(src, title) {
+        lastFocus = document.activeElement; ttl.textContent = title; img.alt = title + ' 차트';
+        s = 1; x = 0; y = 0; img.onload = () => apply(false); img.src = src;
+        root.hidden = false; document.body.classList.add('zv-lock'); apply(false); close.focus();
+      },
+    };
+  }
+
   setupSearch();
   init();
 })();
