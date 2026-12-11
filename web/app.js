@@ -25,6 +25,15 @@
     $('gauge-dot').style.left = pos + '%';
     $('gauge').setAttribute('aria-label', v == null ? '버핏 지수 확인 못 함' : `버핏 지수 ${v.toFixed(1)}%`);
     $('bi-source').textContent = (m && m.source) || '–';
+    const ml = $('mkt-list'); ml.replaceChildren();
+    ((m && m.summary) || []).forEach((r) => {
+      const li = el('li'); li.append(el('span', 'mkt-label', r.label), el('span', 'mkt-value', r.value || ''));
+      if (r.change) li.append(el('span', 'mkt-chg ' + (/^[+▲]/.test(r.change) ? 'up' : /^[−-]/.test(r.change) ? 'down' : 'muted'), r.change));
+      ml.append(li);
+    });
+    const ms = $('mkt-src'); ms.replaceChildren();
+    if (m && m.basis) ms.append(m.basis + ' · ');
+    ((m && m.sources) || []).forEach((x, i) => { if (i) ms.append(', '); const u = safeUrl(x.url); ms.append(u ? linkA(x.name, u) : el('span', null, x.name)); });
   }
 
   function renderEvents(events) {
@@ -207,6 +216,7 @@
           card.append(row);
           line(card, '차트 분석팀', c.note);
         }
+        line(card, '외국인 매매', w.foreign);
         line(card, 'AI팀 토론 결과', w.entry_reason, 'ops');
         block(card, '리스크팀 반박', w.rebuttal, 'risk');
         if (w.entry_price || w.exit_price) {
@@ -295,6 +305,41 @@
     renderNewsCol('news-watch', (nd.watchlist || []).filter((n) => mine.has(n.code)), '관심 종목 뉴스가 아직 없어요. 관심 종목의 분석을 요청하면 다음 브리핑부터 나와요.');
   }
 
+  // ---------- 단타 브리핑 ----------
+  function fillList(id, items) { const ul = $(id); ul.replaceChildren(); asList(items).forEach((t) => ul.append(el('li', null, t))); return asList(items).length; }
+  function renderDanta(t) {
+    const sec = $('danta');
+    if (!t || !((t.picks || []).length || (t.glance || []).length)) { sec.hidden = true; return; }
+    sec.hidden = false;
+    $('danta-basis').textContent = (t.basis || '') + ' · 시장 숫자는 위 "시장 온도"에 있어요.';
+    fillList('danta-glance', t.glance); fillList('danta-easy', t.easy);
+    const watch = new Set(syncedList().map((w) => w.code));
+    const body = $('danta-picks'); body.replaceChildren();
+    (t.picks || []).forEach((p) => {
+      const tr = el('tr'); const nm = el('td'); nm.append(el('span', 'stock-name', p.name), el('span', 'stock-code', p.code || '')); tr.append(nm);
+      if (watch.has(p.code)) { const c = td('관심 종목 카드에서 자세히 볼 수 있어요.', 'muted'); c.colSpan = 6; tr.append(c); body.append(tr); return; }
+      tr.append(td(isNum(p.close) ? fmt.format(p.close) + '원' : '확인 못 함', 'num'));
+      tr.append(td(isNum(p.change_pct) ? (p.change_pct > 0 ? '+' : '') + p.change_pct.toFixed(2) + '%' : '–', 'num ' + tone(p.change_pct)));
+      tr.append(td(isNum(p.range_pct) ? p.range_pct.toFixed(1) + '%' : '확인 못 함', 'num' + (isNum(p.range_pct) ? '' : ' muted')));
+      tr.append(td(isNum(p.volume_ratio) ? p.volume_ratio.toFixed(1) + '배' : '확인 못 함', 'num' + (isNum(p.volume_ratio) ? '' : ' muted')));
+      tr.append(td(isNum(p.value_eok) ? fmt.format(p.value_eok) + '억원' : '확인 못 함', 'num' + (isNum(p.value_eok) ? '' : ' muted')));
+      tr.append(td(p.note || ''));
+      body.append(tr);
+    });
+    const f = t.foreign || {};
+    $('danta-buy').textContent = asList(f.buy).join(', ') || '확인 못 함';
+    $('danta-sell').textContent = asList(f.sell).join(', ') || '확인 못 함';
+    const st = $('danta-streak'); st.replaceChildren(f.streak || '');
+    if (f.source) { const u = safeUrl(f.source.url); st.append(' 출처: '); st.append(u ? linkA(f.source.name, u) : el('span', null, f.source.name)); }
+    fillList('danta-signals', f.signals);
+    const nu = $('danta-news'); nu.replaceChildren();
+    (t.news || []).forEach((n) => { const li = el('li'); const u = safeUrl(n.url); li.append(u ? linkA(n.title, u) : el('span', null, n.title), el('span', 'muted small', ` · ${n.source || ''} ${n.date || ''}`)); nu.append(li); });
+    $('danta-news-wrap').hidden = !(t.news || []).length;
+    fillList('danta-direction', t.direction);
+    $('danta-unc-wrap').hidden = !fillList('danta-unc', t.unconfirmed);
+    $('danta-disclaimer').textContent = t.disclaimer || '참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요.';
+  }
+
   function render(d) {
     const date = new Date(d.date + 'T00:00:00+09:00');
     $('hero-date').textContent = date.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Seoul' }) + ' 기준';
@@ -314,6 +359,7 @@
     current = d;
     renderWatch();
     renderNews();
+    renderDanta(d.danta);
     document.title = `Road To Omaha · ${d.date} 아침 브리핑`;
   }
 
