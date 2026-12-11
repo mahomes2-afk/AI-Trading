@@ -21,6 +21,7 @@
       <a href="#compare">전날 비교</a>
       <a href="#themes">테마</a>
       <a href="#picks">오늘의 추천</a>
+      <a href="#danta">단타 브리핑</a>
       <a href="#watch">관심 종목</a>
       <a href="#news">뉴스 요약</a>
       <a href="#team">위원회 소개</a>
@@ -53,6 +54,8 @@
         <div class="gauge" role="img" id="gauge" aria-label="버핏 지수 위치"><span class="gauge-dot" id="gauge-dot"></span></div>
         <div class="gauge-labels"><span>60%</span><span>80% 저평가</span><span>100% 적정</span><span>120%</span></div>
         <p class="muted small">출처: <span id="bi-source">–</span></p>
+        <ul class="mkt-list" id="mkt-list"></ul>
+        <p class="muted small" id="mkt-src"></p>
       </div>
     </div>
   </section>
@@ -95,6 +98,29 @@
         <div class="section-head"><h2>장기투자 종목</h2><p class="muted">운용부가 버핏 원칙으로 7점 이상 준 종목</p></div>
         <div class="pick-list" id="long-list"></div>
       </div>
+    </section>
+
+    <section class="card card-danta" id="danta" hidden>
+      <div class="section-head"><h2>단타 브리핑</h2><p class="muted" id="danta-basis"></p></div>
+      <div class="danta-grid">
+        <div><p class="pick-label">한눈에 보기</p><ul id="danta-glance"></ul></div>
+        <div><p class="pick-label">쉬운 해석</p><ul id="danta-easy"></ul></div>
+      </div>
+      <p class="pick-label">변동성 3선 <span class="muted small">(뉴스 요약은 '뉴스 3줄 요약' 탭에 있어요)</span></p>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>종목</th><th class="num">종가</th><th class="num">등락률</th><th class="num">고저폭</th><th class="num">거래량 배수</th><th class="num">거래대금</th><th>메모</th></tr></thead>
+        <tbody id="danta-picks"></tbody>
+      </table></div>
+      <div class="danta-grid">
+        <div><p class="pick-label">외국인 순매수 상위</p><p id="danta-buy" class="small"></p></div>
+        <div><p class="pick-label">외국인 순매도 상위</p><p id="danta-sell" class="small"></p></div>
+      </div>
+      <p class="muted small" id="danta-streak"></p>
+      <div class="risk"><p class="pick-label">매도 신호</p><ul id="danta-signals"></ul></div>
+      <div id="danta-news-wrap"><p class="pick-label">그 밖의 뉴스</p><ul id="danta-news"></ul></div>
+      <div class="ops"><p class="pick-label">초보자를 위한 방향</p><ul id="danta-direction"></ul></div>
+      <div id="danta-unc-wrap"><p class="pick-label">확인 못 한 것</p><ul id="danta-unc" class="muted small"></ul></div>
+      <p class="notice" id="danta-disclaimer"></p>
     </section>
 
     <section class="card card-watch" id="watch">

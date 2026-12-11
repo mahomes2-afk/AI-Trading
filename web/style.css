@@ -24,11 +24,12 @@ a{color:inherit}
 
 .site-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
 .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
 .brand-mark svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .nav{display:flex;gap:4px;margin-left:auto}
-.nav a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:10px;font-size:15px}
+.nav a{text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:10px;font-size:14px;white-space:nowrap}
+.zone:empty{display:none}
 .nav a:hover{background:var(--bg);color:var(--fg)}
 .date-pick select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
 
@@ -157,14 +158,32 @@ ul.plain{margin:0;padding-left:18px}
 .news-lines li{margin-bottom:2px}
 .news-src{font-size:12px;color:var(--muted);margin:8px 0 0}
 
+.mkt-list{list-style:none;margin:12px 0 6px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:13px}
+.mkt-list li{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.mkt-label{color:var(--muted)}.mkt-value{font-weight:600;font-variant-numeric:tabular-nums}.mkt-chg{font-size:12px}
+#mkt-src a{color:var(--brand)}
+.card-danta{background:var(--peach);border-color:var(--peach-b)}
+.card-danta ul{margin:0;padding-left:18px}
+.danta-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.card-danta .risk{border-left:3px solid var(--rose-b);padding-left:10px;margin-top:8px}
+.card-danta .ops{border-left:3px solid var(--mint-b);padding-left:10px;margin-top:8px}
+.card-danta a{color:var(--brand)}
+#danta-disclaimer{margin-top:14px}
 .site-footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:20px;font-size:14px}
 .site-footer p{margin:0 0 6px}
 
+@media (max-width:1180px){
+  .header-inner{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:6px}
+  .nav{order:3;width:100%;margin-left:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .nav a{padding:6px 10px;font-size:14px;flex:none}
+  .date-pick{margin-left:auto}
+}
 @media (max-width:900px){
   .hero-inner{grid-template-columns:1fr}
   .picks-grid{grid-template-columns:1fr}
   .team-grid{grid-template-columns:1fr 1fr}
   .news-grid{grid-template-columns:1fr}
+  .danta-grid{grid-template-columns:1fr}
   .header-inner{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:6px}
   .nav{order:3;width:100%;margin-left:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
   .nav a{padding:6px 10px;font-size:14px;flex:none}
