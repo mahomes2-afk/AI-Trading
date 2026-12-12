@@ -11,21 +11,19 @@
 <body>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#top">
+    <a class="brand" href="#home">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 22l6-7 5 4 7-9" /></svg></span>
       <span class="brand-text">Road To Omaha</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
-      <a href="#latest-news">최신 뉴스</a>
-      <a href="#market">시장 온도</a>
-      <a href="#events">이벤트</a>
-      <a href="#compare">전날 비교</a>
-      <a href="#themes">테마</a>
-      <a href="#picks">오늘의 추천</a>
-      <a href="#danta">단타 브리핑</a>
-      <a href="#watch">관심 종목</a>
-      <a href="#news">뉴스 요약</a>
-      <a href="#team">위원회 소개</a>
+      <a href="#home" data-tab="home">홈</a>
+      <a href="#market-news" data-tab="market-news">시장·뉴스</a>
+      <a href="#recommend" data-tab="recommend">오늘의 추천</a>
+      <a href="#danta-tab" data-tab="danta-tab">단타</a>
+      <a href="#watch-tab" data-tab="watch-tab">관심 종목</a>
+      <a href="#mine" data-tab="mine">내 종목</a>
+      <a href="#reference" data-tab="reference">레퍼런스</a>
+      <a href="#about" data-tab="about">위원회</a>
     </nav>
     <label class="date-pick">
       <span class="sr-only">브리핑 날짜</span>
@@ -35,6 +33,7 @@
 </header>
 
 <main id="top">
+  <div class="page" data-page="home">
   <section class="hero">
     <div class="container hero-inner">
       <div>
@@ -60,26 +59,35 @@
       </div>
     </div>
   </section>
+  </div>
 
   <div class="container">
     <div class="notice" id="sample-notice" hidden>지금 보이는 숫자는 화면 모양을 보여주기 위한 <b>예시 데이터</b>예요. 투자 판단에 쓰지 마세요.</div>
+    <div class="page" data-page="home">
 
+    <nav class="tiles" aria-label="카테고리">
+      <a class="tile tl-market" href="#market-news"><b>시장·뉴스</b><span>이벤트, 전날 비교, 테마, 뉴스 3줄 요약</span></a>
+      <a class="tile tl-picks" href="#recommend"><b>오늘의 추천</b><span>단기·장기 종목과 빠진 종목</span></a>
+      <a class="tile tl-danta" href="#danta-tab"><b>단타</b><span>변동성 3선, 외국인 매매, 매도 신호</span></a>
+      <a class="tile tl-watch" href="#watch-tab"><b>관심 종목</b><span>즐겨찾기, 차트, AI팀 진입 판단</span></a>
+      <a class="tile tl-mine" href="#mine"><b>내 종목</b><span>보유 현황, 익절·추가 매수·추가 매도</span></a>
+      <a class="tile tl-ref" href="#reference"><b>레퍼런스</b><span>이효석아카데미 관점 vs 우리 분석</span></a>
+    </nav>
     <section class="card card-latest" id="latest-news" hidden>
       <div class="section-head"><h2>최신 뉴스 <small id="latest-label"></small></h2><p class="muted" id="latest-basis"></p></div>
       <div class="news-grid latest-grid" id="latest-items"></div>
       <div id="latest-events-wrap"><p class="pick-label">다가올 이벤트 (최신)</p><div class="event-list" id="latest-events"></div></div>
       <p class="muted small" id="latest-note"></p>
     </section>
-
     <ol class="flow" aria-label="위원회가 일하는 순서">
       <li class="f1">종목 찾기</li><li class="f2">실적</li><li class="f3">뉴스·공시</li><li class="f4">리스크팀 반박</li><li class="f5">운용부 최종 결정</li>
     </ol>
-
+    </div>
+    <div class="page" data-page="market-news">
     <section class="card card-events" id="events">
       <div class="section-head"><h2>이벤트 알림</h2><p class="muted">주가를 크게 흔들 수 있는 다가올 일정</p></div>
       <div class="event-list" id="events-list"></div>
     </section>
-
     <section class="card card-compare" id="compare">
       <div class="section-head"><h2>전날 비교</h2><p class="muted">전일 종가와 외국인 순매수(+)·순매도(−)를 그 전날과 비교해요. <span class="up">빨강</span>은 상승, <span class="down">파랑</span>은 하락.</p></div>
       <div class="table-wrap"><table class="table">
@@ -88,12 +96,20 @@
       </table></div>
       <p class="muted small">버핏 기준: ROE 15% 이상 · PER 15배 이하 · PBR 1.5~3배 선호(3배 이상 회피). 기준을 통과한 값은 초록색이에요.</p>
     </section>
-
     <section class="card card-theme" id="themes">
       <div class="section-head"><h2>오늘의 테마</h2><p class="muted">뉴스·공시팀이 다가올 이벤트에서 찾은 테마와, 종목 찾기 팀이 고른 관련 종목(테마당 최대 3개)</p></div>
       <div class="theme-list" id="theme-list"></div>
     </section>
-
+    <section class="card card-news" id="news">
+      <div class="section-head"><h2>뉴스 3줄 요약</h2><p class="muted">공신력 있는 언론사 기사만 골라 종목별로 3줄로 요약했어요. 출처를 누르면 원문으로 가요.</p></div>
+      <div class="news-grid">
+        <div class="news-col nc-vol"><h3>변동성 큰 종목</h3><div id="news-volatile"></div></div>
+        <div class="news-col nc-hot"><h3>핫한 종목</h3><div id="news-hot"></div></div>
+        <div class="news-col nc-watch"><h3>내 관심 종목</h3><div id="news-watch"></div></div>
+      </div>
+    </section>
+    </div>
+    <div class="page" data-page="recommend">
     <section id="picks" class="picks-grid">
       <div class="card card-short">
         <div class="section-head"><h2>단기투자 종목</h2><p class="muted">변동성과 차트(5일선 종가 기준, 200일선, 추세선)로 판단</p></div>
@@ -104,7 +120,12 @@
         <div class="pick-list" id="long-list"></div>
       </div>
     </section>
-
+    <section class="card card-excluded" id="excluded-wrap">
+      <div class="section-head"><h2>추천에서 빠진 종목</h2></div>
+      <ul class="plain" id="excluded-list"></ul>
+    </section>
+    </div>
+    <div class="page" data-page="danta-tab">
     <section class="card card-danta" id="danta" hidden>
       <div class="section-head"><h2>단타 브리핑</h2><p class="muted" id="danta-basis"></p></div>
       <div class="danta-grid">
@@ -127,7 +148,9 @@
       <div id="danta-unc-wrap"><p class="pick-label">확인 못 한 것</p><ul id="danta-unc" class="muted small"></ul></div>
       <p class="notice" id="danta-disclaimer"></p>
     </section>
-
+      <p class="empty-page" id="danta-empty">오늘은 단타 브리핑이 없어요. 장이 열리는 날 아침에 채워져요.</p>
+    </div>
+    <div class="page" data-page="watch-tab">
     <section class="card card-watch" id="watch">
       <div class="section-head"><h2>내 관심 종목</h2><p class="muted">종목을 검색해서 ☆를 누르면 즐겨찾기에 들어가요. 차트, 뉴스, AI팀이 토론해서 정한 진입 여부를 볼 수 있어요. (최대 10개)</p></div>
       <div class="search">
@@ -138,21 +161,46 @@
       <p class="muted small" id="watch-msg" role="status"></p>
       <div class="watch-list" id="watch-list"></div>
     </section>
-
-    <section class="card card-news" id="news">
-      <div class="section-head"><h2>뉴스 3줄 요약</h2><p class="muted">공신력 있는 언론사 기사만 골라 종목별로 3줄로 요약했어요. 출처를 누르면 원문으로 가요.</p></div>
-      <div class="news-grid">
-        <div class="news-col nc-vol"><h3>변동성 큰 종목</h3><div id="news-volatile"></div></div>
-        <div class="news-col nc-hot"><h3>핫한 종목</h3><div id="news-hot"></div></div>
-        <div class="news-col nc-watch"><h3>내 관심 종목</h3><div id="news-watch"></div></div>
-      </div>
+    </div>
+    <div class="page" data-page="mine">
+    <section class="card card-mine" id="mine-sec">
+      <div class="section-head"><h2>내 종목 현황</h2><p class="muted">가진 종목의 수량과 평균 매수가(평단)를 넣으면 수익률과 비중을 보여줘요. 입력한 내용은 <b>이 기기 브라우저에만</b> 저장되고, 저장소나 서버로 보내지 않아요.</p></div>
+      <form class="hold-form" id="hold-form" autocomplete="off">
+        <div class="search">
+          <label class="sr-only" for="hold-search">종목</label>
+          <input id="hold-search" type="search" placeholder="종목 검색 (예: 삼성전자)">
+          <ul class="search-results" id="hold-results" role="listbox" hidden></ul>
+        </div>
+        <label><span>수량(주)</span><input id="hold-qty" type="number" min="1" step="1" inputmode="numeric" required></label>
+        <label><span>평단(원)</span><input id="hold-avg" type="number" min="1" step="1" inputmode="numeric" required></label>
+        <button type="submit" class="btn">추가</button>
+      </form>
+      <p class="muted small" id="hold-msg" role="status"></p>
+      <div class="hold-summary" id="hold-summary" hidden></div>
+      <div class="hold-list" id="hold-list"></div>
+      <p class="muted small" id="hold-price-note"></p>
     </section>
 
-    <section class="card card-excluded" id="excluded-wrap">
-      <div class="section-head"><h2>추천에서 빠진 종목</h2></div>
-      <ul class="plain" id="excluded-list"></ul>
+    <section class="card card-exit" id="exit-guide">
+      <div class="section-head"><h2>익절 타이밍 · 추가 매수 · 추가 매도</h2><p class="muted">내 평단을 기준으로 계산한 참고 가격이에요. AI팀이 종목별로 따로 정한 조건이 있으면 함께 보여줘요. 자동 주문은 하지 않아요.</p></div>
+      <div class="exit-list" id="exit-list"><p class="muted">위에서 종목을 추가하면 여기에 나와요.</p></div>
+      <details class="rules"><summary>기본 규칙 보기</summary>
+        <ul>
+          <li><b>익절</b>: 평단 대비 +15%에서 1/3, +30%에서 1/3을 팔고, 나머지는 종가가 5일선 아래로 내려오면 정리해요.</li>
+          <li><b>추가 매수</b>: 평단 대비 −10% 이하이면서 운용부 판단이 '회피'가 아니고 버핏 기준을 계속 통과할 때만, 처음 산 금액의 1/3 이내로 해요. '회피' 종목은 물타기하지 않아요.</li>
+          <li><b>추가 매도(비중 줄이기)</b>: 평단 대비 −15%, 종가가 200일선 아래로 이탈, 운용부 판단이 '회피'로 바뀜, 한 종목이 전체의 30%를 넘음 중 하나라도 해당하면 일부를 줄여요.</li>
+        </ul>
+      </details>
     </section>
-
+    </div>
+    <div class="page" data-page="reference">
+    <section class="card card-ref" id="ref-sec">
+      <div class="section-head"><h2>레퍼런스팀 <small>이효석아카데미 vs 우리 분석</small></h2><p class="muted" id="ref-basis">이효석아카데미(HS아카데미 이효석 대표)의 공개 글과 사용자가 전달한 글을 읽고, 우리 AI팀 분석과 같은 점·다른 점을 비교해요. 원문은 옮기지 않고 요지만 우리 말로 정리해요.</p></div>
+      <div class="ref-list" id="ref-list"><p class="muted">아직 비교한 글이 없어요.</p></div>
+      <p class="muted small" id="ref-note"></p>
+    </section>
+    </div>
+    <div class="page" data-page="about">
     <section class="card card-team" id="team">
       <div class="section-head"><h2>위원회 소개</h2><p class="muted">AI 팀들이 역할을 나눠 분석하고, 마지막에 운용부가 결정해요.</p></div>
       <div class="team-grid">
@@ -162,8 +210,11 @@
         <div class="team t4"><h3>리스크팀</h3><p>추천을 일부러 반박하고, 위험을 줄일 대안 아이디어를 내요.</p></div>
         <div class="team t5"><h3>운용부</h3><p>워렌 버핏의 원칙으로 리스크팀 반박까지 검토하고 최종 결정해요.</p></div>
         <div class="team t6"><h3>차트 분석팀</h3><p>5일선, 200일선, 추세선으로 단기 매매 시점을 참고용으로 알려줘요.</p></div>
+        <div class="team t7"><h3>레퍼런스팀</h3><p>신뢰하는 외부 전문가(이효석아카데미)의 글을 읽고 우리 분석과 비교해 놓친 시각을 찾아요.</p></div>
       </div>
     </section>
+    </div>
+
   </div>
 </main>
 
