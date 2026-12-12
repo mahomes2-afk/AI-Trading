@@ -30,7 +30,7 @@ def load_settings() -> Settings:
         dart_api_key=os.getenv("DART_API_KEY", "").strip(),
         anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", "").strip(),
         kiwoom_app_key=os.getenv("KIWOOM_APP_KEY", "").strip(),
-        kiwoom_app_secret=os.getenv("KIWOOM_APP_SECRET", "").strip(),
+        kiwoom_app_secret=(os.getenv("KIWOOM_SECRET_KEY") or os.getenv("KIWOOM_APP_SECRET", "")).strip(),
         kiwoom_mode=mode,
         kiwoom_account_no=os.getenv("KIWOOM_ACCOUNT_NO", "").strip(),
     )
