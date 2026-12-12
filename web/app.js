@@ -269,8 +269,9 @@
     return stockList;
   }
 
-  function setupSearch() {
-    const input = $('stock-search'); const ul = $('search-results');
+  // 종목 검색창을 붙여요. onPick(code, name) 이 고른 종목을 받아요.
+  function bindSearch(inputId, ulId, onPick, mark) {
+    const input = $(inputId); const ul = $(ulId);
     const close = () => { ul.hidden = true; ul.replaceChildren(); };
     input.addEventListener('focus', ensureStockList);
     input.addEventListener('input', async () => {
@@ -287,18 +288,20 @@
       ul.replaceChildren();
       if (!hits.length) { ul.append(el('li', 'muted', list.length ? '검색 결과가 없어요.' : '종목 목록을 불러오지 못했어요.')); ul.hidden = false; return; }
       hits.slice(0, 8).forEach(([name, code]) => {
-        const li = el('li'); const b = el('button', 'result'); b.type = 'button';
-        b.append(el('span', 'stock-name', name), el('span', 'stock-code', code), el('span', 'star', '☆'));
-        b.addEventListener('click', () => { addFav(code, name); input.value = ''; close(); });
-        li.append(b); ul.append(li);
+        const li = el('li'); const btn = el('button', 'result'); btn.type = 'button';
+        btn.append(el('span', 'stock-name', name), el('span', 'stock-code', code), el('span', 'star', mark || '☆'));
+        btn.addEventListener('click', () => { onPick(code, name, input); close(); });
+        li.append(btn); ul.append(li);
       });
       ul.hidden = false;
     });
     input.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    document.addEventListener('click', (e) => { if (!e.target.closest('.search')) close(); });
+    document.addEventListener('click', (e) => { if (!input.closest('.search').contains(e.target)) close(); });
+  }
+  function setupSearch() {
+    bindSearch('stock-search', 'search-results', (code, name, input) => { addFav(code, name); input.value = ''; });
   }
 
-  // ---------- 뉴스 3줄 요약 ----------
   function newsBody(n) {
     const wrap = el('div', 'news-body');
     const ol = el('ol', 'news-lines'); asList(n.lines).slice(0, 3).forEach((t) => ol.append(el('li', null, t))); wrap.append(ol);
@@ -334,7 +337,9 @@
   function fillList(id, items) { const ul = $(id); ul.replaceChildren(); asList(items).forEach((t) => ul.append(el('li', null, t))); return asList(items).length; }
   function renderDanta(t) {
     const sec = $('danta');
-    if (!t || !((t.picks || []).length || (t.glance || []).length)) { sec.hidden = true; return; }
+    const has = !!(t && ((t.picks || []).length || (t.glance || []).length));
+    $('danta-empty').hidden = has;
+    if (!has) { sec.hidden = true; return; }
     sec.hidden = false;
     $('danta-basis').textContent = (t.basis || '') + ' · 시장 숫자는 위 "시장 온도"에 있어요.';
     fillList('danta-glance', t.glance); fillList('danta-easy', t.easy);
@@ -385,6 +390,7 @@
     renderWatch();
     renderNews();
     renderDanta(d.danta);
+    renderHoldings();
     document.title = `Road To Omaha · ${d.date} 아침 브리핑`;
   }
 
@@ -403,6 +409,8 @@
     let n;
     try { const r = await fetch('data/news_latest.json', { cache: 'no-store' }); if (!r.ok) return; n = await r.json(); }
     catch (e) { return; }
+    latestPrices = n.prices || {};
+    renderHoldings();
     const items = n.items || [];
     if (!items.length && !(n.events || []).length) return;
     $('latest-news').hidden = false;
@@ -419,6 +427,176 @@
     $('latest-note').textContent = n.note || '';
   }
 
+
+  // ---------- 내 종목 (이 기기에만 저장) ----------
+  const HOLD_KEY = 'rto.holdings';
+  let latestPrices = {};
+  let holdPick = null;
+  function loadHolds() {
+    try { const v = JSON.parse(localStorage.getItem(HOLD_KEY) || '[]'); return Array.isArray(v) ? v.filter((h) => h && validCode(h.code) && h.qty > 0 && h.avg > 0) : []; }
+    catch (e) { return []; }
+  }
+  function saveHolds(list) { try { localStorage.setItem(HOLD_KEY, JSON.stringify(list)); } catch (e) { /* 저장 공간 없음 */ } }
+  function holdMsg(t) { $('hold-msg').textContent = t || ''; }
+  // 가장 최근 종가: 최신 뉴스(주말 갱신) 가격이 브리핑 날짜보다 새로우면 그걸 써요.
+  function priceOf(code, manual) {
+    const p = latestPrices[code]; const st = ((current && current.stocks) || []).find((x) => x.code === code);
+    const cands = [];
+    if (p && isNum(p.close)) cands.push({ price: p.close, date: p.date || '', src: '최신 뉴스' });
+    if (st && isNum(st.close)) cands.push({ price: st.close, date: (current && current.date) || '', src: '브리핑의 전일 종가' });
+    cands.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (cands.length) return cands[0];
+    if (isNum(manual) && manual > 0) return { price: manual, date: '', src: '직접 입력' };
+    return null;
+  }
+  const won = (n) => fmt.format(Math.round(n)) + '원';
+  const pct = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2) + '%';
+  const tick = (p) => { const t = p < 2000 ? 1 : p < 5000 ? 5 : p < 20000 ? 10 : p < 50000 ? 50 : p < 200000 ? 100 : p < 500000 ? 500 : 1000; return Math.round(p / t) * t; };
+
+  function renderHoldings() {
+    const list = loadHolds();
+    const box = $('hold-list'); box.replaceChildren();
+    const sum = $('hold-summary');
+    let cost = 0, value = 0, priced = 0;
+    const rows = list.map((h) => { const pr = priceOf(h.code, h.manual); const v = pr ? pr.price * h.qty : null; cost += h.avg * h.qty; if (v != null) { value += v; priced++; } return { h, pr, v }; });
+    rows.forEach(({ h, pr, v }) => {
+      const card = el('article', 'hold-card');
+      const head = el('div', 'hold-head');
+      head.append(el('span', 'stock-name', h.name), el('span', 'stock-code', h.code));
+      const rm = el('button', 'icon-btn', '삭제'); rm.type = 'button'; rm.setAttribute('aria-label', h.name + ' 삭제');
+      rm.addEventListener('click', () => { saveHolds(loadHolds().filter((x) => x.code !== h.code)); holdMsg(h.name + '을(를) 지웠어요.'); renderHoldings(); });
+      head.append(rm); card.append(head);
+      const g = el('dl', 'hold-grid');
+      const add = (k, val, cls) => { g.append(el('dt', null, k), el('dd', cls, val)); };
+      add('수량', fmt.format(h.qty) + '주'); add('평단', won(h.avg)); add('매수 금액', won(h.avg * h.qty));
+      if (pr) {
+        const r = (pr.price - h.avg) / h.avg * 100;
+        add('현재가', won(pr.price) + (pr.date ? ` (${pr.date} ${pr.src})` : ` (${pr.src})`));
+        add('평가 금액', won(v)); add('수익률', pct(r), tone(r)); add('평가 손익', signed(Math.round(v - h.avg * h.qty)) + '원', tone(v - h.avg * h.qty));
+        if (value > 0 && priced === rows.length) add('비중', (v / value * 100).toFixed(1) + '%', v / value > 0.3 ? 'warn' : '');
+      } else {
+        add('현재가', '가격 정보 없음', 'muted');
+      }
+      card.append(g);
+      if (!latestPrices[h.code] && !((current && current.stocks) || []).some((x) => x.code === h.code)) {
+        const f = el('form', 'manual-price'); const inp = el('input'); inp.type = 'number'; inp.min = '1'; inp.placeholder = '현재가 직접 입력(원)'; if (h.manual) inp.value = h.manual;
+        const sb = el('button', 'btn small', '적용'); sb.type = 'submit'; f.append(inp, sb);
+        f.addEventListener('submit', (e) => { e.preventDefault(); const val = Number(inp.value); const all = loadHolds(); const x = all.find((y) => y.code === h.code); if (x) { x.manual = val > 0 ? val : undefined; saveHolds(all); renderHoldings(); } });
+        card.append(f);
+      }
+      box.append(card);
+    });
+    sum.hidden = !rows.length; sum.replaceChildren();
+    if (rows.length) {
+      const items = [['보유 종목', rows.length + '개'], ['매수 금액 합계', won(cost)]];
+      if (priced === rows.length) { const r = (value - cost) / cost * 100; items.push(['평가 금액 합계', won(value)], ['전체 수익률', pct(r), tone(r)]); }
+      items.forEach(([k, v, c]) => { const d = el('div', 'stat'); d.append(el('span', 'stat-label', k), el('span', 'stat-value ' + (c || ''), v)); sum.append(d); });
+    }
+    $('hold-price-note').textContent = rows.length ? '현재가는 가장 최근 종가예요. 키움 연결 후에는 모든 종목 가격이 자동으로 채워져요. 아침 브리핑에 없는 종목은 현재가를 직접 넣을 수 있어요.' : '';
+    renderExitGuide(rows, value, priced === rows.length);
+  }
+
+  function setupHoldings() {
+    bindSearch('hold-search', 'hold-results', (code, name, input) => { holdPick = { code, name }; input.value = name + ' (' + code + ')'; $('hold-qty').focus(); }, '＋');
+    $('hold-search').addEventListener('input', () => { holdPick = null; });
+    $('hold-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!holdPick) { holdMsg('먼저 종목을 검색해서 골라 주세요.'); return; }
+      const qty = Math.floor(Number($('hold-qty').value)); const avg = Number($('hold-avg').value);
+      if (!(qty > 0) || !(avg > 0)) { holdMsg('수량과 평단을 숫자로 넣어 주세요.'); return; }
+      const all = loadHolds(); const ex = all.find((x) => x.code === holdPick.code);
+      if (ex) { const nq = ex.qty + qty; ex.avg = Math.round((ex.avg * ex.qty + avg * qty) / nq); ex.qty = nq; holdMsg(holdPick.name + ' 수량을 합치고 평단을 다시 계산했어요.'); }
+      else { if (all.length >= 30) { holdMsg('최대 30종목까지 넣을 수 있어요.'); return; } all.push({ code: holdPick.code, name: holdPick.name, qty, avg }); holdMsg(holdPick.name + '을(를) 추가했어요. 이 기기에만 저장돼요.'); }
+      saveHolds(all); holdPick = null; $('hold-form').reset(); renderHoldings();
+    });
+  }
+
+  // ---------- 익절 · 추가 매수 · 추가 매도 ----------
+  function renderExitGuide(rows, total, allPriced) {
+    const box = $('exit-list'); box.replaceChildren();
+    if (!rows.length) { box.append(el('p', 'muted', '위에서 종목을 추가하면 여기에 나와요.')); return; }
+    const guides = (current && current.positions_guide) || {};
+    rows.forEach(({ h, pr, v }) => {
+      const g = guides[h.code] || {};
+      const w = ((current && current.watchlist) || []).find((x) => x.code === h.code);
+      const st = ((current && current.stocks) || []).find((x) => x.code === h.code);
+      const card = el('article', 'exit-card');
+      const head = el('div', 'hold-head'); head.append(el('span', 'stock-name', h.name), el('span', 'stock-code', h.code));
+      const verdict = g.verdict || (w && w.entry);
+      if (verdict) head.append(el('span', 'tag' + (verdict === '회피' ? ' hot' : ''), '운용부: ' + verdict));
+      card.append(head);
+      const r = pr ? (pr.price - h.avg) / h.avg * 100 : null;
+      // 지금 어느 단계인지 한 줄로
+      let now = '현재가를 알 수 없어 단계를 판단하지 못했어요.';
+      if (r != null) {
+        if (r >= 30) now = '익절 2차 구간이에요(+30% 이상). 남은 물량은 5일선 이탈 때 정리하는 걸 고려해요.';
+        else if (r >= 15) now = '익절 1차 구간이에요(+15% 이상). 1/3 익절을 고려해요.';
+        else if (r <= -15) now = '비중 축소 검토 구간이에요(−15% 이하). 운용부 판단과 200일선을 확인해요.';
+        else if (r <= -10) now = verdict === '회피' ? '−10% 아래지만 운용부가 회피라서 추가 매수는 하지 않아요.' : '추가 매수 검토 구간이에요(−10% 이하). 버핏 기준 통과와 운용부 판단을 확인해요.';
+        else now = '지금은 기다리는 구간이에요(' + pct(r) + ').';
+      }
+      card.append(el('p', 'exit-now ' + (r == null ? 'muted' : r >= 15 ? 'up' : r <= -10 ? 'down' : ''), now));
+      const ul = el('ul', 'exit-rules');
+      const li = (label, text, cls) => { const x = el('li', cls); x.append(el('b', null, label + ' '), text); ul.append(x); };
+      li('익절 1차', won(tick(h.avg * 1.15)) + ' (+15%)에서 1/3', 'tp');
+      li('익절 2차', won(tick(h.avg * 1.30)) + ' (+30%)에서 1/3, 나머지는 5일선 이탈 때', 'tp');
+      li('추가 매수', verdict === '회피' ? '운용부 판단이 회피라 하지 않아요' : won(tick(h.avg * 0.90)) + ' (−10%) 이하에서 처음 금액의 1/3 이내', 'ab');
+      li('추가 매도', won(tick(h.avg * 0.85)) + ' (−15%) 이하, 200일선 이탈, 회피 전환 중 하나면 일부 축소', 'tr');
+      if (allPriced && total > 0 && v / total > 0.3) li('비중', '이 종목이 전체의 ' + (v / total * 100).toFixed(0) + '%예요. 30%가 넘으면 일부 줄이는 걸 고려해요.', 'tr');
+      if (st && isNum(st.roe)) li('버핏 기준', `ROE ${st.roe}% · PER ${st.per ?? '–'}배 · PBR ${st.pbr ?? '–'}배`, 'muted');
+      card.append(ul);
+      const ai = [['익절', g.take_profit], ['추가 매수', g.add_buy], ['추가 매도', g.trim]].filter(([, t]) => asList(t).length);
+      if (ai.length || g.note) {
+        const box2 = el('div', 'exit-ai'); box2.append(el('p', 'pick-label', 'AI팀 종목별 조건' + (current && current.date ? ` (${current.date})` : '')));
+        ai.forEach(([k, t]) => { const p2 = el('p', 'small'); p2.append(el('b', null, k + ': '), asList(t).join(' · ')); box2.append(p2); });
+        if (g.note) box2.append(el('p', 'muted small', g.note));
+        card.append(box2);
+      }
+      box.append(card);
+    });
+  }
+
+  // ---------- 레퍼런스팀 ----------
+  async function loadReference() {
+    let r;
+    try { const res = await fetch('data/reference.json', { cache: 'no-store' }); if (!res.ok) return; r = await res.json(); }
+    catch (e) { return; }
+    const box = $('ref-list'); box.replaceChildren();
+    const items = r.items || [];
+    if (!items.length) box.append(el('p', 'muted', '아직 비교한 글이 없어요.'));
+    items.forEach((it) => {
+      const card = el('article', 'ref-card');
+      const h = el('div', 'ref-head');
+      h.append(el('span', 'date-badge', it.date || '날짜 미확인'), el('span', 'tag', it.source || '출처'), el('h3', null, it.title || ''));
+      card.append(h);
+      const cols = el('div', 'ref-cols');
+      const c1 = el('div', 'ref-col theirs'); c1.append(el('p', 'pick-label', '이효석아카데미 관점')); asList(it.their_view).forEach((t) => c1.append(el('p', null, t)));
+      const c2 = el('div', 'ref-col ours'); c2.append(el('p', 'pick-label', '우리 AI팀 분석')); asList(it.our_view).forEach((t) => c2.append(el('p', null, t)));
+      cols.append(c1, c2); card.append(cols);
+      if (asList(it.agree).length) block(card, '같은 점', it.agree, 'ref-agree');
+      if (asList(it.differ).length) block(card, '다른 점', it.differ, 'ref-differ');
+      if (it.takeaway) { const p2 = el('p', 'ref-take'); p2.append(el('b', null, '운용부 한 줄: '), it.takeaway); card.append(p2); }
+      const u = safeUrl(it.url); if (u) { const p3 = el('p', 'muted small'); p3.append(linkA('원문 보기', u)); card.append(p3); }
+      box.append(card);
+    });
+    $('ref-note').textContent = r.note || '';
+  }
+
+  // ---------- 카테고리 탭 ----------
+  const OLD = { 'latest-news': 'home', market: 'home', events: 'market-news', compare: 'market-news', themes: 'market-news', news: 'market-news', picks: 'recommend', danta: 'danta-tab', watch: 'watch-tab', team: 'about', top: 'home' };
+  function route() {
+    const raw = location.hash.replace(/^#/, '');
+    const pages = [...new Set([...document.querySelectorAll('.page')].map((p) => p.dataset.page))];
+    let name = raw.split('&')[0];
+    if (raw.startsWith('d=')) name = 'home';
+    if (!pages.includes(name)) name = OLD[name] || 'home';
+    document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.dataset.page === name));
+    document.querySelectorAll('.nav a').forEach((a) => { const on = a.dataset.tab === name; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const navA = document.querySelector(`.nav a[data-tab="${name}"]`); if (navA && navA.scrollIntoView) navA.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (OLD[raw] && $(raw)) $(raw).scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
   async function init() {
     let idx;
     try { idx = await (await fetch('data/index.json', { cache: 'no-store' })).json(); }
@@ -426,12 +604,13 @@
     const sel = $('date-select');
     const dates = [...idx.dates].sort().reverse();
     dates.forEach((d) => sel.append(new Option(d, d)));
-    const fromHash = location.hash.startsWith('#d=') ? location.hash.slice(3) : null;
+    const m = location.hash.match(/d=(\d{4}-\d{2}-\d{2})/); const fromHash = m ? m[1] : null;
     const start = dates.includes(fromHash) ? fromHash : idx.latest;
     sel.value = start;
-    sel.addEventListener('change', () => { history.replaceState(null, '', '#d=' + sel.value); load(sel.value); });
+    sel.addEventListener('change', () => { load(sel.value); });
     load(start);
     loadLatestNews();
+    loadReference();
   }
 
   // ===== 차트 확대·축소 보기 (마우스 휠, 드래그, 폰 두 손가락 핀치, 두 번 탭) =====
@@ -520,5 +699,7 @@
   }
 
   setupSearch();
+  setupHoldings();
+  route();
   init();
 })();
