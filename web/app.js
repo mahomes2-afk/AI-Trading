@@ -36,8 +36,8 @@
     ((m && m.sources) || []).forEach((x, i) => { if (i) ms.append(', '); const u = safeUrl(x.url); ms.append(u ? linkA(x.name, u) : el('span', null, x.name)); });
   }
 
-  function renderEvents(events) {
-    const box = $('events-list'); box.replaceChildren();
+  function renderEvents(events, boxId) {
+    const box = $(boxId || 'events-list'); box.replaceChildren();
     if (!events.length) { box.append(el('p', 'empty', '다가올 주요 이벤트가 없어요.')); return; }
     events.forEach((e) => {
       const item = el('article', 'event');
@@ -398,6 +398,27 @@
     }
   }
 
+  // ---------- 최신 뉴스 (주말·휴일에도 갱신) ----------
+  async function loadLatestNews() {
+    let n;
+    try { const r = await fetch('data/news_latest.json', { cache: 'no-store' }); if (!r.ok) return; n = await r.json(); }
+    catch (e) { return; }
+    const items = n.items || [];
+    if (!items.length && !(n.events || []).length) return;
+    $('latest-news').hidden = false;
+    const t = new Date(n.updated_at);
+    $('latest-label').textContent = (n.label || '') + (isNaN(t) ? '' : ' · ' + t.toLocaleString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Seoul' }) + ' 갱신');
+    $('latest-basis').textContent = n.basis || '';
+    const box = $('latest-items'); box.replaceChildren();
+    items.forEach((it) => {
+      const card = el('article', 'news-item');
+      const h = el('p', 'news-name'); h.append(el('span', 'tag', it.group || '뉴스'), ' ', it.title || ''); card.append(h, newsBody(it)); box.append(card);
+    });
+    $('latest-events-wrap').hidden = !(n.events || []).length;
+    if ((n.events || []).length) renderEvents(n.events, 'latest-events');
+    $('latest-note').textContent = n.note || '';
+  }
+
   async function init() {
     let idx;
     try { idx = await (await fetch('data/index.json', { cache: 'no-store' })).json(); }
@@ -410,6 +431,7 @@
     sel.value = start;
     sel.addEventListener('change', () => { history.replaceState(null, '', '#d=' + sel.value); load(sel.value); });
     load(start);
+    loadLatestNews();
   }
 
   // ===== 차트 확대·축소 보기 (마우스 휠, 드래그, 폰 두 손가락 핀치, 두 번 탭) =====

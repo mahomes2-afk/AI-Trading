@@ -177,6 +177,9 @@ ul.plain{margin:0;padding-left:18px}
 .card-danta .ops{border-left:3px solid var(--mint-b);padding-left:10px;margin-top:8px}
 .card-danta a{color:var(--brand)}
 #danta-disclaimer{margin-top:14px}
+.card-latest{background:var(--mint);border-color:var(--mint-b)}
+.latest-grid{margin-bottom:12px}
+.card-latest .tag{margin-right:4px}
 .site-footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:20px;font-size:14px}
 .site-footer p{margin:0 0 6px}
 
