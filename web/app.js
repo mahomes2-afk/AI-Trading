@@ -563,7 +563,7 @@
     catch (e) { return; }
     const box = $('ref-list'); box.replaceChildren();
     const items = r.items || [];
-    if (!items.length) box.append(el('p', 'muted', '아직 비교한 글이 없어요.'));
+    if (!items.length) box.append(el('p', 'muted', '아직 비교한 글이 없어요. 새 유료 글을 전달받으면 여기에 비교 결과가 올라와요.'));
     items.forEach((it) => {
       const card = el('article', 'ref-card');
       const h = el('div', 'ref-head');
