@@ -16,6 +16,7 @@
       <span class="brand-text">Road To Omaha</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
+      <a href="#latest-news">최신 뉴스</a>
       <a href="#market">시장 온도</a>
       <a href="#events">이벤트</a>
       <a href="#compare">전날 비교</a>
@@ -62,6 +63,13 @@
 
   <div class="container">
     <div class="notice" id="sample-notice" hidden>지금 보이는 숫자는 화면 모양을 보여주기 위한 <b>예시 데이터</b>예요. 투자 판단에 쓰지 마세요.</div>
+
+    <section class="card card-latest" id="latest-news" hidden>
+      <div class="section-head"><h2>최신 뉴스 <small id="latest-label"></small></h2><p class="muted" id="latest-basis"></p></div>
+      <div class="news-grid latest-grid" id="latest-items"></div>
+      <div id="latest-events-wrap"><p class="pick-label">다가올 이벤트 (최신)</p><div class="event-list" id="latest-events"></div></div>
+      <p class="muted small" id="latest-note"></p>
+    </section>
 
     <ol class="flow" aria-label="위원회가 일하는 순서">
       <li class="f1">종목 찾기</li><li class="f2">실적</li><li class="f3">뉴스·공시</li><li class="f4">리스크팀 반박</li><li class="f5">운용부 최종 결정</li>
