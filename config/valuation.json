@@ -1,16 +1,83 @@
 {
-  "_설명": "운용부가 쓰는 내재가치 계산 재료예요. 실적팀이 분기 실적 발표(2·5·8·11월) 뒤에 고쳐요. 내재가치 = 정상 EPS × 15(버핏 기준 PER 상한). 반도체처럼 경기를 크게 타는 종목은 지금 이익이 꼭대기일 수 있어서 이익을 절반(haircut 0.5)으로 줄여 계산해요.",
+  "_설명": "운용부가 쓰는 내재가치 계산 재료예요. 실적팀이 분기 실적 발표(2·5·8·11월) 뒤에 고쳐요. 기본: 내재가치 = 정상 EPS × 15(버핏 기준 PER 상한). 반도체(cyclical)는 ①지금 이익을 절반으로 깎은 값 ②경기 한 바퀴 평균 이익(cycle_eps) 두 방식의 평균. 금융주는 BPS × pbr_cap(2배)을 넘지 않게 해요.",
   "per_cap": 15,
   "stocks": {
-    "005930": {"name": "삼성전자", "kind": "cyclical", "eps": 45848, "haircut": 0.5, "eps_basis": "2026년 3분기 주당순이익 11,462원 × 4 (연환산)", "as_of": "2026-10-29", "source": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-2026%EB%85%84-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EB%B0%9C%ED%91%9C"},
-    "000660": {"name": "SK하이닉스", "kind": "cyclical", "eps": 218560, "haircut": 0.5, "eps_basis": "2026년 3분기 순이익 39.8조원 ÷ 약 7.28억주 × 4 (연환산, 대략값)", "as_of": "2026-10-28", "source": "https://news.skhynix.co.kr/q3-2026-business-results/"},
-    "138040": {"name": "메리츠금융지주", "kind": "stock", "eps": 13375, "haircut": 1.0, "eps_basis": "2025년 EPS (키움증권 추정)", "as_of": "2026-02-12", "source": "https://bbn.kiwoom.com/rfCR11925"},
-    "021240": {"name": "코웨이", "kind": "stock", "eps": 8490, "haircut": 1.0, "eps_basis": "2025년 ROE 18.14% × 평균 BPS 46,797원 (한국경제 재무요약으로 계산)", "as_of": "2025-12-31", "source": "https://markets.hankyung.com/stock/021240/financial-summary"},
-    "086280": {"name": "현대글로비스", "kind": "stock", "eps": 23117, "haircut": 1.0, "eps_basis": "2025년 EPS", "as_of": "2025-12-31", "source": "https://markets.hankyung.com/stock/086280/financial-summary"}
+    "005930": {
+      "name": "삼성전자",
+      "kind": "cyclical",
+      "eps": 45848,
+      "haircut": 0.5,
+      "eps_basis": "2026년 3분기 주당순이익 11,462원 × 4 (연환산)",
+      "as_of": "2026-10-29",
+      "source": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-2026%EB%85%84-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EB%B0%9C%ED%91%9C",
+      "cycle_eps": [
+        5777,
+        8057,
+        2131,
+        4950,
+        6605,
+        45848
+      ],
+      "cycle_basis": "2021~2025년 EPS(한국경제 재무요약)와 2026년 연환산 EPS의 평균"
+    },
+    "000660": {
+      "name": "SK하이닉스",
+      "kind": "cyclical",
+      "eps": 218560,
+      "haircut": 0.5,
+      "eps_basis": "2026년 3분기 순이익 39.8조원 ÷ 약 7.28억주 × 4 (연환산, 대략값)",
+      "as_of": "2026-10-28",
+      "source": "https://news.skhynix.co.kr/q3-2026-business-results/",
+      "cycle_eps": [
+        13989,
+        3242,
+        -13244,
+        28732,
+        62044,
+        218560
+      ],
+      "cycle_basis": "2021~2025년 EPS(한국경제 재무요약)와 2026년 연환산 EPS의 평균"
+    },
+    "138040": {
+      "name": "메리츠금융지주",
+      "kind": "stock",
+      "eps": 13375,
+      "haircut": 1.0,
+      "eps_basis": "2025년 EPS (키움증권 추정)",
+      "as_of": "2026-02-12",
+      "source": "https://bbn.kiwoom.com/rfCR11925",
+      "bps": 62840,
+      "pbr_cap": 2.0,
+      "bps_basis": "2025년 BPS (키움증권 추정)"
+    },
+    "021240": {
+      "name": "코웨이",
+      "kind": "stock",
+      "eps": 8490,
+      "haircut": 1.0,
+      "eps_basis": "2025년 ROE 18.14% × 평균 BPS 46,797원 (한국경제 재무요약으로 계산)",
+      "as_of": "2025-12-31",
+      "source": "https://markets.hankyung.com/stock/021240/financial-summary"
+    },
+    "086280": {
+      "name": "현대글로비스",
+      "kind": "stock",
+      "eps": 23117,
+      "haircut": 1.0,
+      "eps_basis": "2025년 EPS",
+      "as_of": "2025-12-31",
+      "source": "https://markets.hankyung.com/stock/086280/financial-summary"
+    }
   },
   "etfs": {
-    "360750": {"name": "TIGER 미국S&P500"},
-    "069500": {"name": "KODEX 200"},
-    "458730": {"name": "TIGER 미국배당다우존스"}
+    "360750": {
+      "name": "TIGER 미국S&P500"
+    },
+    "069500": {
+      "name": "KODEX 200"
+    },
+    "458730": {
+      "name": "TIGER 미국배당다우존스"
+    }
   }
 }

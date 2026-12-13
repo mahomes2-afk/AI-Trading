@@ -685,7 +685,7 @@
     if (!s) { box.append(el('p', 'muted', '아직 신호 데이터가 없어요.')); return; }
     $('sig-date').textContent = `${s.price_date} 종가 기준`;
     const m = s.market || {};
-    $('sig-market').textContent = `시장: 코스피 ${fmt.format(m.close)} (${m.change_pct > 0 ? '+' : ''}${m.change_pct}%), 고점 대비 ${m.from_high_pct}%, ${m.trend}` + (m.fear ? ' · 공포 상태(버핏: 남들이 두려워할 때 기회를 봐요)' : '');
+    $('sig-market').textContent = `시장: 코스피 ${fmt.format(m.close)} (${m.change_pct > 0 ? '+' : ''}${m.change_pct}%), 고점 대비 ${m.from_high_pct}%, ${m.trend}` + (m.fear ? ' · 공포 상태: 반등 신호가 나오기 전에는 사지 않아요' : '');
     (s.items || []).forEach((it) => {
       const p = (plan || []).find((x) => x.code === it.code);
       const c = el('article', 'sig-card ' + (ACT_CLS[it.action] || ''));
@@ -707,7 +707,7 @@
       add('5일선 · 200일선', isNum(ch.ma5) ? `${won(ch.ma5)} · ${isNum(ch.ma200) ? won(ch.ma200) : '–'} (${ch.trend})` : null);
       if (p) add('1회분', `${p.unit || 1}주 (계획 ${p.shares}주)`);
       c.append(g);
-      if (it.eps_basis) c.append(el('p', 'muted small', `내재가치 재료: ${it.eps_basis}${it.haircut < 1 ? ', 경기 꼭대기 위험으로 이익 ' + Math.round((1 - it.haircut) * 100) + '% 깎음' : ''} × PER 15 (${it.as_of})`));
+      if (it.iv_note || it.eps_basis) c.append(el('p', 'muted small', `내재가치 계산: ${it.iv_note || it.eps_basis + ' × PER 15'} (${it.as_of})`));
       box.append(c);
     });
   }

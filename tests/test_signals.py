@@ -38,9 +38,19 @@ def test_cheap_and_rebounding_buys():
     assert stock_signal(ch, iv=ch.close / 0.7, market=CALM)["action"] == "매수"
 
 
-def test_very_cheap_in_market_fear_buys_one_unit():
+def test_no_falling_knife_even_in_market_fear():
     ch = chart_state(falling())
-    assert stock_signal(ch, iv=ch.close / 0.5, market=FEAR)["action"] == "매수"
+    assert stock_signal(ch, iv=ch.close / 0.5, market=FEAR)["action"] == "매수 대기"
+
+
+def test_rebound_waits_when_market_below_ma5():
+    ch = chart_state(bounce())
+    assert stock_signal(ch, iv=ch.close / 0.7, market={"fear": False, "above_ma5": False})["action"] == "매수 대기"
+
+
+def test_cyclical_uses_average_of_two_methods_and_financial_pbr_cap():
+    assert intrinsic_value({"eps": 1000, "haircut": 0.5, "cycle_eps": [100, 300]}) == (7500 + 3000) / 2
+    assert intrinsic_value({"eps": 1000, "bps": 4000, "pbr_cap": 2.0}) == 8000
 
 
 def test_overvalued_rising_holds_until_ma5_break():
