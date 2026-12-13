@@ -526,11 +526,7 @@
         head.append(el('span', 'tag hot', '단기매매'));
         card.append(head);
         card.append(el('p', 'exit-now ' + (r0 != null && r0 <= -5 ? 'down' : ''), r0 == null ? '현재가를 알 수 없어요.' : r0 <= -7 ? `손절 구간이에요(${pct(r0)}). 정리해요.` : r0 <= -5 ? `손절 주의(${pct(r0)}).` : `지금 수익률 ${pct(r0)}.`));
-        const u = el('ul', 'exit-rules');
-        const l1 = el('li', 'tr'); l1.append(el('b', null, '손절 '), `${won(tick(h.avg * 0.93))} (−7%) 이하면 정리`); u.append(l1);
-        const l2 = el('li', 'tr'); l2.append(el('b', null, '주의 '), `${won(tick(h.avg * 0.95))} (−5%)부터 알림`); u.append(l2);
-        const l3 = el('li', 'muted'); l3.append(el('b', null, '한 달 한도 '), '이번 달 단기 손실이 −27만원이면 그달 중단 (판 뒤에 위 "단기매매 손익 기록"에 적어 주세요)'); u.append(l3);
-        card.append(u); box.append(card); return;
+        box.append(card); return;
       }
       const sg0 = signals && (signals.items || []).find((x) => x.code === h.code);
       if (sg0) head.append(el('span', 'tag', '오늘의 신호: ' + sg0.action));
@@ -544,16 +540,9 @@
         card.append(el('p', 'exit-now ' + (ACT_CLS[sg.action] === 'sell' ? 'up' : ACT_CLS[sg.action] === 'buy' ? 'down' : ''), `${act}: ${sg.why}` + (r != null ? ` (내 수익률 ${pct(r)})` : '')));
         const ul2 = el('ul', 'exit-rules');
         const li2 = (label, text, cls) => { const x = el('li', cls); x.append(el('b', null, label + ' '), text); ul2.append(x); };
-        if (sg.type === 'stock') {
-          li2('익절 1차', `${won(sg.levels.trim1)} 이상(내재가치의 130%)에서 1/3, 종가가 5일선 아래로 내려오는 날`, 'tp');
-          li2('익절 2차', `${won(sg.levels.trim2)} 이상(160%)에서 1/3 더. 나머지는 계속 보유`, 'tp');
-          li2('추가 매수', `${won(sg.levels.buy)} 이하(내재가치의 80%)에서 반등 신호가 나오면 1회분`, 'ab');
-          li2('매도 검토', '가격이 아니라 펀더멘털: 버핏 기준 2분기 연속 탈락이나 사업 훼손 뉴스가 나올 때', 'tr');
-        } else {
-          li2('ETF', 'ETF는 팔지 않고 1년에 한 번 비중만 맞춰요. 52주 고점 대비 −10% 이상 + 반등 신호면 1회분 추가', 'ab');
-        }
-        if (allPriced && total > 0 && v / total > 0.2) li2('비중', '이 종목이 전체의 ' + (v / total * 100).toFixed(0) + '%예요. 20%가 넘으면 신호와 상관없이 일부 줄여요.', 'tr');
-        card.append(ul2); box.append(card); return;
+        if (allPriced && total > 0 && v / total > 0.2) li2('비중', '이 종목이 전체의 ' + (v / total * 100).toFixed(0) + '%예요. 20%가 넘어서 신호와 상관없이 일부 줄여요.', 'tr');
+        if (ul2.childNodes.length) card.append(ul2);
+        box.append(card); return;
       }
       // 지금 어느 단계인지 한 줄로
       let now = '현재가를 알 수 없어 단계를 판단하지 못했어요.';
@@ -567,13 +556,12 @@
       card.append(el('p', 'exit-now ' + (r == null ? 'muted' : r >= 15 ? 'up' : r <= -10 ? 'down' : ''), now));
       const ul = el('ul', 'exit-rules');
       const li = (label, text, cls) => { const x = el('li', cls); x.append(el('b', null, label + ' '), text); ul.append(x); };
-      li('익절 1차', won(tick(h.avg * 1.15)) + ' (+15%)에서 1/3', 'tp');
-      li('익절 2차', won(tick(h.avg * 1.30)) + ' (+30%)에서 1/3, 나머지는 5일선 이탈 때', 'tp');
-      li('추가 매수', verdict === '회피' ? '운용부 판단이 회피라 하지 않아요' : won(tick(h.avg * 0.90)) + ' (−10%) 이하에서 처음 금액의 1/3 이내', 'ab');
-      li('추가 매도', won(tick(h.avg * 0.85)) + ' (−15%) 이하, 200일선 이탈, 회피 전환 중 하나면 일부 축소', 'tr');
-      if (allPriced && total > 0 && v / total > 0.3) li('비중', '이 종목이 전체의 ' + (v / total * 100).toFixed(0) + '%예요. 30%가 넘으면 일부 줄이는 걸 고려해요.', 'tr');
-      if (st && isNum(st.roe)) li('버핏 기준', `ROE ${st.roe}% · PER ${st.per ?? '–'}배 · PBR ${st.pbr ?? '–'}배`, 'muted');
-      card.append(ul);
+      if (r != null && r >= 30) li('익절 2차', '+30%를 넘었어요. 1/3을 팔고, 나머지는 5일선 이탈 때 정리해요.', 'tp');
+      else if (r != null && r >= 15) li('익절 1차', '+15%를 넘었어요. 1/3 익절을 고려해요.', 'tp');
+      if (r != null && r <= -15) li('추가 매도', '−15% 아래예요. 일부 축소를 검토해요.', 'tr');
+      else if (r != null && r <= -10 && verdict !== '회피') li('추가 매수', '−10% 아래예요. 버핏 기준을 통과하면 처음 금액의 1/3 이내로 더 살 수 있어요.', 'ab');
+      if (allPriced && total > 0 && v / total > 0.3) li('비중', '이 종목이 전체의 ' + (v / total * 100).toFixed(0) + '%예요. 30%가 넘어 일부 줄이는 걸 고려해요.', 'tr');
+      if (ul.childNodes.length) card.append(ul);
       const ai = [['익절', g.take_profit], ['추가 매수', g.add_buy], ['추가 매도', g.trim]].filter(([, t]) => asList(t).length);
       if (ai.length || g.note) {
         const box2 = el('div', 'exit-ai'); box2.append(el('p', 'pick-label', 'AI팀 종목별 조건' + (current && current.date ? ` (${current.date})` : '')));
