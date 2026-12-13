@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T20:05+09:00",
+ "generated_at": "2026-12-14T07:50+09:00",
  "price_date": "2026-12-11",
  "market": {
   "close": 5064.32,
@@ -17,24 +17,25 @@
   },
   "halt_buys": false,
   "temperature": {
-   "score": 34,
-   "label": "서늘",
+   "score": 59,
+   "label": "적정",
    "parts": {
     "vix": -4.9,
     "credit": -13.4,
+    "buffett": 25,
     "short_rate": -5.1,
     "long_rate": 0.8,
     "usdkrw": 4,
     "oil": 2.4
    },
-   "buffett_pct": null,
+   "buffett_pct": 151.0,
    "macro": {
     "short_rate": 4.24,
     "short_rate_chg": 0.31,
     "long_rate": 4.88,
     "long_rate_chg": -0.08,
-    "usdkrw": 1323.7,
-    "usdkrw_vs_avg": -7.7,
+    "usdkrw": 1324.9,
+    "usdkrw_vs_avg": -7.6,
     "oil": 77.2,
     "oil_chg": -23.9,
     "fed": {
