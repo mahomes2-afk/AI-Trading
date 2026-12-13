@@ -1,6 +1,6 @@
 import pytest
 
-from ai_trading.signals import chart_state, etf_signal, intrinsic_value, risk_state, stock_signal, temperature, zone_of
+from ai_trading.signals import chart_state, etf_signal, intrinsic_value, macro_parts, risk_state, stock_signal, temperature, zone_of
 
 CALM = {"fear": False}
 FEAR = {"fear": True}
@@ -101,3 +101,18 @@ def test_temperature_combines_indicators():
     assert hot["score"] > 75 and hot["label"] == "과열"
     cold = temperature(80.0, 45.0, -8.0)
     assert cold["score"] < 30 and cold["label"] == "공포"
+
+
+def test_macro_tightening_cools_temperature():
+    calm = {"short_rate_chg": 0.0, "long_rate_chg": 0.0, "usdkrw_vs_avg": 0.0, "oil_chg": 0.0}
+    tight = {"short_rate_chg": 1.0, "long_rate_chg": 0.8, "usdkrw_vs_avg": 8.0, "oil_chg": 40.0}
+    assert temperature(None, 20.0, 0.0, calm)["score"] == 50
+    assert temperature(None, 20.0, 0.0, tight)["score"] < 25
+    assert macro_parts({**calm, "oil_chg": -40.0})["oil"] == -3.0
+    assert macro_parts({**calm, "oil_chg": -20.0})["oil"] == 2.0
+
+
+def test_fed_expectation_overrides_short_rate_change():
+    base = {"short_rate_chg": 0.0, "long_rate_chg": 0.0, "usdkrw_vs_avg": 0.0, "oil_chg": 0.0}
+    assert macro_parts({**base, "fed": {"near": 4.0, "far": 4.5, "chg": 0.5}})["short_rate"] == -5.0
+    assert macro_parts({**base, "fed": {"near": 4.5, "far": 4.0, "chg": -0.5}})["short_rate"] == 4.0

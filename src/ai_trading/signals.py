@@ -94,10 +94,50 @@ def _clamp(x: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, x))
 
 
-def temperature(bi_pct: float | None, vix: float, credit_pct: float) -> dict:
+def macro_state(short_rate: list[float], long_rate: list[float], usdkrw: list[float], oil: list[float],
+                fed: dict | None = None) -> dict:
+    """거시 4변수: 금리(미 3개월 국채), 장기국채(미 10년), 원·달러 환율, 유가(WTI).
+
+    3개월(63거래일) 변화와 1년 평균 대비 위치로 '돈줄이 조이는지'를 봐요.
+    """
+    d63 = lambda xs: xs[-1] - xs[-64] if len(xs) > 64 else 0.0
+    pct63 = lambda xs: (xs[-1] / xs[-64] - 1) * 100 if len(xs) > 64 else 0.0
+    avg = lambda xs: sum(xs[-250:]) / len(xs[-250:])
+    out = {
+        "short_rate": round(short_rate[-1], 2), "short_rate_chg": round(d63(short_rate), 2),
+        "long_rate": round(long_rate[-1], 2), "long_rate_chg": round(d63(long_rate), 2),
+        "usdkrw": round(usdkrw[-1], 1), "usdkrw_vs_avg": round((usdkrw[-1] / avg(usdkrw) - 1) * 100, 1),
+        "oil": round(oil[-1], 2), "oil_chg": round(pct63(oil), 1),
+    }
+    if fed:
+        out["fed"] = fed   # 연방기금 선물: 다음 달 예상 금리(near), 6개월 뒤(far), 변화(chg, %p)
+    return out
+
+
+def macro_parts(m: dict) -> dict:
+    """금리가 빠르게 오르거나, 원화가 약하거나, 유가가 급등하면 온도를 내려요(돈줄이 조여서 시장이 식기 쉬움)."""
+    oc = m["oil_chg"]
+    if oc >= 0:
+        oil = _clamp(-oc * 0.2, -6, 0)
+    elif oc > -30:
+        oil = _clamp(-oc * 0.1, 0, 3)   # 기름값이 내리면 수입국 한국에 약간 좋음
+    else:
+        oil = -3.0                        # 30% 넘게 폭락하면 경기 침체 걱정
+    # 금리: 시장이 앞으로 6개월 동안 예상하는 기준금리 변화(FedWatch와 같은 선물). 없으면 지난 3개월 단기금리 변화.
+    rate_move = m["fed"]["chg"] if m.get("fed") else m["short_rate_chg"]
+    return {
+        "short_rate": _clamp(-rate_move * 10, -8, 4),
+        "long_rate": _clamp(-m["long_rate_chg"] * 10, -8, 4),
+        "usdkrw": _clamp(-m["usdkrw_vs_avg"], -8, 4),
+        "oil": oil,
+    }
+
+
+def temperature(bi_pct: float | None, vix: float, credit_pct: float, macro: dict | None = None) -> dict:
     """시장 온도 0~100 (0 공포, 50 적정, 100 과열).
 
-    버핏 지수가 높으면(비쌈) 온도가 오르고, VIX가 높거나 하이일드가 약하면(공포·신용 불안) 온도가 내려가요.
+    버핏 지수가 높으면(비쌈) 온도가 오르고, VIX가 높거나 하이일드가 약하면(공포·신용 불안) 내려가요.
+    거시 4변수(금리, 장기국채, 환율, 유가)는 돈줄이 조이는 쪽이면 내려가요.
     """
     parts = {
         "vix": _clamp((20 - vix) * 1.5, -20, 15),
@@ -105,9 +145,12 @@ def temperature(bi_pct: float | None, vix: float, credit_pct: float) -> dict:
     }
     if bi_pct is not None:
         parts["buffett"] = _clamp((bi_pct - 100) * 0.5, -25, 25)
+    if macro:
+        parts.update(macro_parts(macro))
     score = round(_clamp(50 + sum(parts.values()), 0, 100))
     label = "공포" if score < 30 else "서늘" if score < 45 else "적정" if score <= 60 else "더움" if score <= 75 else "과열"
-    return {"score": score, "label": label, "parts": {k: round(v, 1) for k, v in parts.items()}, "buffett_pct": bi_pct}
+    return {"score": score, "label": label, "parts": {k: round(v, 1) for k, v in parts.items()},
+            "buffett_pct": bi_pct, "macro": macro}
 
 
 def intrinsic_value(v: dict, per_cap: float = 15) -> float:
