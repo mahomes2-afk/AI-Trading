@@ -582,6 +582,87 @@
     $('ref-note').textContent = r.note || '';
   }
 
+  // ---------- 투자 보고서 ----------
+  const manwon = (n) => fmt.format(Math.round(n / 10000)) + '만원';
+  const rpct = (n, t) => (n / t * 100).toFixed(1) + '%';
+  const SECTOR_COLORS = ['#5b8def', '#e0607e', '#36a36c', '#e39b2f', '#8a6be0', '#2fb3c4', '#c9a227', '#7d8799', '#b0b7c4'];
+  function stack(barId, legId, parts, total) {
+    const bar = $(barId), leg = $(legId); bar.replaceChildren(); leg.replaceChildren();
+    parts.forEach((pt, i) => {
+      const c = SECTOR_COLORS[i % SECTOR_COLORS.length];
+      const seg = el('span', 'seg'); seg.style.width = (pt.v / total * 100) + '%'; seg.style.background = c; seg.title = `${pt.k} ${rpct(pt.v, total)}`;
+      bar.append(seg);
+      const li = el('li'); const dot = el('i'); dot.style.background = c;
+      li.append(dot, el('span', null, pt.k), el('b', null, `${manwon(pt.v)} · ${rpct(pt.v, total)}`)); leg.append(li);
+    });
+  }
+  async function loadReport() {
+    let r;
+    try { const res = await fetch('data/portfolio_report.json', { cache: 'no-store' }); if (!res.ok) return; r = await res.json(); }
+    catch (e) { return; }
+    const items = r.items || [], total = r.total || 0;
+    $('rp-title').textContent = r.title || '투자 보고서';
+    $('rp-basis').textContent = r.price_basis || '';
+    fillList('rp-summary', r.summary);
+    const sec = new Map();
+    items.forEach((it) => sec.set(it.sector, (sec.get(it.sector) || 0) + it.amount));
+    if (r.short) sec.set('단기매매(따로 운용)', r.short);
+    if (r.cash) sec.set('예비금', r.cash);
+    stack('rp-sector-bar', 'rp-sector-legend', [...sec].map(([k, v]) => ({ k, v })).sort((a, b) => b.v - a.v), total);
+    const acc = { ISA: 0, '일반': 0 };
+    items.forEach((it) => { acc[it.account] = (acc[it.account] || 0) + it.amount; });
+    acc['일반'] += (r.short || 0) + (r.cash || 0);
+    stack('rp-acct-bar', 'rp-acct-legend', [{ k: 'ISA 계좌', v: acc.ISA }, { k: '일반 계좌(키움, 단기매매·예비금 포함)', v: acc['일반'] }], total);
+
+    const box = $('rp-items'); box.replaceChildren();
+    ['ISA', '일반'].forEach((acct) => {
+      box.append(el('p', 'pick-label', acct === 'ISA' ? 'ISA 계좌' : '일반 계좌 (키움)'));
+      items.filter((it) => it.account === acct).forEach((it) => {
+        const d = el('details', 'rp-item'); const sm = el('summary');
+        const nm = el('span', 'rp-name'); nm.append(el('span', 'stock-name', it.name), el('span', 'stock-code', it.code));
+        sm.append(nm, el('span', 'tag', it.kind === 'ETF' ? 'ETF' : it.sector), el('span', 'rp-amt', `${fmt.format(it.shares)}주 · ${manwon(it.amount)} (${rpct(it.amount, total)})`));
+        d.append(sm);
+        line(d, '버핏 기준', it.buffett, it.buffett && it.buffett.startsWith('통과') ? 'rp-pass' : null);
+        line(d, '고른 이유', it.why);
+        line(d, '위험', it.risk, 'rp-risk');
+        line(d, '기준 가격', fmt.format(it.price) + '원');
+        box.append(d);
+      });
+    });
+    if (r.short) { const p = el('p', 'muted small'); p.textContent = `단기매매 ${manwon(r.short)}은 일반 계좌에 따로 두고 "단타" 탭을 참고해요. 예비금 ${manwon(r.cash || 0)}은 수수료·가격 변동 대비용이에요.`; box.append(p); }
+
+    const tbl = $('rp-rounds'); tbl.replaceChildren();
+    const rounds = r.rounds || [];
+    const thead = el('thead'); const hr = el('tr'); hr.append(el('th', null, '종목'));
+    rounds.forEach((d, i) => { const [y, mo, da] = d.split('-').map(Number); const wd = new Date(Date.UTC(y, mo - 1, da)).getUTCDay(); hr.append(el('th', 'num', `${i + 1}차 ${mo}/${da}(${'일월화수목금토'[wd]})`)); });
+    thead.append(hr); tbl.append(thead);
+    const tb = el('tbody'); const sums = rounds.map(() => 0);
+    items.forEach((it) => {
+      const tr = el('tr'); tr.append(td(it.name));
+      (it.rounds || []).forEach((q, i) => { sums[i] += q * it.price; tr.append(td(q ? q + '주' : '–', 'num' + (q ? '' : ' muted'))); });
+      tb.append(tr);
+    });
+    const sr = el('tr', 'rp-sum'); sr.append(td('회차 합계(약)')); sums.forEach((v) => sr.append(td(manwon(v), 'num'))); tb.append(sr);
+    tbl.append(tb);
+    fillList('rp-round-notes', r.round_notes); fillList('rp-round-rules', r.round_rules);
+
+    const tl = $('rp-hold'); tl.replaceChildren();
+    (r.hold_plan || []).forEach((h) => { const li = el('li'); li.append(el('b', null, h.when), el('p', null, h.what)); tl.append(li); });
+
+    const tg = $('rp-teams'); tg.replaceChildren();
+    (r.teams || []).forEach((t) => {
+      const c = el('article', 'team rp-team ' + (t.cls || ''));
+      c.append(el('h3', null, t.team), el('p', 'rp-team-verdict', t.verdict || ''));
+      const ul = el('ul'); asList(t.points).forEach((x) => ul.append(el('li', null, x))); c.append(ul); tg.append(c);
+    });
+    const f = r.final || {};
+    $('rp-final-verdict').textContent = f.verdict || '';
+    fillList('rp-final', f.points);
+    $('rp-disclaimer').textContent = r.disclaimer || '';
+    const src = $('rp-sources'); src.replaceChildren();
+    (r.sources || []).forEach((s, i) => { const u = safeUrl(s.u); if (!u) return; if (i) src.append(', '); src.append(linkA(s.t, u)); });
+  }
+
   // ---------- 카테고리 탭 ----------
   const OLD = { 'latest-news': 'home', market: 'home', events: 'market-news', compare: 'market-news', themes: 'market-news', news: 'market-news', picks: 'recommend', danta: 'danta-tab', watch: 'watch-tab', team: 'about', top: 'home' };
   function route() {
@@ -611,6 +692,7 @@
     load(start);
     loadLatestNews();
     loadReference();
+    loadReport();
   }
 
   // ===== 차트 확대·축소 보기 (마우스 휠, 드래그, 폰 두 손가락 핀치, 두 번 탭) =====
