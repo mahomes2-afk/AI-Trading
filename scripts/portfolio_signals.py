@@ -40,8 +40,15 @@ def main() -> int:
         ch = chart_state(c)
         iv = intrinsic_value(v, cfg.get("per_cap", 15))
         s = stock_signal(ch, iv, market)
+        note = f"{v['eps_basis']} × PER 15"
+        if v.get("haircut", 1.0) < 1:
+            note = f"{v['eps_basis']}에서 이익 {round((1 - v['haircut']) * 100)}% 깎음 × PER 15"
+        if v.get("cycle_eps"):
+            note += f", 그리고 {v['cycle_basis']} × PER 15, 두 값의 평균"
+        if v.get("pbr_cap"):
+            note += f", 단 {v['bps_basis']} × PBR {v['pbr_cap']:g}배를 넘지 않게"
         out["items"].append({"code": code, "name": v["name"], "type": "stock", "intrinsic": round(iv),
-                             "eps_basis": v["eps_basis"], "haircut": v.get("haircut", 1.0), "as_of": v["as_of"],
+                             "eps_basis": v["eps_basis"], "iv_note": note, "haircut": v.get("haircut", 1.0), "as_of": v["as_of"],
                              "source": v.get("source"), "chart": to_dict(ch), **s})
     for code, v in cfg["etfs"].items():
         c, _ = closes(f"{code}.KS")

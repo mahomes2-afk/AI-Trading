@@ -13,8 +13,8 @@ BUY = 0.8          # 안전마진 20% 이상
 TRIM_1 = 1.3       # 내재가치보다 30% 비싸면 1/3 익절
 TRIM_2 = 1.6       # 60% 비싸면 1/3 더 익절
 ETF_DIP = -10.0    # 52주 고점 대비 이만큼 떨어지면 ETF 추가 매수 고려
-MARKET_FEAR_DAY = -3.0   # 코스피 하루 −3% 이하
-MARKET_FEAR_DD = -20.0   # 코스피 고점 대비 −20% 이하
+MARKET_FEAR_DAY = -3.0   # 코스피 하루 −3% 이하 (표시용)
+MARKET_FEAR_DD = -20.0   # 코스피 고점 대비 −20% 이하 (표시용)
 
 
 def sma(xs: list[float], n: int) -> float | None:
@@ -63,11 +63,18 @@ def market_state(kospi: list[float]) -> dict:
     fear = ch.change_pct <= MARKET_FEAR_DAY or ch.from_high_pct <= MARKET_FEAR_DD
     return {"close": round(ch.close, 2), "change_pct": round(ch.change_pct, 2),
             "from_high_pct": round(ch.from_high_pct, 1), "trend": ch.trend,
-            "fear": fear, "rebound": ch.rebound}
+            "fear": fear, "rebound": ch.rebound, "above_ma5": ch.close > ch.ma5}
 
 
 def intrinsic_value(v: dict, per_cap: float = 15) -> float:
-    return v["eps"] * v.get("haircut", 1.0) * per_cap
+    """내재가치. 반도체는 두 방식(이익 깎기, 경기 평균 이익)의 평균, 금융주는 PBR 상한을 둬요."""
+    iv = v["eps"] * v.get("haircut", 1.0) * per_cap
+    if v.get("cycle_eps"):
+        avg = sum(v["cycle_eps"]) / len(v["cycle_eps"])
+        iv = (iv + avg * per_cap) / 2
+    if v.get("bps") and v.get("pbr_cap"):
+        iv = min(iv, v["bps"] * v["pbr_cap"])
+    return iv
 
 
 def zone_of(ratio: float) -> str:
@@ -89,12 +96,12 @@ def stock_signal(ch: Chart, iv: float, market: dict) -> dict:
     levels = {"strong_buy": iv * STRONG_BUY, "buy": iv * BUY, "trim1": iv * TRIM_1, "trim2": iv * TRIM_2}
     ma5 = round(ch.ma5) if ch.ma5 else None
     if ratio <= BUY:
-        if ch.rebound:
-            action, why = "매수", f"{zone}이고 반등 신호(종가가 5일선 위 2일 연속, 5일선 상승 전환)가 나왔어요. 1회분을 사요."
-        elif ratio <= STRONG_BUY and market["fear"]:
-            action, why = "매수", f"{zone}이고 시장이 공포 상태예요(남들이 두려워할 때). 1회분만 먼저 사고, 나머지는 반등 신호 때 사요."
+        if ch.rebound and market.get("above_ma5", True):
+            action, why = "매수", f"{zone}이고 반등 신호(종가가 5일선 위 2일 연속, 5일선 상승 전환)가 나왔고 코스피도 5일선 위예요. 1회분을 사요."
+        elif ch.rebound:
+            action, why = "매수 대기", f"{zone}이고 종목은 반등 중이지만, 코스피가 아직 5일선 아래예요. 시장도 반등하면 1회분을 사요."
         else:
-            action, why = "매수 대기", f"값은 싸요({zone}). 하지만 아직 떨어지는 중이라, 종가가 5일선({ma5:,}원) 위로 2일 연속 올라오면 1회분을 사요."
+            action, why = "매수 대기", f"값은 싸요({zone}). 하지만 아직 떨어지는 중이라, 종가가 5일선({ma5:,}원) 위로 2일 연속 올라오고 코스피도 5일선 위면 1회분을 사요."
     elif ratio < TRIM_1:
         action, why = "보유", f"적정 가격 근처예요(내재가치의 {ratio:.0%}). 새로 사지 않고, 갖고 있으면 그대로 둬요. {round(levels['buy']):,}원 아래로 오면 매수 구간이에요."
     else:
@@ -110,10 +117,10 @@ def stock_signal(ch: Chart, iv: float, market: dict) -> dict:
 def etf_signal(ch: Chart, market: dict) -> dict:
     """ETF는 내재가치 대신 '고점 대비 하락 + 반등'으로 사고, 팔지 않아요(연 1회 리밸런싱만)."""
     dip = ch.from_high_pct <= ETF_DIP
-    if dip and ch.rebound:
+    if dip and ch.rebound and market.get("above_ma5", True):
         action, why = "매수", f"52주 고점보다 {abs(ch.from_high_pct):.0f}% 싸고 반등 신호가 나왔어요. 1회분을 사요."
     elif dip:
-        action, why = "매수 대기", f"52주 고점보다 {abs(ch.from_high_pct):.0f}% 싸요. 종가가 5일선({round(ch.ma5):,}원) 위로 2일 연속 올라오면 1회분을 사요."
+        action, why = "매수 대기", f"52주 고점보다 {abs(ch.from_high_pct):.0f}% 싸요. 종가가 5일선({round(ch.ma5):,}원) 위로 2일 연속 올라오고 코스피도 5일선 위면 1회분을 사요."
     else:
         action, why = "정기 매수", "크게 싸지 않아요. 신호가 20거래일 동안 없으면 1회분을 그냥 사요(버핏이 권하는 꾸준한 지수 투자)."
     return {"action": action, "zone": "ETF", "ratio": None, "why": why, "levels": {}}
