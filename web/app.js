@@ -42,6 +42,19 @@
       if (e.stock) head.append(el('span', 'event-stock' + (e.stock === '전체 시장' ? ' all' : ''), e.stock));
       item.append(head, el('p', 'event-title', e.event || ''));
       if (e.impact) { const p = el('p', 'event-impact'); p.append(el('span', 'event-k', '예상 영향'), el('span', null, e.impact)); item.append(p); }
+      if ((e.up || []).length || (e.down || []).length) {
+        const fc = el('div', 'event-fc');
+        if (e.if) fc.append(el('p', 'event-if', e.if));
+        [['up', '▲ 오를 수 있는 종목'], ['down', '▼ 내릴 수 있는 종목']].forEach(([k, label]) => {
+          if (!(e[k] || []).length) return;
+          const row = el('div', 'event-fc-row ' + k);
+          row.append(el('span', 'event-k', label));
+          e[k].forEach((n) => row.append(el('span', 'fc-chip ' + k, n)));
+          fc.append(row);
+        });
+        fc.append(el('p', 'event-fc-note', 'Claude의 예상일 뿐이에요. 결과가 반대면 방향도 반대예요.'));
+        item.append(fc);
+      }
       if (e.source) item.append(el('p', 'event-src', '출처 · ' + e.source));
       box.append(item);
     });
