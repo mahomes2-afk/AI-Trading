@@ -16,14 +16,10 @@
 
   function td(text, cls) { return el('td', cls, text); }
 
+  let briefMarket = null;
   function renderMarket(m) {
-    const v = m && isNum(m.buffett_indicator_pct) ? m.buffett_indicator_pct : null;
-    $('bi-value').textContent = v == null ? '확인 못 함' : v.toFixed(1) + '%';
-    const z = $('bi-zone'); z.className = 'zone'; z.textContent = '';
-    if (v != null) { const [cls, label] = zoneOf(v); z.classList.add(cls); z.textContent = label; }
-    const pos = v == null ? 50 : (Math.max(60, Math.min(120, v)) - 60) / 60 * 100;
-    $('gauge-dot').style.left = pos + '%';
-    $('gauge').setAttribute('aria-label', v == null ? '버핏 지수 확인 못 함' : `버핏 지수 ${v.toFixed(1)}%`);
+    briefMarket = m || null;
+    renderTemp();
     $('bi-source').textContent = (m && m.source) || '–';
     const ml = $('mkt-list'); ml.replaceChildren();
     ((m && m.summary) || []).forEach((r) => {
@@ -664,18 +660,8 @@
     });
     if (r.short) { const p = el('p', 'muted small'); p.textContent = `단기매매 ${manwon(r.short)}은 일반 계좌에 따로 두고 "단타" 탭을 참고해요. 예비금 ${manwon(r.cash || 0)}은 수수료·가격 변동 대비용이에요.`; box.append(p); }
 
-    const R = r.rules || {};
-    fillList('rule-value', R.value); fillList('rule-buy', R.buy); fillList('rule-sell', R.sell); fillList('rule-size', R.size);
-    const SV = r.survival || {};
-    fillList('sv-base', SV.base); fillList('sv-short', SV.short); fillList('sv-temp', SV.temp);
-    const sa = $('sv-account'); sa.replaceChildren();
-    (SV.account || []).forEach((a) => { const li = el('li'); li.append(el('b', null, a.level + ' '), a.what); sa.append(li); });
-    $('sv-account-note').textContent = SV.account_note || '';
     if (r.short) SHORT_BUDGET = r.short;
     renderSignals(items);
-
-    const tl = $('rp-hold'); tl.replaceChildren();
-    (r.hold_plan || []).forEach((h) => { const li = el('li'); li.append(el('b', null, h.when), el('p', null, h.what)); tl.append(li); });
 
     const tg = $('rp-teams'); tg.replaceChildren();
     (r.teams || []).forEach((t) => {
@@ -689,6 +675,34 @@
     $('rp-disclaimer').textContent = r.disclaimer || '';
     const src = $('rp-sources'); src.replaceChildren();
     (r.sources || []).forEach((s, i) => { const u = safeUrl(s.u); if (!u) return; if (i) src.append(', '); src.append(linkA(s.t, u)); });
+  }
+
+  // ---------- 시장 온도 (버핏 지수 + VIX + 하이일드) ----------
+  const TEMP_ZONE = { '공포': 'cheap', '서늘': 'fair', '적정': 'fair', '더움': 'hot', '과열': 'hot' };
+  function tempLocal(bi, vix, credit) {
+    const c = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+    let sc = 50 + c((20 - vix) * 1.5, -20, 15) + c(credit * 3, -15, 5) + (isNum(bi) ? c((bi - 100) * 0.5, -25, 25) : 0);
+    sc = Math.round(c(sc, 0, 100));
+    return { score: sc, label: sc < 30 ? '공포' : sc < 45 ? '서늘' : sc <= 60 ? '적정' : sc <= 75 ? '더움' : '과열' };
+  }
+  function renderTemp() {
+    const bi = briefMarket && isNum(briefMarket.buffett_indicator_pct) ? briefMarket.buffett_indicator_pct : null;
+    const rk = signals && signals.market && signals.market.risk;
+    const parts = $('temp-parts'); if (!parts) return; parts.replaceChildren();
+    const z = $('bi-zone'); z.className = 'zone'; z.textContent = '';
+    let t = null;
+    if (rk) t = tempLocal(bi, rk.vix, rk.credit_pct);
+    $('bi-value').textContent = t ? String(t.score) : (bi != null ? '–' : '확인 중');
+    if (t) { z.classList.add(TEMP_ZONE[t.label]); z.textContent = t.label; }
+    $('gauge-dot').style.left = (t ? t.score : 50) + '%';
+    $('gauge').setAttribute('aria-label', t ? `시장 온도 ${t.score}, ${t.label}` : '시장 온도 확인 중');
+    const row = (k, v, note) => { const li = el('li'); li.append(el('span', 'mkt-label', k), el('span', 'mkt-value', v), el('span', 'muted small', note)); parts.append(li); };
+    if (bi != null) { const [, lb] = zoneOf(bi); row('버핏 지수', bi.toFixed(1) + '%', lb); } else row('버핏 지수', '확인 못 함', '온도 계산에서 빠짐');
+    if (rk) {
+      row('VIX', String(rk.vix), rk.vix >= 40 ? '위기' : rk.vix >= 30 ? '공포' : rk.vix >= 20 ? '주의' : '안정');
+      row('하이일드', (rk.credit_pct > 0 ? '+' : '') + rk.credit_pct + '%', rk.credit_pct <= -6 ? '신용 경색' : rk.credit_pct <= -3 ? '주의' : '안정');
+      if (rk.halt_buys) parts.append(el('li', 'alert bad', '위기 단계: 모든 새 매수를 멈춰요.'));
+    }
   }
 
   // ---------- 생존 규칙 알림 (이 기기에 저장된 보유 종목으로 계산) ----------
@@ -763,16 +777,6 @@
     $('sig-date').textContent = `${s.price_date} 종가 기준`;
     const m = s.market || {};
     $('sig-market').textContent = `시장: 코스피 ${fmt.format(m.close)} (${m.change_pct > 0 ? '+' : ''}${m.change_pct}%), 고점 대비 ${m.from_high_pct}%, ${m.trend}` + (m.fear ? ' · 공포 상태: 반등 신호가 나오기 전에는 사지 않아요' : '');
-    const tr = $('sig-temp'); tr.replaceChildren();
-    const rk = m.risk;
-    if (rk) {
-      const lv = { '안정': 'hold', '주의': 'wait', '공포': 'buy', '위기': 'buy' }[rk.level] || '';
-      const chip = (k, v, note) => { const d = el('div', 'temp-chip'); d.append(el('span', 'stat-label', k), el('b', null, v), el('span', 'muted small', note)); tr.append(d); };
-      chip('시장 온도', rk.level, rk.halt_buys ? '새 매수 멈춤' : '매수는 신호대로');
-      chip('VIX', String(rk.vix), '20 주의 · 30 공포 · 40 위기');
-      chip('하이일드 (HYG÷IEF)', (rk.credit_pct > 0 ? '+' : '') + rk.credit_pct + '%', '1년 고점 대비 · −3% 주의 · −6% 위기');
-      tr.firstChild.classList.add('lv-' + lv);
-    }
     renderAlerts();
     (s.items || []).forEach((it) => {
       const p = (plan || []).find((x) => x.code === it.code);
@@ -830,7 +834,7 @@
     loadLatestNews();
     loadReference();
     loadReport();
-    loadSignals().then(() => renderHoldings());
+    loadSignals().then(() => { renderHoldings(); renderTemp(); });
   }
 
   // ===== 차트 확대·축소 보기 (마우스 휠, 드래그, 폰 두 손가락 핀치, 두 번 탭) =====

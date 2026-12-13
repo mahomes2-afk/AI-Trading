@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T15:06+09:00",
+ "generated_at": "2026-12-13T15:15+09:00",
  "price_date": "2026-12-11",
  "market": {
   "close": 5064.32,
@@ -15,7 +15,16 @@
    "level": "주의",
    "halt_buys": false
   },
-  "halt_buys": false
+  "halt_buys": false,
+  "temperature": {
+   "score": 32,
+   "label": "서늘",
+   "parts": {
+    "vix": -4.9,
+    "credit": -13.4
+   },
+   "buffett_pct": null
+  }
  },
  "items": [
   {

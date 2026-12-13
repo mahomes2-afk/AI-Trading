@@ -413,3 +413,8 @@ body.zv-lock{overflow:hidden}
 .sv-steps{padding-left:20px;margin:4px 0}.sv-steps li{margin:6px 0}
 .chk{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
 @media (max-width:760px){.temp-row{grid-template-columns:1fr}}
+.temp-parts{list-style:none;padding:0;margin:4px 0 10px;font-size:14px}
+.temp-parts li{display:flex;align-items:baseline;gap:8px;padding:3px 0}
+.temp-parts .mkt-value{font-weight:700;margin-left:auto}
+.temp-parts .small{min-width:88px;text-align:right}
+.temp-parts li.alert{display:block}
