@@ -667,30 +667,36 @@
 
   // ---------- 시장 온도 (버핏 지수 + VIX + 하이일드) ----------
   const TEMP_ZONE = { '공포': 'cheap', '서늘': 'fair', '적정': 'fair', '더움': 'hot', '과열': 'hot' };
-  function tempLocal(bi, vix, credit) {
-    const c = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
-    let sc = 50 + c((20 - vix) * 1.5, -20, 15) + c(credit * 3, -15, 5) + (isNum(bi) ? c((bi - 100) * 0.5, -25, 25) : 0);
-    sc = Math.round(c(sc, 0, 100));
-    return { score: sc, label: sc < 30 ? '공포' : sc < 45 ? '서늘' : sc <= 60 ? '적정' : sc <= 75 ? '더움' : '과열' };
-  }
   function renderTemp() {
-    const bi = briefMarket && isNum(briefMarket.buffett_indicator_pct) ? briefMarket.buffett_indicator_pct : null;
+    const T = signals && signals.market && signals.market.temperature;
     const rk = signals && signals.market && signals.market.risk;
+    const bi = T && isNum(T.buffett_pct) ? T.buffett_pct : (briefMarket && isNum(briefMarket.buffett_indicator_pct) ? briefMarket.buffett_indicator_pct : null);
     const parts = $('temp-parts'); if (!parts) return; parts.replaceChildren();
     const z = $('bi-zone'); z.className = 'zone'; z.textContent = '';
-    let t = null;
-    if (rk) t = tempLocal(bi, rk.vix, rk.credit_pct);
-    $('bi-value').textContent = t ? String(t.score) : (bi != null ? '–' : '확인 중');
-    if (t) { z.classList.add(TEMP_ZONE[t.label]); z.textContent = t.label; }
-    $('gauge-dot').style.left = (t ? t.score : 50) + '%';
-    $('gauge').setAttribute('aria-label', t ? `시장 온도 ${t.score}, ${t.label}` : '시장 온도 확인 중');
-    const row = (k, v, note) => { const li = el('li'); li.append(el('span', 'mkt-label', k), el('span', 'mkt-value', v), el('span', 'muted small', note)); parts.append(li); };
-    if (bi != null) { const [, lb] = zoneOf(bi); row('버핏 지수', bi.toFixed(1) + '%', lb); } else row('버핏 지수', '확인 못 함', '온도 계산에서 빠짐');
+    $('bi-value').textContent = T ? String(T.score) : '확인 중';
+    if (T) { z.classList.add(TEMP_ZONE[T.label]); z.textContent = T.label; }
+    $('gauge-dot').style.left = (T ? T.score : 50) + '%';
+    $('gauge').setAttribute('aria-label', T ? `시장 온도 ${T.score}, ${T.label}` : '시장 온도 확인 중');
+    const P = (T && T.parts) || {};
+    const eff = (k) => (isNum(P[k]) ? (P[k] > 0 ? '온도 +' : P[k] < 0 ? '온도 −' : '온도 ±') + Math.abs(P[k]).toFixed(1) : '');
+    const row = (k, v, note, key) => { const li = el('li'); li.append(el('span', 'mkt-label', k), el('span', 'mkt-value', v), el('span', 'muted small', note), el('span', 'temp-eff ' + (P[key] > 0 ? 'up' : P[key] < 0 ? 'down' : 'muted'), eff(key))); parts.append(li); };
+    const sg = (n, d = 2) => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n).toFixed(d);
+    if (bi != null) { const [, lb] = zoneOf(bi); row('버핏 지수', bi.toFixed(1) + '%', lb, 'buffett'); } else row('버핏 지수', '확인 못 함', '계산에서 빠짐', 'buffett');
     if (rk) {
-      row('VIX', String(rk.vix), rk.vix >= 40 ? '위기' : rk.vix >= 30 ? '공포' : rk.vix >= 20 ? '주의' : '안정');
-      row('하이일드', (rk.credit_pct > 0 ? '+' : '') + rk.credit_pct + '%', rk.credit_pct <= -6 ? '신용 경색' : rk.credit_pct <= -3 ? '주의' : '안정');
-      if (rk.halt_buys) parts.append(el('li', 'alert bad', '위기 단계: 모든 새 매수를 멈춰요.'));
+      row('VIX', String(rk.vix), rk.vix >= 40 ? '위기' : rk.vix >= 30 ? '공포' : rk.vix >= 20 ? '주의' : '안정', 'vix');
+      row('하이일드', sg(rk.credit_pct) + '%', '1년 고점 대비', 'credit');
     }
+    const M = T && T.macro;
+    if (M) {
+      if (M.fed) {
+        const hk = M.fed.chg / 0.25;
+        row('금리 예상 (FedWatch)', M.fed.near.toFixed(2) + '% → ' + M.fed.far.toFixed(2) + '%', '6개월 뒤 ' + (Math.abs(hk) < 0.5 ? '동결 예상' : (hk > 0 ? '인상 ' : '인하 ') + Math.abs(hk).toFixed(1) + '번 예상'), 'short_rate');
+      } else row('미 3개월 금리', M.short_rate.toFixed(2) + '%', '3개월 ' + sg(M.short_rate_chg) + '%p', 'short_rate');
+      row('미 10년 국채', M.long_rate.toFixed(2) + '%', '3개월 ' + sg(M.long_rate_chg) + '%p', 'long_rate');
+      row('원·달러 환율', fmt.format(M.usdkrw) + '원', '1년 평균 대비 ' + sg(M.usdkrw_vs_avg, 1) + '%', 'usdkrw');
+      row('유가 (WTI)', '$' + M.oil.toFixed(2), '3개월 ' + sg(M.oil_chg, 1) + '%', 'oil');
+    }
+    if (rk && rk.halt_buys) parts.append(el('li', 'alert bad', '위기 단계: 모든 새 매수를 멈춰요.'));
   }
 
   // ---------- 생존 규칙 알림 (이 기기에 저장된 보유 종목으로 계산) ----------

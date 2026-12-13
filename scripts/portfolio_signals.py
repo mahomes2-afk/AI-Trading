@@ -14,7 +14,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from ai_trading.signals import chart_state, etf_signal, intrinsic_value, market_state, risk_state, temperature, stock_signal, to_dict  # noqa: E402
+from ai_trading.signals import chart_state, etf_signal, intrinsic_value, macro_state, market_state, risk_state, temperature, stock_signal, to_dict  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
 
@@ -27,6 +27,25 @@ def closes(symbol: str) -> tuple[list[float], str]:
     pairs = [(t, c) for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c]
     last = datetime.fromtimestamp(pairs[-1][0], KST).strftime("%Y-%m-%d")
     return [c for _, c in pairs], last
+
+
+MONTH_CODES = "FGHJKMNQUVXZ"
+
+
+def fed_expectation(today: datetime) -> dict | None:
+    """CME FedWatch가 쓰는 것과 같은 30일 연방기금 선물로, 시장이 예상하는 미국 기준금리 변화를 계산해요.
+
+    다음 달 계약의 금리(현재 예상)와 6개월 뒤 계약의 금리를 비교해요. 금리 = 100 − 선물 가격.
+    """
+    def sym(y: int, m: int) -> str:
+        y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
+        return f"ZQ{MONTH_CODES[m - 1]}{y % 100:02d}.CBT"
+    try:
+        near = 100 - closes(sym(today.year, today.month + 1))[0][-1]
+        far = 100 - closes(sym(today.year, today.month + 7))[0][-1]
+    except (requests.RequestException, KeyError, IndexError, TypeError):
+        return None
+    return {"near": round(near, 3), "far": round(far, 3), "chg": round(far - near, 3)}
 
 
 def latest_buffett_indicator() -> float | None:
@@ -48,7 +67,9 @@ def main() -> int:
     market = market_state(k)
     risk = risk_state(closes("%5EVIX")[0], closes("HYG")[0], closes("IEF")[0])
     market.update(risk=risk, halt_buys=risk["halt_buys"])
-    market["temperature"] = temperature(latest_buffett_indicator(), risk["vix"], risk["credit_pct"])
+    macro = macro_state(closes("%5EIRX")[0], closes("%5ETNX")[0], closes("KRW%3DX")[0], closes("CL%3DF")[0],
+                        fed=fed_expectation(datetime.now(KST)))
+    market["temperature"] = temperature(latest_buffett_indicator(), risk["vix"], risk["credit_pct"], macro)
     out = {"generated_at": datetime.now(KST).isoformat(timespec="minutes"), "price_date": kdate,
            "market": market, "items": []}
     for code, v in cfg["stocks"].items():
