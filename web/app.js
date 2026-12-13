@@ -463,6 +463,7 @@
       const card = el('article', 'hold-card');
       const head = el('div', 'hold-head');
       head.append(el('span', 'stock-name', h.name), el('span', 'stock-code', h.code));
+      if (h.short) head.append(el('span', 'tag hot', '단기'));
       const rm = el('button', 'icon-btn', '삭제'); rm.type = 'button'; rm.setAttribute('aria-label', h.name + ' 삭제');
       rm.addEventListener('click', () => { saveHolds(loadHolds().filter((x) => x.code !== h.code)); holdMsg(h.name + '을(를) 지웠어요.'); renderHoldings(); });
       head.append(rm); card.append(head);
@@ -494,6 +495,7 @@
     }
     $('hold-price-note').textContent = rows.length ? '현재가는 가장 최근 종가예요. 키움 연결 후에는 모든 종목 가격이 자동으로 채워져요. 아침 브리핑에 없는 종목은 현재가를 직접 넣을 수 있어요.' : '';
     renderExitGuide(rows, value, priced === rows.length);
+    renderAlerts();
   }
 
   function setupHoldings() {
@@ -506,7 +508,7 @@
       if (!(qty > 0) || !(avg > 0)) { holdMsg('수량과 평단을 숫자로 넣어 주세요.'); return; }
       const all = loadHolds(); const ex = all.find((x) => x.code === holdPick.code);
       if (ex) { const nq = ex.qty + qty; ex.avg = Math.round((ex.avg * ex.qty + avg * qty) / nq); ex.qty = nq; holdMsg(holdPick.name + ' 수량을 합치고 평단을 다시 계산했어요.'); }
-      else { if (all.length >= 30) { holdMsg('최대 30종목까지 넣을 수 있어요.'); return; } all.push({ code: holdPick.code, name: holdPick.name, qty, avg }); holdMsg(holdPick.name + '을(를) 추가했어요. 이 기기에만 저장돼요.'); }
+      else { if (all.length >= 30) { holdMsg('최대 30종목까지 넣을 수 있어요.'); return; } all.push({ code: holdPick.code, name: holdPick.name, qty, avg, short: $('hold-short').checked || undefined }); holdMsg(holdPick.name + '을(를) 추가했어요. 이 기기에만 저장돼요.'); }
       saveHolds(all); holdPick = null; $('hold-form').reset(); renderHoldings();
     });
   }
@@ -523,6 +525,17 @@
       const card = el('article', 'exit-card');
       const head = el('div', 'hold-head'); head.append(el('span', 'stock-name', h.name), el('span', 'stock-code', h.code));
       const verdict = g.verdict || (w && w.entry);
+      if (h.short) {
+        const r0 = pr ? (pr.price - h.avg) / h.avg * 100 : null;
+        head.append(el('span', 'tag hot', '단기매매'));
+        card.append(head);
+        card.append(el('p', 'exit-now ' + (r0 != null && r0 <= -5 ? 'down' : ''), r0 == null ? '현재가를 알 수 없어요.' : r0 <= -7 ? `손절 구간이에요(${pct(r0)}). 정리해요.` : r0 <= -5 ? `손절 주의(${pct(r0)}).` : `지금 수익률 ${pct(r0)}.`));
+        const u = el('ul', 'exit-rules');
+        const l1 = el('li', 'tr'); l1.append(el('b', null, '손절 '), `${won(tick(h.avg * 0.93))} (−7%) 이하면 정리`); u.append(l1);
+        const l2 = el('li', 'tr'); l2.append(el('b', null, '주의 '), `${won(tick(h.avg * 0.95))} (−5%)부터 알림`); u.append(l2);
+        const l3 = el('li', 'muted'); l3.append(el('b', null, '한 달 한도 '), '이번 달 단기 손실이 −27만원이면 그달 중단 (판 뒤에 위 "단기매매 손익 기록"에 적어 주세요)'); u.append(l3);
+        card.append(u); box.append(card); return;
+      }
       const sg0 = signals && (signals.items || []).find((x) => x.code === h.code);
       if (sg0) head.append(el('span', 'tag', '오늘의 신호: ' + sg0.action));
       else if (verdict) head.append(el('span', 'tag' + (verdict === '회피' ? ' hot' : ''), '운용부: ' + verdict));
@@ -653,6 +666,12 @@
 
     const R = r.rules || {};
     fillList('rule-value', R.value); fillList('rule-buy', R.buy); fillList('rule-sell', R.sell); fillList('rule-size', R.size);
+    const SV = r.survival || {};
+    fillList('sv-base', SV.base); fillList('sv-short', SV.short); fillList('sv-temp', SV.temp);
+    const sa = $('sv-account'); sa.replaceChildren();
+    (SV.account || []).forEach((a) => { const li = el('li'); li.append(el('b', null, a.level + ' '), a.what); sa.append(li); });
+    $('sv-account-note').textContent = SV.account_note || '';
+    if (r.short) SHORT_BUDGET = r.short;
     renderSignals(items);
 
     const tl = $('rp-hold'); tl.replaceChildren();
@@ -672,6 +691,64 @@
     (r.sources || []).forEach((s, i) => { const u = safeUrl(s.u); if (!u) return; if (i) src.append(', '); src.append(linkA(s.t, u)); });
   }
 
+  // ---------- 생존 규칙 알림 (이 기기에 저장된 보유 종목으로 계산) ----------
+  let SHORT_BUDGET = 1800000;
+  const LOG_KEY = 'rto.shortlog';
+  const thisMonth = () => { const d = new Date(Date.now() + 9 * 3600 * 1000); return d.toISOString().slice(0, 7); };
+  function loadLog() { try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch (e) { return []; } }
+  function saveLog(l) { try { localStorage.setItem(LOG_KEY, JSON.stringify(l)); } catch (e) { /* 저장 공간 없음 */ } }
+  function computeAlerts() {
+    const out = []; const list = loadHolds();
+    let cost = 0, value = 0, missing = 0, shortUnreal = 0;
+    list.forEach((h) => {
+      const pr = priceOf(h.code, h.manual);
+      if (h.short) {
+        if (!pr) return;
+        const r = (pr.price - h.avg) / h.avg * 100; shortUnreal += (pr.price - h.avg) * h.qty;
+        if (r <= -7) out.push({ lv: 'bad', t: `손절 알림: ${h.name} ${pct(r)}. 손절가 ${won(tick(h.avg * 0.93))}(−7%)를 넘었어요. 오늘 정리하세요.` });
+        else if (r <= -5) out.push({ lv: 'warn', t: `손절 주의: ${h.name} ${pct(r)}. 손절가 ${won(tick(h.avg * 0.93))}에 가까워요.` });
+        return;
+      }
+      cost += h.avg * h.qty; if (pr) value += pr.price * h.qty; else missing++;
+    });
+    const mon = thisMonth();
+    const realized = loadLog().filter((x) => x.month === mon).reduce((a, x) => a + x.pnl, 0);
+    const monthPnl = realized + shortUnreal; const limit = -SHORT_BUDGET * 0.15;
+    if (monthPnl <= limit) out.push({ lv: 'bad', t: `단기매매 중단: 이번 달 단기 손익 ${signed(Math.round(monthPnl))}원으로 한도(${signed(Math.round(limit))}원)를 넘었어요. 다음 달 1일까지 단기매매를 쉬어요.` });
+    else if (monthPnl <= limit * 0.7) out.push({ lv: 'warn', t: `단기매매 주의: 이번 달 단기 손익 ${signed(Math.round(monthPnl))}원. 한도 ${signed(Math.round(limit))}원에 가까워요.` });
+    if (cost > 0 && !missing) {
+      const dd = (value - cost) / cost * 100;
+      if (dd <= -30) out.push({ lv: 'bad', t: `계좌 ${pct(dd)}: 비중 재검토 단계예요. 운용부가 종목별로 들고 갈지, ETF·현금을 늘릴지 다시 정해요. 한 번에 다 팔지는 않아요.` });
+      else if (dd <= -20) out.push({ lv: 'bad', t: `계좌 ${pct(dd)}: 새 매수 중단이에요. 오늘의 신호가 '매수'여도 사지 않고 원인을 점검해요. −15% 위로 회복하면 다시 시작해요.` });
+      else if (dd <= -10) out.push({ lv: 'warn', t: `계좌 ${pct(dd)}: 점검 알림이에요. 각 종목이 버핏 기준을 계속 통과하는지 확인해요.` });
+    }
+    return out;
+  }
+  function renderAlerts() {
+    const a = computeAlerts();
+    ['hold-alerts', 'sig-alerts'].forEach((id) => {
+      const box = $(id); if (!box) return; box.replaceChildren(); box.hidden = !a.length;
+      a.forEach((x) => box.append(el('p', 'alert ' + x.lv, x.t)));
+    });
+  }
+  function renderShortLog() {
+    const ul = $('short-log-list'); if (!ul) return; ul.replaceChildren();
+    const mon = thisMonth(); const l = loadLog().filter((x) => x.month === mon);
+    l.forEach((x) => ul.append(el('li', null, `${x.date} ${x.name} ${signed(x.pnl)}원`)));
+    const sum = l.reduce((a, x) => a + x.pnl, 0);
+    if (l.length) ul.append(el('li', 'muted', `이번 달 판 것 합계 ${signed(sum)}원`));
+  }
+  function setupShortLog() {
+    const f = $('short-log-form'); if (!f) return;
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); const name = $('sl-name').value.trim(); const pnl = Math.round(Number($('sl-pnl').value));
+      if (!name || !isFinite(pnl)) return;
+      const l = loadLog(); l.push({ month: thisMonth(), date: new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10), name, pnl }); saveLog(l);
+      f.reset(); renderShortLog(); renderAlerts();
+    });
+    renderShortLog();
+  }
+
   // ---------- 오늘의 신호 ----------
   let signals = null;
   async function loadSignals() {
@@ -686,6 +763,17 @@
     $('sig-date').textContent = `${s.price_date} 종가 기준`;
     const m = s.market || {};
     $('sig-market').textContent = `시장: 코스피 ${fmt.format(m.close)} (${m.change_pct > 0 ? '+' : ''}${m.change_pct}%), 고점 대비 ${m.from_high_pct}%, ${m.trend}` + (m.fear ? ' · 공포 상태: 반등 신호가 나오기 전에는 사지 않아요' : '');
+    const tr = $('sig-temp'); tr.replaceChildren();
+    const rk = m.risk;
+    if (rk) {
+      const lv = { '안정': 'hold', '주의': 'wait', '공포': 'buy', '위기': 'buy' }[rk.level] || '';
+      const chip = (k, v, note) => { const d = el('div', 'temp-chip'); d.append(el('span', 'stat-label', k), el('b', null, v), el('span', 'muted small', note)); tr.append(d); };
+      chip('시장 온도', rk.level, rk.halt_buys ? '새 매수 멈춤' : '매수는 신호대로');
+      chip('VIX', String(rk.vix), '20 주의 · 30 공포 · 40 위기');
+      chip('하이일드 (HYG÷IEF)', (rk.credit_pct > 0 ? '+' : '') + rk.credit_pct + '%', '1년 고점 대비 · −3% 주의 · −6% 위기');
+      tr.firstChild.classList.add('lv-' + lv);
+    }
+    renderAlerts();
     (s.items || []).forEach((it) => {
       const p = (plan || []).find((x) => x.code === it.code);
       const c = el('article', 'sig-card ' + (ACT_CLS[it.action] || ''));
@@ -832,6 +920,7 @@
 
   setupSearch();
   setupHoldings();
+  setupShortLog();
   route();
   init();
 })();

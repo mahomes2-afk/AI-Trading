@@ -14,7 +14,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from ai_trading.signals import chart_state, etf_signal, intrinsic_value, market_state, stock_signal, to_dict  # noqa: E402
+from ai_trading.signals import chart_state, etf_signal, intrinsic_value, market_state, risk_state, stock_signal, to_dict  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
 
@@ -33,6 +33,8 @@ def main() -> int:
     cfg = json.loads((ROOT / "config" / "valuation.json").read_text(encoding="utf-8"))
     k, kdate = closes("%5EKS11")
     market = market_state(k)
+    risk = risk_state(closes("%5EVIX")[0], closes("HYG")[0], closes("IEF")[0])
+    market.update(risk=risk, halt_buys=risk["halt_buys"])
     out = {"generated_at": datetime.now(KST).isoformat(timespec="minutes"), "price_date": kdate,
            "market": market, "items": []}
     for code, v in cfg["stocks"].items():

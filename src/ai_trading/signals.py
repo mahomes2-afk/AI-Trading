@@ -66,6 +66,30 @@ def market_state(kospi: list[float]) -> dict:
             "fear": fear, "rebound": ch.rebound, "above_ma5": ch.close > ch.ma5}
 
 
+VIX_CAUTION, VIX_FEAR, VIX_PANIC = 20.0, 30.0, 40.0
+CREDIT_CAUTION, CREDIT_STRESS = -3.0, -6.0   # HYG÷IEF 비율, 1년 고점 대비 %
+
+
+def risk_state(vix: list[float], hyg: list[float], ief: list[float]) -> dict:
+    """시장 온도: 미국 변동성 지수(VIX)와 하이일드 채권 대리 지표(HYG÷IEF).
+
+    신용 경색(정크본드가 국채보다 크게 약해짐)이나 VIX 40 이상은 '시스템 위기' 신호로 보고 새 매수를 멈춰요.
+    """
+    n = min(len(hyg), len(ief))
+    ratio = [h / i for h, i in zip(hyg[-n:], ief[-n:])]
+    credit = (ratio[-1] / max(ratio[-250:]) - 1) * 100
+    v = vix[-1]
+    if v >= VIX_PANIC or credit <= CREDIT_STRESS:
+        level = "위기"
+    elif v >= VIX_FEAR:
+        level = "공포"
+    elif v >= VIX_CAUTION or credit <= CREDIT_CAUTION:
+        level = "주의"
+    else:
+        level = "안정"
+    return {"vix": round(v, 2), "credit_pct": round(credit, 2), "level": level, "halt_buys": level == "위기"}
+
+
 def intrinsic_value(v: dict, per_cap: float = 15) -> float:
     """내재가치. 반도체는 두 방식(이익 깎기, 경기 평균 이익)의 평균, 금융주는 PBR 상한을 둬요."""
     iv = v["eps"] * v.get("haircut", 1.0) * per_cap
@@ -95,7 +119,9 @@ def stock_signal(ch: Chart, iv: float, market: dict) -> dict:
     zone = zone_of(ratio)
     levels = {"strong_buy": iv * STRONG_BUY, "buy": iv * BUY, "trim1": iv * TRIM_1, "trim2": iv * TRIM_2}
     ma5 = round(ch.ma5) if ch.ma5 else None
-    if ratio <= BUY:
+    if ratio <= BUY and market.get("halt_buys"):
+        action, why = "매수 대기", f"{zone}이지만 시장 온도가 '위기'(VIX 40 이상 또는 신용 경색)예요. 위기 신호가 풀릴 때까지 새로 사지 않아요."
+    elif ratio <= BUY:
         if ch.rebound and market.get("above_ma5", True):
             action, why = "매수", f"{zone}이고 반등 신호(종가가 5일선 위 2일 연속, 5일선 상승 전환)가 나왔고 코스피도 5일선 위예요. 1회분을 사요."
         elif ch.rebound:
@@ -117,6 +143,8 @@ def stock_signal(ch: Chart, iv: float, market: dict) -> dict:
 def etf_signal(ch: Chart, market: dict) -> dict:
     """ETF는 내재가치 대신 '고점 대비 하락 + 반등'으로 사고, 팔지 않아요(연 1회 리밸런싱만)."""
     dip = ch.from_high_pct <= ETF_DIP
+    if market.get("halt_buys"):
+        return {"action": "매수 대기", "zone": "ETF", "ratio": None, "why": "시장 온도가 '위기'라 위기 신호가 풀릴 때까지 새로 사지 않아요.", "levels": {}}
     if dip and ch.rebound and market.get("above_ma5", True):
         action, why = "매수", f"52주 고점보다 {abs(ch.from_high_pct):.0f}% 싸고 반등 신호가 나왔어요. 1회분을 사요."
     elif dip:

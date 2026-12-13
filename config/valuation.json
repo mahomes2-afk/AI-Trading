@@ -67,17 +67,26 @@
       "eps_basis": "2025년 EPS",
       "as_of": "2025-12-31",
       "source": "https://markets.hankyung.com/stock/086280/financial-summary"
+    },
+    "383220": {
+      "name": "F&F",
+      "kind": "stock",
+      "eps": 6882,
+      "haircut": 1.0,
+      "eps_basis": "2026년 3분기 순이익 659억원 × 4 ÷ 약 3,830만주 (연환산, 실적 하락 반영한 대략값)",
+      "as_of": "2026-11-10",
+      "source": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/f-f-stock-q3-net-income-falls-34-6-as-sales-retreat/70529006"
     }
   },
   "etfs": {
     "360750": {
       "name": "TIGER 미국S&P500"
     },
-    "069500": {
-      "name": "KODEX 200"
-    },
     "458730": {
       "name": "TIGER 미국배당다우존스"
+    },
+    "139280": {
+      "name": "TIGER 경기방어(필수소비재) ETF"
     }
   }
 }

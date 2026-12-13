@@ -175,12 +175,23 @@
         </div>
         <label><span>수량(주)</span><input id="hold-qty" type="number" min="1" step="1" inputmode="numeric" required></label>
         <label><span>평단(원)</span><input id="hold-avg" type="number" min="1" step="1" inputmode="numeric" required></label>
+        <label class="chk"><input id="hold-short" type="checkbox"><span>단기매매</span></label>
         <button type="submit" class="btn">추가</button>
       </form>
+      <div class="alert-box" id="hold-alerts" hidden></div>
       <p class="muted small" id="hold-msg" role="status"></p>
       <div class="hold-summary" id="hold-summary" hidden></div>
       <div class="hold-list" id="hold-list"></div>
       <p class="muted small" id="hold-price-note"></p>
+      <details class="rules" id="short-log-wrap"><summary>단기매매 손익 기록 (이번 달)</summary>
+        <p class="muted small">단기매매 종목을 팔았으면 얼마를 벌었는지(+) 잃었는지(−) 적어 주세요. 이번 달 합계가 −27만원(단기 예산의 −15%)이 되면 그달 매매 중단 알림을 띄워요. 이 기기에만 저장돼요.</p>
+        <form class="hold-form" id="short-log-form" autocomplete="off">
+          <label><span>종목</span><input id="sl-name" type="text" required></label>
+          <label><span>손익(원)</span><input id="sl-pnl" type="number" step="1" required></label>
+          <button type="submit" class="btn">기록</button>
+        </form>
+        <ul class="plain small" id="short-log-list"></ul>
+      </details>
     </section>
 
     <section class="card card-exit" id="exit-guide">
@@ -210,8 +221,19 @@
     </section>
     <section class="card card-rp-plan" id="signals-sec">
       <div class="section-head"><h2>오늘의 신호 <small id="sig-date"></small></h2><p class="muted">날짜를 정해 두지 않고, 버핏식 내재가치(얼마에)와 차트(언제)로 매일 판단해요. 주문은 직접 하세요.</p></div>
+      <div class="alert-box" id="sig-alerts" hidden></div>
       <p class="sig-market" id="sig-market"></p>
+      <div class="temp-row" id="sig-temp"></div>
       <div class="sig-list" id="sig-list"><p class="muted">신호를 불러오는 중…</p></div>
+    </section>
+    <section class="card card-rp-survival">
+      <div class="section-head"><h2>생존 규칙 <small>잃지 않는 것이 첫째</small></h2></div>
+      <div class="rp-rules">
+        <div><p class="pick-label">기본</p><ul id="sv-base"></ul></div>
+        <div><p class="pick-label">전체 계좌가 떨어지면</p><ol class="sv-steps" id="sv-account"></ol><p class="muted small" id="sv-account-note"></p></div>
+        <div><p class="pick-label">단기매매 손절·중단</p><ul id="sv-short"></ul></div>
+        <div><p class="pick-label">시장 온도 (VIX·하이일드)</p><ul id="sv-temp"></ul></div>
+      </div>
     </section>
     <section class="card card-rp-rules">
       <div class="section-head"><h2>사고파는 기준 <small>버핏 원칙</small></h2></div>
