@@ -14,7 +14,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from ai_trading.signals import chart_state, etf_signal, intrinsic_value, market_state, risk_state, stock_signal, to_dict  # noqa: E402
+from ai_trading.signals import chart_state, etf_signal, intrinsic_value, market_state, risk_state, temperature, stock_signal, to_dict  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
 
@@ -29,12 +29,26 @@ def closes(symbol: str) -> tuple[list[float], str]:
     return [c for _, c in pairs], last
 
 
+def latest_buffett_indicator() -> float | None:
+    """가장 최근 아침 브리핑에 버핏 지수가 있으면 가져와요(없으면 None)."""
+    try:
+        idx = json.loads((ROOT / "web" / "data" / "index.json").read_text(encoding="utf-8"))
+        for d in sorted(idx.get("dates", []), reverse=True):
+            m = json.loads((ROOT / "web" / "data" / f"{d}.json").read_text(encoding="utf-8")).get("market") or {}
+            if isinstance(m.get("buffett_indicator_pct"), (int, float)):
+                return float(m["buffett_indicator_pct"])
+    except (OSError, ValueError):
+        pass
+    return None
+
+
 def main() -> int:
     cfg = json.loads((ROOT / "config" / "valuation.json").read_text(encoding="utf-8"))
     k, kdate = closes("%5EKS11")
     market = market_state(k)
     risk = risk_state(closes("%5EVIX")[0], closes("HYG")[0], closes("IEF")[0])
     market.update(risk=risk, halt_buys=risk["halt_buys"])
+    market["temperature"] = temperature(latest_buffett_indicator(), risk["vix"], risk["credit_pct"])
     out = {"generated_at": datetime.now(KST).isoformat(timespec="minutes"), "price_date": kdate,
            "market": market, "items": []}
     for code, v in cfg["stocks"].items():

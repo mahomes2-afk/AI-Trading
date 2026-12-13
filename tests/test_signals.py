@@ -1,6 +1,6 @@
 import pytest
 
-from ai_trading.signals import chart_state, etf_signal, intrinsic_value, risk_state, stock_signal, zone_of
+from ai_trading.signals import chart_state, etf_signal, intrinsic_value, risk_state, stock_signal, temperature, zone_of
 
 CALM = {"fear": False}
 FEAR = {"fear": True}
@@ -93,3 +93,11 @@ def test_crisis_halts_new_buys():
     m = {"fear": True, "above_ma5": True, "halt_buys": True}
     assert stock_signal(ch, iv=ch.close / 0.5, market=m)["action"] == "매수 대기"
     assert etf_signal(ch, m)["action"] == "매수 대기"
+
+
+def test_temperature_combines_indicators():
+    assert temperature(None, 20.0, 0.0)["score"] == 50
+    hot = temperature(150.0, 12.0, 0.0)
+    assert hot["score"] > 75 and hot["label"] == "과열"
+    cold = temperature(80.0, 45.0, -8.0)
+    assert cold["score"] < 30 and cold["label"] == "공포"

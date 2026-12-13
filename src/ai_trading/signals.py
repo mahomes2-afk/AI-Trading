@@ -90,6 +90,26 @@ def risk_state(vix: list[float], hyg: list[float], ief: list[float]) -> dict:
     return {"vix": round(v, 2), "credit_pct": round(credit, 2), "level": level, "halt_buys": level == "위기"}
 
 
+def _clamp(x: float, lo: float, hi: float) -> float:
+    return max(lo, min(hi, x))
+
+
+def temperature(bi_pct: float | None, vix: float, credit_pct: float) -> dict:
+    """시장 온도 0~100 (0 공포, 50 적정, 100 과열).
+
+    버핏 지수가 높으면(비쌈) 온도가 오르고, VIX가 높거나 하이일드가 약하면(공포·신용 불안) 온도가 내려가요.
+    """
+    parts = {
+        "vix": _clamp((20 - vix) * 1.5, -20, 15),
+        "credit": _clamp(credit_pct * 3, -15, 5),
+    }
+    if bi_pct is not None:
+        parts["buffett"] = _clamp((bi_pct - 100) * 0.5, -25, 25)
+    score = round(_clamp(50 + sum(parts.values()), 0, 100))
+    label = "공포" if score < 30 else "서늘" if score < 45 else "적정" if score <= 60 else "더움" if score <= 75 else "과열"
+    return {"score": score, "label": label, "parts": {k: round(v, 1) for k, v in parts.items()}, "buffett_pct": bi_pct}
+
+
 def intrinsic_value(v: dict, per_cap: float = 15) -> float:
     """내재가치. 반도체는 두 방식(이익 깎기, 경기 평균 이익)의 평균, 금융주는 PBR 상한을 둬요."""
     iv = v["eps"] * v.get("haircut", 1.0) * per_cap
