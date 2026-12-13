@@ -400,3 +400,16 @@ body.zv-lock{overflow:hidden}
 .card-rp-rules{background:var(--lemon);border-color:var(--lemon-b)}
 .rp-rules{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.rp-rules ul{padding-left:18px;margin:4px 0 10px}.rp-rules li{margin:4px 0}
 @media (max-width:760px){.sig-list,.rp-rules{grid-template-columns:1fr}}
+/* ----- 생존 규칙 · 시장 온도 · 알림 ----- */
+.alert-box{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.alert{margin:0;padding:10px 14px;border-radius:12px;font-weight:600;font-size:14px;border:1px solid var(--line)}
+.alert.bad{background:var(--rose);border-color:var(--rose-b);color:var(--bad)}
+.alert.warn{background:var(--lemon);border-color:var(--lemon-b)}
+.temp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.temp-chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
+.temp-chip b{font-size:20px}
+.temp-chip.lv-hold{border-top:4px solid var(--ok)}.temp-chip.lv-wait{border-top:4px solid var(--warn)}.temp-chip.lv-buy{border-top:4px solid var(--bad)}
+.card-rp-survival{background:var(--rose);border-color:var(--rose-b)}
+.sv-steps{padding-left:20px;margin:4px 0}.sv-steps li{margin:6px 0}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+@media (max-width:760px){.temp-row{grid-template-columns:1fr}}

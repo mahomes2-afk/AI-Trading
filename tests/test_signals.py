@@ -1,6 +1,6 @@
 import pytest
 
-from ai_trading.signals import chart_state, etf_signal, intrinsic_value, stock_signal, zone_of
+from ai_trading.signals import chart_state, etf_signal, intrinsic_value, risk_state, stock_signal, zone_of
 
 CALM = {"fear": False}
 FEAR = {"fear": True}
@@ -76,3 +76,20 @@ def test_etf_dip_waits_then_buys():
 def test_needs_enough_history():
     with pytest.raises(ValueError):
         chart_state([1.0] * 10)
+
+
+def test_risk_state_levels():
+    flat = [100.0] * 260
+    assert risk_state([15.0], flat, flat)["level"] == "안정"
+    assert risk_state([25.0], flat, flat)["level"] == "주의"
+    assert risk_state([32.0], flat, flat)["level"] == "공포"
+    crash = flat[:-1] + [92.0]
+    r = risk_state([18.0], crash, flat)
+    assert r["level"] == "위기" and r["halt_buys"]
+
+
+def test_crisis_halts_new_buys():
+    ch = chart_state(bounce())
+    m = {"fear": True, "above_ma5": True, "halt_buys": True}
+    assert stock_signal(ch, iv=ch.close / 0.5, market=m)["action"] == "매수 대기"
+    assert etf_signal(ch, m)["action"] == "매수 대기"

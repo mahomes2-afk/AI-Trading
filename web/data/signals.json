@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T15:01+09:00",
+ "generated_at": "2026-12-13T15:06+09:00",
  "price_date": "2026-12-11",
  "market": {
   "close": 5064.32,
@@ -8,7 +8,14 @@
   "trend": "하락기",
   "fear": true,
   "rebound": false,
-  "above_ma5": false
+  "above_ma5": false,
+  "risk": {
+   "vix": 23.25,
+   "credit_pct": -4.45,
+   "level": "주의",
+   "halt_buys": false
+  },
+  "halt_buys": false
  },
  "items": [
   {
@@ -177,6 +184,39 @@
    }
   },
   {
+   "code": "383220",
+   "name": "F&F",
+   "type": "stock",
+   "intrinsic": 103230,
+   "eps_basis": "2026년 3분기 순이익 659억원 × 4 ÷ 약 3,830만주 (연환산, 실적 하락 반영한 대략값)",
+   "iv_note": "2026년 3분기 순이익 659억원 × 4 ÷ 약 3,830만주 (연환산, 실적 하락 반영한 대략값) × PER 15",
+   "haircut": 1.0,
+   "as_of": "2026-11-10",
+   "source": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/f-f-stock-q3-net-income-falls-34-6-as-sales-retreat/70529006",
+   "chart": {
+    "close": 62900.0,
+    "change_pct": -2.18,
+    "ma5": 64620.0,
+    "ma20": 61015.0,
+    "ma200": 68918.5,
+    "high52": 86100.0,
+    "from_high_pct": -26.95,
+    "trend": "하락기",
+    "rebound": false,
+    "below_ma5": true
+   },
+   "action": "매수 대기",
+   "zone": "매수 구간",
+   "ratio": 0.61,
+   "why": "값은 싸요(매수 구간). 하지만 아직 떨어지는 중이라, 종가가 5일선(64,620원) 위로 2일 연속 올라오고 코스피도 5일선 위면 1회분을 사요.",
+   "levels": {
+    "strong_buy": 61938,
+    "buy": 82584,
+    "trim1": 134199,
+    "trim2": 165168
+   }
+  },
+  {
    "code": "360750",
    "name": "TIGER 미국S&P500",
    "type": "etf",
@@ -199,28 +239,6 @@
    "levels": {}
   },
   {
-   "code": "069500",
-   "name": "KODEX 200",
-   "type": "etf",
-   "chart": {
-    "close": 78885.0,
-    "change_pct": -5.75,
-    "ma5": 81923.0,
-    "ma20": 79866.5,
-    "ma200": 102135.1,
-    "high52": 148355.0,
-    "from_high_pct": -46.83,
-    "trend": "하락기",
-    "rebound": false,
-    "below_ma5": true
-   },
-   "action": "매수 대기",
-   "zone": "ETF",
-   "ratio": null,
-   "why": "52주 고점보다 47% 싸요. 종가가 5일선(81,923원) 위로 2일 연속 올라오고 코스피도 5일선 위면 1회분을 사요.",
-   "levels": {}
-  },
-  {
    "code": "458730",
    "name": "TIGER 미국배당다우존스",
    "type": "etf",
@@ -240,6 +258,28 @@
    "zone": "ETF",
    "ratio": null,
    "why": "크게 싸지 않아요. 신호가 20거래일 동안 없으면 1회분을 그냥 사요(버핏이 권하는 꾸준한 지수 투자).",
+   "levels": {}
+  },
+  {
+   "code": "139280",
+   "name": "TIGER 경기방어(필수소비재) ETF",
+   "type": "etf",
+   "chart": {
+    "close": 12175.0,
+    "change_pct": -1.66,
+    "ma5": 12239.0,
+    "ma20": 12078.75,
+    "ma200": 12653.96,
+    "high52": 14965.0,
+    "from_high_pct": -18.64,
+    "trend": "하락기",
+    "rebound": false,
+    "below_ma5": true
+   },
+   "action": "매수 대기",
+   "zone": "ETF",
+   "ratio": null,
+   "why": "52주 고점보다 19% 싸요. 종가가 5일선(12,239원) 위로 2일 연속 올라오고 코스피도 5일선 위면 1회분을 사요.",
    "levels": {}
   }
  ]
