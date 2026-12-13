@@ -390,3 +390,13 @@ body.zv-lock{overflow:hidden}
 .rp-team .rp-team-verdict{color:var(--fg)}.rp-team li{color:var(--fg)}
 .rp-team.t7{background:var(--rose)}.rp-team.t4{background:var(--peach);border-color:var(--peach-b)}
 .card-rp-plan .risk{border-left:3px solid var(--rose-b);padding-left:10px;margin-top:8px}
+.sig-market{font-weight:600;margin:0 0 12px}
+.sig-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sig-card{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;padding:14px 16px}
+.sig-card p{margin:8px 0}
+.sig-card.buy{border-left-color:var(--up)}.sig-card.sell{border-left-color:var(--down)}.sig-card.wait{border-left-color:var(--warn)}.sig-card.hold{border-left-color:var(--ok)}
+.sig-act{font-weight:800;font-size:15px;padding:2px 10px;border-radius:999px;background:var(--bg)}
+.sig-card.buy .sig-act{background:var(--up);color:#fff}.sig-card.sell .sig-act{background:var(--down);color:#fff}.sig-card.wait .sig-act{background:var(--lemon)}.sig-card.hold .sig-act{background:var(--mint)}
+.card-rp-rules{background:var(--lemon);border-color:var(--lemon-b)}
+.rp-rules{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.rp-rules ul{padding-left:18px;margin:4px 0 10px}.rp-rules li{margin:4px 0}
+@media (max-width:760px){.sig-list,.rp-rules{grid-template-columns:1fr}}

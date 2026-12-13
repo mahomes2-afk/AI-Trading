@@ -523,9 +523,29 @@
       const card = el('article', 'exit-card');
       const head = el('div', 'hold-head'); head.append(el('span', 'stock-name', h.name), el('span', 'stock-code', h.code));
       const verdict = g.verdict || (w && w.entry);
-      if (verdict) head.append(el('span', 'tag' + (verdict === '회피' ? ' hot' : ''), '운용부: ' + verdict));
+      const sg0 = signals && (signals.items || []).find((x) => x.code === h.code);
+      if (sg0) head.append(el('span', 'tag', '오늘의 신호: ' + sg0.action));
+      else if (verdict) head.append(el('span', 'tag' + (verdict === '회피' ? ' hot' : ''), '운용부: ' + verdict));
       card.append(head);
       const r = pr ? (pr.price - h.avg) / h.avg * 100 : null;
+      const sg = sg0;
+      if (sg) {
+        // 버핏 원칙 신호가 있는 종목: 평단 대신 내재가치 기준으로 판단해요.
+        const act = sg.action === '매수' ? '추가 매수' : sg.action === '매수 대기' ? '추가 매수 대기' : sg.action;
+        card.append(el('p', 'exit-now ' + (ACT_CLS[sg.action] === 'sell' ? 'up' : ACT_CLS[sg.action] === 'buy' ? 'down' : ''), `${act}: ${sg.why}` + (r != null ? ` (내 수익률 ${pct(r)})` : '')));
+        const ul2 = el('ul', 'exit-rules');
+        const li2 = (label, text, cls) => { const x = el('li', cls); x.append(el('b', null, label + ' '), text); ul2.append(x); };
+        if (sg.type === 'stock') {
+          li2('익절 1차', `${won(sg.levels.trim1)} 이상(내재가치의 130%)에서 1/3, 종가가 5일선 아래로 내려오는 날`, 'tp');
+          li2('익절 2차', `${won(sg.levels.trim2)} 이상(160%)에서 1/3 더. 나머지는 계속 보유`, 'tp');
+          li2('추가 매수', `${won(sg.levels.buy)} 이하(내재가치의 80%)에서 반등 신호가 나오면 1회분`, 'ab');
+          li2('매도 검토', '가격이 아니라 펀더멘털: 버핏 기준 2분기 연속 탈락이나 사업 훼손 뉴스가 나올 때', 'tr');
+        } else {
+          li2('ETF', 'ETF는 팔지 않고 1년에 한 번 비중만 맞춰요. 52주 고점 대비 −10% 이상 + 반등 신호면 1회분 추가', 'ab');
+        }
+        if (allPriced && total > 0 && v / total > 0.2) li2('비중', '이 종목이 전체의 ' + (v / total * 100).toFixed(0) + '%예요. 20%가 넘으면 신호와 상관없이 일부 줄여요.', 'tr');
+        card.append(ul2); box.append(card); return;
+      }
       // 지금 어느 단계인지 한 줄로
       let now = '현재가를 알 수 없어 단계를 판단하지 못했어요.';
       if (r != null) {
@@ -625,26 +645,15 @@
         line(d, '버핏 기준', it.buffett, it.buffett && it.buffett.startsWith('통과') ? 'rp-pass' : null);
         line(d, '고른 이유', it.why);
         line(d, '위험', it.risk, 'rp-risk');
-        line(d, '기준 가격', fmt.format(it.price) + '원');
+        line(d, '기준 가격 · 1회분', `${fmt.format(it.price)}원 · 1회분 ${it.unit || 1}주`);
         box.append(d);
       });
     });
     if (r.short) { const p = el('p', 'muted small'); p.textContent = `단기매매 ${manwon(r.short)}은 일반 계좌에 따로 두고 "단타" 탭을 참고해요. 예비금 ${manwon(r.cash || 0)}은 수수료·가격 변동 대비용이에요.`; box.append(p); }
 
-    const tbl = $('rp-rounds'); tbl.replaceChildren();
-    const rounds = r.rounds || [];
-    const thead = el('thead'); const hr = el('tr'); hr.append(el('th', null, '종목'));
-    rounds.forEach((d, i) => { const [y, mo, da] = d.split('-').map(Number); const wd = new Date(Date.UTC(y, mo - 1, da)).getUTCDay(); hr.append(el('th', 'num', `${i + 1}차 ${mo}/${da}(${'일월화수목금토'[wd]})`)); });
-    thead.append(hr); tbl.append(thead);
-    const tb = el('tbody'); const sums = rounds.map(() => 0);
-    items.forEach((it) => {
-      const tr = el('tr'); tr.append(td(it.name));
-      (it.rounds || []).forEach((q, i) => { sums[i] += q * it.price; tr.append(td(q ? q + '주' : '–', 'num' + (q ? '' : ' muted'))); });
-      tb.append(tr);
-    });
-    const sr = el('tr', 'rp-sum'); sr.append(td('회차 합계(약)')); sums.forEach((v) => sr.append(td(manwon(v), 'num'))); tb.append(sr);
-    tbl.append(tb);
-    fillList('rp-round-notes', r.round_notes); fillList('rp-round-rules', r.round_rules);
+    const R = r.rules || {};
+    fillList('rule-value', R.value); fillList('rule-buy', R.buy); fillList('rule-sell', R.sell); fillList('rule-size', R.size);
+    renderSignals(items);
 
     const tl = $('rp-hold'); tl.replaceChildren();
     (r.hold_plan || []).forEach((h) => { const li = el('li'); li.append(el('b', null, h.when), el('p', null, h.what)); tl.append(li); });
@@ -661,6 +670,46 @@
     $('rp-disclaimer').textContent = r.disclaimer || '';
     const src = $('rp-sources'); src.replaceChildren();
     (r.sources || []).forEach((s, i) => { const u = safeUrl(s.u); if (!u) return; if (i) src.append(', '); src.append(linkA(s.t, u)); });
+  }
+
+  // ---------- 오늘의 신호 ----------
+  let signals = null;
+  async function loadSignals() {
+    if (signals) return signals;
+    try { const res = await fetch('data/signals.json', { cache: 'no-store' }); if (res.ok) signals = await res.json(); } catch (e) { /* 없음 */ }
+    return signals;
+  }
+  const ACT_CLS = { '매수': 'buy', '매수 대기': 'wait', '정기 매수': 'wait', '보유': 'hold', '익절 대기': 'wait', '익절': 'sell' };
+  async function renderSignals(plan) {
+    const s = await loadSignals(); const box = $('sig-list'); box.replaceChildren();
+    if (!s) { box.append(el('p', 'muted', '아직 신호 데이터가 없어요.')); return; }
+    $('sig-date').textContent = `${s.price_date} 종가 기준`;
+    const m = s.market || {};
+    $('sig-market').textContent = `시장: 코스피 ${fmt.format(m.close)} (${m.change_pct > 0 ? '+' : ''}${m.change_pct}%), 고점 대비 ${m.from_high_pct}%, ${m.trend}` + (m.fear ? ' · 공포 상태(버핏: 남들이 두려워할 때 기회를 봐요)' : '');
+    (s.items || []).forEach((it) => {
+      const p = (plan || []).find((x) => x.code === it.code);
+      const c = el('article', 'sig-card ' + (ACT_CLS[it.action] || ''));
+      const h = el('div', 'hold-head');
+      h.append(el('span', 'sig-act', it.action), el('span', 'stock-name', it.name), el('span', 'stock-code', it.code), el('span', 'tag', it.zone));
+      c.append(h);
+      c.append(el('p', null, it.why));
+      const ch = it.chart || {};
+      const g = el('dl', 'hold-grid');
+      const add = (k, v) => { if (v != null) g.append(el('dt', null, k), el('dd', null, v)); };
+      add('종가', isNum(ch.close) ? won(ch.close) : null);
+      if (it.type === 'stock') {
+        add('내재가치', won(it.intrinsic) + ` (지금 가격은 ${Math.round(it.ratio * 100)}%)`);
+        add('매수 가격', `${won(it.levels.buy)} 이하 · 강한 매수 ${won(it.levels.strong_buy)} 이하`);
+        add('익절 가격', `1차 ${won(it.levels.trim1)} · 2차 ${won(it.levels.trim2)}`);
+      } else {
+        add('52주 고점 대비', isNum(ch.from_high_pct) ? ch.from_high_pct.toFixed(1) + '%' : null);
+      }
+      add('5일선 · 200일선', isNum(ch.ma5) ? `${won(ch.ma5)} · ${isNum(ch.ma200) ? won(ch.ma200) : '–'} (${ch.trend})` : null);
+      if (p) add('1회분', `${p.unit || 1}주 (계획 ${p.shares}주)`);
+      c.append(g);
+      if (it.eps_basis) c.append(el('p', 'muted small', `내재가치 재료: ${it.eps_basis}${it.haircut < 1 ? ', 경기 꼭대기 위험으로 이익 ' + Math.round((1 - it.haircut) * 100) + '% 깎음' : ''} × PER 15 (${it.as_of})`));
+      box.append(c);
+    });
   }
 
   // ---------- 카테고리 탭 ----------
@@ -693,6 +742,7 @@
     loadLatestNews();
     loadReference();
     loadReport();
+    loadSignals().then(() => renderHoldings());
   }
 
   // ===== 차트 확대·축소 보기 (마우스 휠, 드래그, 폰 두 손가락 핀치, 두 번 탭) =====

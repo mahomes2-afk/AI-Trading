@@ -1,0 +1,240 @@
+{
+ "generated_at": "2026-12-13T14:48+09:00",
+ "price_date": "2026-12-11",
+ "market": {
+  "close": 5064.32,
+  "change_pct": -5.36,
+  "from_high_pct": -44.4,
+  "trend": "하락기",
+  "fear": true,
+  "rebound": false
+ },
+ "items": [
+  {
+   "code": "005930",
+   "name": "삼성전자",
+   "type": "stock",
+   "intrinsic": 343860,
+   "eps_basis": "2026년 3분기 주당순이익 11,462원 × 4 (연환산)",
+   "haircut": 0.5,
+   "as_of": "2026-10-29",
+   "source": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-2026%EB%85%84-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EB%B0%9C%ED%91%9C",
+   "chart": {
+    "close": 175900.0,
+    "change_pct": -5.89,
+    "ma5": 183540.0,
+    "ma20": 186885.0,
+    "ma200": 243013.75,
+    "high52": 362500.0,
+    "from_high_pct": -51.48,
+    "trend": "하락기",
+    "rebound": false,
+    "below_ma5": true
+   },
+   "action": "매수",
+   "zone": "강한 매수 구간",
+   "ratio": 0.51,
+   "why": "강한 매수 구간이고 시장이 공포 상태예요(남들이 두려워할 때). 1회분만 먼저 사고, 나머지는 반등 신호 때 사요.",
+   "levels": {
+    "strong_buy": 206316,
+    "buy": 275088,
+    "trim1": 447018,
+    "trim2": 550176
+   }
+  },
+  {
+   "code": "000660",
+   "name": "SK하이닉스",
+   "type": "stock",
+   "intrinsic": 1639200,
+   "eps_basis": "2026년 3분기 순이익 39.8조원 ÷ 약 7.28억주 × 4 (연환산, 대략값)",
+   "haircut": 0.5,
+   "as_of": "2026-10-28",
+   "source": "https://news.skhynix.co.kr/q3-2026-business-results/",
+   "chart": {
+    "close": 1165000.0,
+    "change_pct": -8.12,
+    "ma5": 1233200.0,
+    "ma20": 1181900.0,
+    "ma200": 1553825.0,
+    "high52": 2919000.0,
+    "from_high_pct": -60.09,
+    "trend": "하락기",
+    "rebound": false,
+    "below_ma5": true
+   },
+   "action": "매수 대기",
+   "zone": "매수 구간",
+   "ratio": 0.71,
+   "why": "값은 싸요(매수 구간). 하지만 아직 떨어지는 중이라, 종가가 5일선(1,233,200원) 위로 2일 연속 올라오면 1회분을 사요.",
+   "levels": {
+    "strong_buy": 983520,
+    "buy": 1311360,
+    "trim1": 2130960,
+    "trim2": 2622720
+   }
+  },
+  {
+   "code": "138040",
+   "name": "메리츠금융지주",
+   "type": "stock",
+   "intrinsic": 200625,
+   "eps_basis": "2025년 EPS (키움증권 추정)",
+   "haircut": 1.0,
+   "as_of": "2026-02-12",
+   "source": "https://bbn.kiwoom.com/rfCR11925",
+   "chart": {
+    "close": 123500.0,
+    "change_pct": -2.45,
+    "ma5": 126900.0,
+    "ma20": 126720.0,
+    "ma200": 119162.5,
+    "high52": 146200.0,
+    "from_high_pct": -15.53,
+    "trend": "상승기",
+    "rebound": false,
+    "below_ma5": true
+   },
+   "action": "매수 대기",
+   "zone": "매수 구간",
+   "ratio": 0.62,
+   "why": "값은 싸요(매수 구간). 하지만 아직 떨어지는 중이라, 종가가 5일선(126,900원) 위로 2일 연속 올라오면 1회분을 사요.",
+   "levels": {
+    "strong_buy": 120375,
+    "buy": 160500,
+    "trim1": 260812,
+    "trim2": 321000
+   }
+  },
+  {
+   "code": "021240",
+   "name": "코웨이",
+   "type": "stock",
+   "intrinsic": 127350,
+   "eps_basis": "2025년 ROE 18.14% × 평균 BPS 46,797원 (한국경제 재무요약으로 계산)",
+   "haircut": 1.0,
+   "as_of": "2025-12-31",
+   "source": "https://markets.hankyung.com/stock/021240/financial-summary",
+   "chart": {
+    "close": 106800.0,
+    "change_pct": 0.66,
+    "ma5": 104760.0,
+    "ma20": 102105.0,
+    "ma200": 92343.5,
+    "high52": 109800.0,
+    "from_high_pct": -2.73,
+    "trend": "상승기",
+    "rebound": true,
+    "below_ma5": false
+   },
+   "action": "보유",
+   "zone": "보유 구간",
+   "ratio": 0.84,
+   "why": "적정 가격 근처예요(내재가치의 84%). 새로 사지 않고, 갖고 있으면 그대로 둬요. 101,880원 아래로 오면 매수 구간이에요.",
+   "levels": {
+    "strong_buy": 76410,
+    "buy": 101880,
+    "trim1": 165555,
+    "trim2": 203760
+   }
+  },
+  {
+   "code": "086280",
+   "name": "현대글로비스",
+   "type": "stock",
+   "intrinsic": 346755,
+   "eps_basis": "2025년 EPS",
+   "haircut": 1.0,
+   "as_of": "2025-12-31",
+   "source": "https://markets.hankyung.com/stock/086280/financial-summary",
+   "chart": {
+    "close": 213000.0,
+    "change_pct": -3.62,
+    "ma5": 215300.0,
+    "ma20": 206915.0,
+    "ma200": 211077.0,
+    "high52": 290500.0,
+    "from_high_pct": -26.68,
+    "trend": "상승기",
+    "rebound": false,
+    "below_ma5": true
+   },
+   "action": "매수 대기",
+   "zone": "매수 구간",
+   "ratio": 0.61,
+   "why": "값은 싸요(매수 구간). 하지만 아직 떨어지는 중이라, 종가가 5일선(215,300원) 위로 2일 연속 올라오면 1회분을 사요.",
+   "levels": {
+    "strong_buy": 208053,
+    "buy": 277404,
+    "trim1": 450782,
+    "trim2": 554808
+   }
+  },
+  {
+   "code": "360750",
+   "name": "TIGER 미국S&P500",
+   "type": "etf",
+   "chart": {
+    "close": 23095.0,
+    "change_pct": -2.26,
+    "ma5": 23551.0,
+    "ma20": 24009.25,
+    "ma200": 26095.12,
+    "high52": 28875.0,
+    "from_high_pct": -20.02,
+    "trend": "하락기",
+    "rebound": false,
+    "below_ma5": true
+   },
+   "action": "매수 대기",
+   "zone": "ETF",
+   "ratio": null,
+   "why": "52주 고점보다 20% 싸요. 종가가 5일선(23,551원) 위로 2일 연속 올라오면 1회분을 사요.",
+   "levels": {}
+  },
+  {
+   "code": "069500",
+   "name": "KODEX 200",
+   "type": "etf",
+   "chart": {
+    "close": 78885.0,
+    "change_pct": -5.75,
+    "ma5": 81923.0,
+    "ma20": 79866.5,
+    "ma200": 102135.1,
+    "high52": 148355.0,
+    "from_high_pct": -46.83,
+    "trend": "하락기",
+    "rebound": false,
+    "below_ma5": true
+   },
+   "action": "매수 대기",
+   "zone": "ETF",
+   "ratio": null,
+   "why": "52주 고점보다 47% 싸요. 종가가 5일선(81,923원) 위로 2일 연속 올라오면 1회분을 사요.",
+   "levels": {}
+  },
+  {
+   "code": "458730",
+   "name": "TIGER 미국배당다우존스",
+   "type": "etf",
+   "chart": {
+    "close": 14520.0,
+    "change_pct": -1.39,
+    "ma5": 14716.0,
+    "ma20": 14813.5,
+    "ma200": 14953.77,
+    "high52": 15880.0,
+    "from_high_pct": -8.56,
+    "trend": "하락기",
+    "rebound": false,
+    "below_ma5": true
+   },
+   "action": "정기 매수",
+   "zone": "ETF",
+   "ratio": null,
+   "why": "크게 싸지 않아요. 신호가 20거래일 동안 없으면 1회분을 그냥 사요(버핏이 권하는 꾸준한 지수 투자).",
+   "levels": {}
+  }
+ ]
+}

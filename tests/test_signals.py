@@ -1,0 +1,68 @@
+import pytest
+
+from ai_trading.signals import chart_state, etf_signal, intrinsic_value, stock_signal, zone_of
+
+CALM = {"fear": False}
+FEAR = {"fear": True}
+
+
+def falling(n=220, start=200.0, step=0.5):
+    return [start - i * step for i in range(n)]
+
+
+def bounce():
+    xs = falling()
+    return xs + [xs[-1] + 3, xs[-1] + 6, xs[-1] + 9]
+
+
+def test_intrinsic_value_applies_haircut_and_per_cap():
+    assert intrinsic_value({"eps": 1000, "haircut": 0.5}) == 7500
+    assert intrinsic_value({"eps": 1000}) == 15000
+
+
+@pytest.mark.parametrize("ratio,zone", [(0.5, "강한 매수 구간"), (0.7, "매수 구간"), (1.0, "보유 구간"), (1.4, "1차 익절 구간"), (2.0, "2차 익절 구간")])
+def test_zones(ratio, zone):
+    assert zone_of(ratio) == zone
+
+
+def test_cheap_but_falling_waits_for_rebound():
+    ch = chart_state(falling())
+    assert ch.trend == "하락기" and not ch.rebound
+    s = stock_signal(ch, iv=ch.close / 0.7, market=CALM)
+    assert s["action"] == "매수 대기"
+
+
+def test_cheap_and_rebounding_buys():
+    ch = chart_state(bounce())
+    assert ch.rebound
+    assert stock_signal(ch, iv=ch.close / 0.7, market=CALM)["action"] == "매수"
+
+
+def test_very_cheap_in_market_fear_buys_one_unit():
+    ch = chart_state(falling())
+    assert stock_signal(ch, iv=ch.close / 0.5, market=FEAR)["action"] == "매수"
+
+
+def test_overvalued_rising_holds_until_ma5_break():
+    up = [100 + i for i in range(220)]
+    ch = chart_state(up)
+    assert stock_signal(ch, iv=ch.close / 1.4, market=CALM)["action"] == "익절 대기"
+    down = up + [up[-1] - 20]
+    ch2 = chart_state(down)
+    assert stock_signal(ch2, iv=ch2.close / 1.4, market=CALM)["action"] == "익절"
+
+
+def test_fair_price_holds():
+    ch = chart_state(falling())
+    assert stock_signal(ch, iv=ch.close, market=CALM)["action"] == "보유"
+
+
+def test_etf_dip_waits_then_buys():
+    assert etf_signal(chart_state(falling()), CALM)["action"] == "매수 대기"
+    assert etf_signal(chart_state(bounce()), CALM)["action"] == "매수"
+    assert etf_signal(chart_state([100.0] * 220), CALM)["action"] == "정기 매수"
+
+
+def test_needs_enough_history():
+    with pytest.raises(ValueError):
+        chart_state([1.0] * 10)
