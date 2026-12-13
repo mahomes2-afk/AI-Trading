@@ -355,3 +355,38 @@ body.zv-lock{overflow:hidden}
   .hold-form .search,.hold-form .btn{grid-column:1/-1}
   .hold-list,.exit-list,.ref-cols{grid-template-columns:1fr}
 }
+
+/* ----- 투자 보고서 ----- */
+.tl-report{background:var(--mint)}
+.card-report{background:linear-gradient(135deg,var(--mint) 0%,var(--sky) 100%);border-color:var(--mint-b)}
+.rp-summary{margin:0 0 16px;padding-left:20px}.rp-summary li{margin:4px 0;font-weight:500}
+.rp-bars{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stack{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--line);border:1px solid var(--line)}
+.stack .seg{display:block;height:100%}
+.legend{list-style:none;padding:0;margin:10px 0 0;font-size:13px}
+.legend li{display:flex;align-items:center;gap:8px;padding:3px 0}
+.legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.legend b{margin-left:auto;font-weight:600;white-space:nowrap}
+.rp-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
+.rp-item summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0}
+.rp-item[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.rp-amt{margin-left:auto;font-weight:600;white-space:nowrap}
+.rp-item > div{margin:0 0 10px}.rp-item .pick-label{margin:0}
+.rp-pass p:last-child{color:var(--ok);font-weight:600}.rp-risk p:last-child{color:var(--bad)}
+.card-rp-plan{background:var(--peach);border-color:var(--peach-b)}
+.rp-sum td{font-weight:700}
+.rp-notes{padding-left:20px}
+.card-rp-hold{background:var(--sky);border-color:var(--sky-b)}
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid var(--sky-b)}
+.timeline li{position:relative;padding:0 0 14px 18px}
+.timeline li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--panel);border:3px solid var(--brand)}
+.timeline p{margin:2px 0 0}
+.rp-teams{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rp-team ul{padding-left:18px;margin:6px 0 0;font-size:14px}.rp-team li{margin:4px 0}
+.rp-team-verdict{font-weight:700;margin:2px 0}
+.card-rp-final{background:var(--lilac);border-color:var(--lilac-b)}
+.rp-verdict{font-size:19px;font-weight:800;margin:0 0 8px}
+@media (max-width:760px){.rp-bars,.rp-teams{grid-template-columns:1fr}.rp-amt{margin-left:0;width:100%}}
+.rp-team .rp-team-verdict{color:var(--fg)}.rp-team li{color:var(--fg)}
+.rp-team.t7{background:var(--rose)}.rp-team.t4{background:var(--peach);border-color:var(--peach-b)}
+.card-rp-plan .risk{border-left:3px solid var(--rose-b);padding-left:10px;margin-top:8px}

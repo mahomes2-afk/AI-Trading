@@ -22,6 +22,7 @@
       <a href="#danta-tab" data-tab="danta-tab">단타</a>
       <a href="#watch-tab" data-tab="watch-tab">관심 종목</a>
       <a href="#mine" data-tab="mine">내 종목</a>
+      <a href="#report" data-tab="report">투자 보고서</a>
       <a href="#reference" data-tab="reference">레퍼런스</a>
       <a href="#about" data-tab="about">위원회</a>
     </nav>
@@ -71,6 +72,7 @@
       <a class="tile tl-danta" href="#danta-tab"><b>단타</b><span>변동성 3선, 외국인 매매, 매도 신호</span></a>
       <a class="tile tl-watch" href="#watch-tab"><b>관심 종목</b><span>즐겨찾기, 차트, AI팀 진입 판단</span></a>
       <a class="tile tl-mine" href="#mine"><b>내 종목</b><span>보유 현황, 익절·추가 매수·추가 매도</span></a>
+      <a class="tile tl-report" href="#report"><b>투자 보고서</b><span>얼마씩, 어느 계좌에, 언제 살지와 AI팀 의견</span></a>
       <a class="tile tl-ref" href="#reference"><b>레퍼런스</b><span>이효석아카데미 관점 vs 우리 분석</span></a>
     </nav>
     <section class="card card-latest" id="latest-news" hidden>
@@ -191,6 +193,41 @@
           <li><b>추가 매도(비중 줄이기)</b>: 평단 대비 −15%, 종가가 200일선 아래로 이탈, 운용부 판단이 '회피'로 바뀜, 한 종목이 전체의 30%를 넘음 중 하나라도 해당하면 일부를 줄여요.</li>
         </ul>
       </details>
+    </section>
+    </div>
+    <div class="page" data-page="report">
+    <section class="card card-report" id="report-sec">
+      <div class="section-head"><h2 id="rp-title">투자 보고서</h2><p class="muted" id="rp-basis"></p></div>
+      <ul class="rp-summary" id="rp-summary"></ul>
+      <div class="rp-bars">
+        <div><p class="pick-label">분야별 비중</p><div class="stack" id="rp-sector-bar"></div><ul class="legend" id="rp-sector-legend"></ul></div>
+        <div><p class="pick-label">계좌별 금액</p><div class="stack" id="rp-acct-bar"></div><ul class="legend" id="rp-acct-legend"></ul></div>
+      </div>
+    </section>
+    <section class="card card-rp-table">
+      <div class="section-head"><h2>종목별 금액과 이유</h2><p class="muted">눌러서 펼치면 버핏 기준, 고른 이유, 위험을 볼 수 있어요.</p></div>
+      <div class="rp-items" id="rp-items"></div>
+    </section>
+    <section class="card card-rp-plan">
+      <div class="section-head"><h2>언제 살까: 4번 나눠 사기</h2><p class="muted">한 번에 사지 않고 2~3달에 걸쳐 나눠 사요. 칸 안 숫자는 그날 살 주식 수예요.</p></div>
+      <div class="table-wrap"><table class="table" id="rp-rounds"></table></div>
+      <ul class="rp-notes" id="rp-round-notes"></ul>
+      <div class="risk"><p class="pick-label">나눠 사기 규칙</p><ul id="rp-round-rules"></ul></div>
+    </section>
+    <section class="card card-rp-hold">
+      <div class="section-head"><h2>5년 보유 계획과 리밸런싱</h2></div>
+      <ol class="timeline" id="rp-hold"></ol>
+    </section>
+    <section class="card card-rp-teams">
+      <div class="section-head"><h2>AI팀 분석</h2><p class="muted">각 팀이 이 포트폴리오를 따로 분석했어요. 리스크팀은 일부러 반박해요.</p></div>
+      <div class="rp-teams" id="rp-teams"></div>
+    </section>
+    <section class="card card-rp-final" id="rp-final-sec">
+      <div class="section-head"><h2>운용부 최종 결정 <small>버핏 원칙</small></h2></div>
+      <p class="rp-verdict" id="rp-final-verdict"></p>
+      <ul id="rp-final"></ul>
+      <p class="notice" id="rp-disclaimer"></p>
+      <p class="muted small">출처: <span id="rp-sources"></span></p>
     </section>
     </div>
     <div class="page" data-page="reference">
