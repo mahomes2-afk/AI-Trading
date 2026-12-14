@@ -515,3 +515,21 @@ h2{font-size:19px;letter-spacing:-.01em}
 .card{border:0 !important;background:transparent !important;padding:4px 0 12px !important}
 .hero .card-market{border:1px solid var(--line) !important;background:var(--panel) !important;padding:20px !important}
 @media (min-width:901px){.nav{min-width:0;overflow-x:auto;scrollbar-width:none}.nav a{padding:8px 7px;font-size:13.5px}}
+/* 2026-12-14 입체감: 차분한 색은 그대로, 종이 카드가 바탕 위에 놓인 듯한 그림자 */
+:root{
+  --d1:0 1px 0 rgba(255,255,255,.9) inset,0 1px 1px rgba(22,24,29,.06),0 2px 4px rgba(22,24,29,.06),0 12px 22px -8px rgba(22,24,29,.20);
+  --d2:0 1px 0 rgba(255,255,255,.9) inset,0 2px 3px rgba(22,24,29,.07),0 10px 20px -6px rgba(22,24,29,.16),0 24px 40px -18px rgba(22,24,29,.22);
+}
+@media (prefers-color-scheme: dark){:root{
+  --d1:0 1px 0 rgba(255,255,255,.05) inset,0 2px 4px rgba(0,0,0,.4),0 8px 16px -6px rgba(0,0,0,.5);
+  --d2:0 1px 0 rgba(255,255,255,.06) inset,0 4px 8px rgba(0,0,0,.45),0 18px 32px -10px rgba(0,0,0,.65);
+}}
+.stat,.tile,.theme,.pick,.watch,.news-item,.team,.event,.scan-stat,.scan-group,.us-move,.ref-col,.hero .card-market,.table-wrap{box-shadow:var(--d1) !important;transition:transform .18s ease,box-shadow .18s ease}
+.stat:hover,.tile:hover,.tile:focus-visible,.theme:hover,.pick:hover,.watch:hover,.news-item:hover,.team:hover,.event:hover,.scan-stat:hover,.scan-group:hover{transform:translateY(-2px) !important;box-shadow:var(--d2) !important}
+.hero .card-market{box-shadow:var(--d2) !important}
+.btn{box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 2px 0 rgba(0,0,0,.35),0 4px 8px -2px rgba(0,0,0,.25) !important}
+.btn:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.2) !important}
+.brand-mark{box-shadow:0 2px 0 rgba(0,0,0,.25),0 4px 8px -2px rgba(0,0,0,.3) !important}
+.tag,.score,.entry,.event-stock,.fc-chip,.scan-steps li .st{box-shadow:0 1px 0 rgba(22,24,29,.12) !important}
+.site-header{box-shadow:0 6px 12px -10px rgba(22,24,29,.35)}
+.gauge{box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
