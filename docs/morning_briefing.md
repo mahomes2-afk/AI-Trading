@@ -89,3 +89,8 @@
 - Claude 가 손으로 채우는 칸: `summary`(한국어 3줄), 뉴스 `ko`(한 줄 번역), `night.candidates`(오늘 밤 지켜볼 후보 최대 3개: symbol, reason, close), `night.rules`, `night.note`. 스크립트는 이 칸을 지우지 않아요.
 - 밤 단타 후보는 매수 추천이 아니에요. 손절 −7%, 주의 −5% 가격은 사이트가 계산해요. 자동 주문은 하지 않아요.
 - SEC 실적(facts.py)과 8-K 공시는 사용자가 직접 `SEC_USER_AGENT` 환경 변수를 넣었을 때만 켜져요.
+
+## 12. 키움 데이터 (2026-12-14부터)
+- 사용자 PC가 평일 18:30에 `scripts/kiwoom_collect.py` 로 조회만 해서 `kiwoom-data` 브랜치의 `web/data/kiwoom/latest.json` 에 올려요(PC가 꺼져 있었으면 켜질 때).
+- 아침 브리핑은 이 파일을 먼저 읽어요: `git fetch origin kiwoom-data:refs/remotes/origin/kiwoom-data` 후 `git show origin/kiwoom-data:web/data/kiwoom/latest.json`. `date` 가 직전 거래일이 맞으면 종가·등락률·5일선·200일선·거래량 배수, 종목별 외국인·기관 순매수(investors, 주식 수), 외국인·기관 매매 상위(flows_top), 외인 연속 매매(foreign_streak), 등락률 상위(top_gainers), 거래대금 상위(top_value)를 그대로 써요. 날짜가 오래됐으면 야후·언론으로 채우고 "키움 데이터 없음(PC 미실행)"이라고 적어요.
+- PER·PBR·ROE: 키움 값(info, 지난 결산 기준)과 우리 계산(최근 분기 연환산, DART)을 함께 적고, 버핏 판단은 둘 중 더 보수적인 쪽(PER·PBR 높은 쪽, ROE 낮은 쪽)으로 해요.
