@@ -25,6 +25,7 @@
       <a href="#report" data-tab="report">투자 보고서</a>
       <a href="#us-tab" data-tab="us-tab">미국장</a>
       <a href="#night-tab" data-tab="night-tab">밤 단타</a>
+      <a href="#scan-tab" data-tab="scan-tab">단타 스캐너</a>
       <a href="#reference" data-tab="reference">레퍼런스</a>
       <a href="#about" data-tab="about">위원회</a>
     </nav>
@@ -78,6 +79,7 @@
       <a class="tile tl-report" href="#report"><b>투자 보고서</b><span>얼마씩, 어느 계좌에, 오늘의 매수·매도 신호</span></a>
       <a class="tile tl-us" href="#us-tab"><b>미국장</b><span>종가 스캔, 급변동, 뉴스, 의원 주식 매매 공시</span></a>
       <a class="tile tl-night" href="#night-tab"><b>밤 단타</b><span>오늘 밤 지켜볼 미국 종목과 손절 규칙 (초안)</span></a>
+      <a class="tile tl-scan" href="#scan-tab"><b>단타 스캐너</b><span>미국 전 종목 일봉 스캔과 오늘 밤 7단계 결과</span></a>
       <a class="tile tl-ref" href="#reference"><b>레퍼런스</b><span>이효석아카데미 관점 vs 우리 분석</span></a>
     </nav>
     <section class="card card-latest" id="latest-news" hidden>
@@ -275,6 +277,23 @@
         </ol>
       </div>
       <p class="muted small" id="night-note"></p>
+    </section>
+    </div>
+    <div class="page" data-page="scan-tab">
+    <section class="card card-scan" id="scan-sec">
+      <div class="section-head"><h2>단타 스캐너 <small>미국 전 종목</small></h2><p class="muted" id="scan-basis">아직 스캔 결과가 없어요.</p></div>
+      <div class="scan-stats" id="scan-stats"></div>
+      <p class="notice">조건에 맞는 차트 목록일 뿐 매수 추천이 아니에요. 주문은 항상 직접 해요.</p>
+      <p class="pick-label">진행 단계</p>
+      <ol class="scan-steps" id="scan-steps"></ol>
+    </section>
+    <section class="card card-scan-night" id="scan-night">
+      <div class="section-head"><h2>오늘 밤 결과 <small id="scan-night-date"></small></h2><p class="muted">장 시작 20분 뒤 시가 범위(처음 15분의 고가·저가)를 위로 뚫은 종목, 뉴스, 계획을 정리해요.</p></div>
+      <div id="scan-night-body"><p class="muted">아직이에요. 미국장이 열린 뒤(한국 시간 밤 11시 50분 이후) 채워져요.</p></div>
+    </section>
+    <section class="card" id="scan-groups-sec">
+      <div class="section-head"><h2>일봉 스캔 결과 <small>조건별 거래대금 상위 15</small></h2><p class="muted">눌러서 펼쳐 보세요.</p></div>
+      <div id="scan-groups"></div>
     </section>
     </div>
     <div class="page" data-page="reference">
