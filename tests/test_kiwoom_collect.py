@@ -25,3 +25,13 @@ def test_only_read_apis_allowed():
     kw = kc.Kiwoom("a", "b")
     with pytest.raises(kc.KiwoomError):
         kw.call("kt10000", {})
+
+
+def test_change_pct_uses_pred_pre(monkeypatch):
+    bars = [{"cur_prc": "175900", "pred_pre": "0", "dt": "20261214", "trde_qty": "1"},
+            {"cur_prc": "179500", "pred_pre": "+1000", "dt": "20261212", "trde_qty": "1"}]
+    kw = kc.Kiwoom("a", "b")
+    calls = {"ka10081": bars, "ka10001": {}, "ka10059": []}
+    monkeypatch.setattr(kw, "call", lambda api, body, key=None, pages=1: calls[api])
+    out = kc.stock_block(kw, "005930", "삼성전자", "20261214")
+    assert out["change_pct"] == 0.0

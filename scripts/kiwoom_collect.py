@@ -160,8 +160,10 @@ def stock_block(kw: Kiwoom, code: str, name: str, base_dt: str) -> dict:
             "high": price(b0.get("high_pric")), "low": price(b0.get("low_pric")), "volume": num(b0.get("trde_qty")),
             "value_mil": num(b0.get("trde_prica")), "change": num(b0.get("pred_pre")),
         })
-        if len(closes) > 1:
-            out["change_pct"] = round((closes[0] / closes[1] - 1) * 100, 2)
+        chg, close = num(b0.get("pred_pre")), price(b0.get("cur_prc"))
+        if chg is not None and close and close != chg:
+            # 키움이 준 전일 대비(pred_pre)로 계산해요. 일봉 목록의 둘째 줄은 전 거래일이 아닐 수 있어요.
+            out["change_pct"] = round(chg / (close - chg) * 100, 2)
         out.update({"ma5": ma(closes, 5), "ma20": ma(closes, 20), "ma200": ma(closes, 200), "bars": len(closes)})
         if len(bars) > 20:
             vols = [num(b.get("trde_qty")) or 0 for b in bars[1:21]]
