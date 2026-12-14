@@ -23,6 +23,8 @@
       <a href="#watch-tab" data-tab="watch-tab">관심 종목</a>
       <a href="#mine" data-tab="mine">내 종목</a>
       <a href="#report" data-tab="report">투자 보고서</a>
+      <a href="#us-tab" data-tab="us-tab">미국장</a>
+      <a href="#night-tab" data-tab="night-tab">밤 단타</a>
       <a href="#reference" data-tab="reference">레퍼런스</a>
       <a href="#about" data-tab="about">위원회</a>
     </nav>
@@ -74,6 +76,8 @@
       <a class="tile tl-watch" href="#watch-tab"><b>관심 종목</b><span>즐겨찾기, 차트, AI팀 진입 판단</span></a>
       <a class="tile tl-mine" href="#mine"><b>내 종목</b><span>보유 현황, 익절·추가 매수·추가 매도</span></a>
       <a class="tile tl-report" href="#report"><b>투자 보고서</b><span>얼마씩, 어느 계좌에, 오늘의 매수·매도 신호</span></a>
+      <a class="tile tl-us" href="#us-tab"><b>미국장</b><span>종가 스캔, 급변동, 뉴스, 의원 주식 매매 공시</span></a>
+      <a class="tile tl-night" href="#night-tab"><b>밤 단타</b><span>오늘 밤 지켜볼 미국 종목과 손절 규칙 (초안)</span></a>
       <a class="tile tl-ref" href="#reference"><b>레퍼런스</b><span>이효석아카데미 관점 vs 우리 분석</span></a>
     </nav>
     <section class="card card-latest" id="latest-news" hidden>
@@ -229,6 +233,48 @@
       <ul id="rp-final"></ul>
       <p class="notice" id="rp-disclaimer"></p>
       <p class="muted small">출처: <span id="rp-sources"></span></p>
+    </section>
+    </div>
+    <div class="page" data-page="us-tab">
+    <section class="card card-us" id="us-sec">
+      <div class="section-head"><h2>미국장 <small>트레이딩팀</small></h2><p class="muted" id="us-basis">미국 장 마감 기준이에요.</p></div>
+      <ul id="us-summary" class="us-summary"></ul>
+      <p class="pick-label">관심 종목 움직임 <span class="muted small">(3% 넘게 움직이면 표시)</span></p>
+      <div class="us-moves" id="us-moves"></div>
+      <p class="pick-label">종가 스캔 <span class="muted small">(조건에 맞는 차트 목록이지 매수 추천이 아니에요)</span></p>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>종목</th><th>신호</th><th class="num">종가</th><th class="num">RSI</th></tr></thead>
+        <tbody id="us-scan"></tbody>
+      </table></div>
+      <p class="pick-label">주요 뉴스</p>
+      <ul id="us-news" class="us-news"></ul>
+      <p class="pick-label">미 하원의원 주식 매매 공시 <span class="muted small" id="us-congress-since"></span></p>
+      <p class="small" id="us-pelosi"></p>
+      <ul id="us-congress" class="small"></ul>
+      <p class="pick-label">SEC 실적 (매출·이익률)</p>
+      <div id="us-analyst" class="small"></div>
+      <ul id="us-notes" class="muted small"></ul>
+      <p class="notice" id="us-disclaimer"></p>
+    </section>
+    </div>
+    <div class="page" data-page="night-tab">
+    <section class="card card-night" id="night-sec">
+      <div class="section-head"><h2>밤 단타 <small>초안</small></h2><p class="muted">미국 정규장은 한국 시간 밤 11시 30분에 열려요(서머타임 때는 10시 30분). 매매는 직접 하고, 여기는 미리 볼 것만 정리해요.</p></div>
+      <p class="pick-label">오늘 밤 지켜볼 후보</p>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>종목</th><th>이유</th><th class="num">전일 종가</th><th class="num">주의 −5%</th><th class="num">손절 −7%</th></tr></thead>
+        <tbody id="night-cands"></tbody>
+      </table></div>
+      <div class="risk"><p class="pick-label">지키는 규칙</p><ul id="night-rules"></ul></div>
+      <div class="ops"><p class="pick-label">PC에서 쓰는 법 (설치한 스킬)</p>
+        <ol class="small">
+          <li>장 시작 15분 뒤: Claude Code에 "trader-entry로 NVDA 진입 신호 확인해 줘 (python으로 실행)"</li>
+          <li>들어갔다면: "trader-exit로 손절·목표가 잡아 줘", "trader-budget으로 몇 주 살지 계산해 줘"</li>
+          <li>들어가기 전: "trader-risk로 오늘 위험 점검해 줘", "trader-timemachine으로 이 계획 과거에 돌려 봐"</li>
+          <li>trader-broker(자동 주문)는 설치하지 않았어요. 주문은 항상 직접 해요.</li>
+        </ol>
+      </div>
+      <p class="muted small" id="night-note"></p>
     </section>
     </div>
     <div class="page" data-page="reference">

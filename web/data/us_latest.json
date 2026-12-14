@@ -1,0 +1,347 @@
+{
+  "updated_at": "2026-12-14T08:49:18+00:00",
+  "as_of": "2026-12-11 close",
+  "watchlist": [
+    "NVDA",
+    "MU",
+    "AMD",
+    "AVGO",
+    "TSM",
+    "ORCL",
+    "MSFT",
+    "AAPL",
+    "META",
+    "TSLA",
+    "PLTR",
+    "GOOGL"
+  ],
+  "analyst": [],
+  "scan": {
+    "hits": [
+      {
+        "symbol": "AVGO",
+        "setups": [
+          "20일선 회복"
+        ],
+        "price": 350.8,
+        "rsi": 57.5,
+        "close_date": "2026-12-11"
+      },
+      {
+        "symbol": "META",
+        "setups": [
+          "20일 신고가 돌파"
+        ],
+        "price": 687.34,
+        "rsi": 62.5,
+        "close_date": "2026-12-11"
+      }
+    ],
+    "scanned": 12,
+    "note": "스캔은 조건에 맞는 차트 목록이지 매수 추천이 아니에요."
+  },
+  "moves": [
+    {
+      "symbol": "AVGO",
+      "price": 350.8,
+      "pct": 8.72,
+      "moving": true
+    },
+    {
+      "symbol": "MU",
+      "price": 756.75,
+      "pct": 6.62,
+      "moving": true
+    },
+    {
+      "symbol": "META",
+      "price": 687.34,
+      "pct": 5.85,
+      "moving": true
+    },
+    {
+      "symbol": "AMD",
+      "price": 420.28,
+      "pct": 3.15,
+      "moving": true
+    },
+    {
+      "symbol": "TSM",
+      "price": 330.97,
+      "pct": 2.07,
+      "moving": false
+    },
+    {
+      "symbol": "NVDA",
+      "price": 127.53,
+      "pct": 1.56,
+      "moving": false
+    },
+    {
+      "symbol": "GOOGL",
+      "price": 268.85,
+      "pct": -1.15,
+      "moving": false
+    },
+    {
+      "symbol": "AAPL",
+      "price": 338.65,
+      "pct": -0.81,
+      "moving": false
+    },
+    {
+      "symbol": "PLTR",
+      "price": 179.83,
+      "pct": -0.57,
+      "moving": false
+    },
+    {
+      "symbol": "ORCL",
+      "price": 97.18,
+      "pct": 0.43,
+      "moving": false
+    },
+    {
+      "symbol": "MSFT",
+      "price": 439.91,
+      "pct": -0.38,
+      "moving": false
+    },
+    {
+      "symbol": "TSLA",
+      "price": 349.17,
+      "pct": 0.37,
+      "moving": false
+    }
+  ],
+  "news": [
+    {
+      "ticker": "NVDA",
+      "title": "A New Rule Opens 401(k)s to Crypto. Bitcoin Fits Best.",
+      "source": "Yahoo Finance",
+      "link": "https://www.fool.com/investing/2026/12/14/a-new-rule-opens-401-k-s-to-crypto-bitcoin-fits-best/?.tsrc=rss",
+      "time": "2026-12-14T08:34:02+00:00",
+      "ko": "퇴직연금(401k)에 암호화폐를 담을 수 있게 된 새 규칙 기사예요. 주식 영향은 작아요."
+    },
+    {
+      "ticker": "NVDA",
+      "title": "5 Cheap Tech Stocks to Buy Before the New Year",
+      "source": "Yahoo Finance",
+      "link": "https://www.fool.com/investing/2026/12/14/5-cheap-tech-stocks-to-buy-before-the-new-year/?.tsrc=rss",
+      "time": "2026-12-14T08:34:02+00:00",
+      "ko": "PER 11배 아래의 싼 기술주 5개를 소개한 기사예요."
+    },
+    {
+      "ticker": "NVDA",
+      "title": "Overnight Stock Trading Is Here: What It Could Mean for Markets",
+      "source": "Yahoo Finance",
+      "link": "https://www.fool.com/investing/2026/12/14/overnight-stock-trading-is-here-what-it-could-mean-for-markets/?.tsrc=rss",
+      "time": "2026-12-14T08:20:02+00:00",
+      "ko": "미국 주식 야간 거래가 시작돼 시장에 어떤 영향이 있을지 다룬 기사예요."
+    },
+    {
+      "ticker": "TSM",
+      "title": "TSMC Reportedly Plans 10% Price Hike As Chip Demand Tightens, Stock Ticks Higher Overnight",
+      "source": "Yahoo Finance",
+      "link": "https://stocktwits.com/news-articles/markets/equity/tsmc-reportedly-plans-10-price-hike-as-chip-demand-tightens-stock-ticks-higher-overnight/cN5v8gxR9Cp?.tsrc=rss",
+      "time": "2026-12-14T08:19:42+00:00",
+      "ko": "TSMC가 칩 가격을 약 10% 올릴 계획이라는 보도. 반도체 수요가 빠듯하다는 뜻이에요."
+    },
+    {
+      "ticker": "MSFT",
+      "title": "Black Hat Europe 2026 Sees Record Attendance with Focus on AI Security and Cybercrime",
+      "source": "Yahoo Finance",
+      "link": "https://finance.yahoo.com/technology/ai/articles/black-hat-europe-2026-sees-080000722.html?.tsrc=rss",
+      "time": "2026-12-14T08:00:00+00:00",
+      "ko": "보안 콘퍼런스 블랙햇 유럽 참가자가 역대 최대였다는 기사예요."
+    },
+    {
+      "ticker": "NVDA",
+      "title": "Nvidia Should Lower Its Guidance In 2027 To Help Semiconductor Industry Bottom, Says Klay Group Analyst",
+      "source": "Yahoo Finance",
+      "link": "https://stocktwits.com/news-articles/markets/equity/nvidia-should-lower-its-guidance-in-2027-to-help-semiconductor-industry-bottom-says-klay-group-analyst/cN5vnppR9Co?.tsrc=rss",
+      "time": "2026-12-14T07:55:44+00:00",
+      "ko": "한 애널리스트는 엔비디아가 2027년 전망을 낮춰야 반도체 업황이 바닥을 칠 수 있다고 봤어요."
+    },
+    {
+      "ticker": "MU",
+      "title": "Oracle, Micron Results, Anthropic IPO Lockup Expiry To Keep Tech Investors Busy As Holidays Approach",
+      "source": "Yahoo Finance",
+      "link": "https://stocktwits.com/news-articles/markets/equity/oracle-micron-results-anthropic-ipo-lockup-expiry-to-keep-tech-investors-busy-as-holidays-approach/cN5vnZfR9C8?.tsrc=rss",
+      "time": "2026-12-14T07:50:24+00:00",
+      "ko": "이번 주 오라클·마이크론 실적이 기술주 방향을 정할 일정이에요."
+    },
+    {
+      "ticker": "TSLA",
+      "title": "Michael Burry Hails Tesla Rival BYD As World’s ‘Most Advantaged’ Carmaker — Sees ‘Tremendous Upside’ In His Top HK Bet",
+      "source": "Yahoo Finance",
+      "link": "https://stocktwits.com/news-articles/markets/equity/michael-burry-tesla-rival-byd-advantaged-carmaker-tremendous-upside-top-hk-bet/cN5vnBuR9CF?.tsrc=rss",
+      "time": "2026-12-14T07:38:15+00:00",
+      "ko": "마이클 버리가 테슬라 경쟁사 BYD를 높이 평가했다는 기사예요."
+    },
+    {
+      "ticker": "NVDA",
+      "title": "Anthropic PBC (ANT) Publicly Clashes Over China Chip Rules With A Key Supplier",
+      "source": "Yahoo Finance",
+      "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-pbc-ant-publicly-clashes-070657178.html?.tsrc=rss",
+      "time": "2026-12-14T07:06:57+00:00",
+      "ko": "Anthropic과 주요 공급사가 대중국 칩 규제를 두고 공개적으로 부딪혔다는 기사예요."
+    },
+    {
+      "ticker": "GOOGL",
+      "title": "Google Reportedly Keeps Next-Gen AI Chips In-House — Cathie Wood Says AI Agents Put Google Search In Harm’s Way",
+      "source": "Yahoo Finance",
+      "link": "https://stocktwits.com/news-articles/markets/equity/google-reportedly-keeps-next-gen-ai-chips-in-house-cathie-wood-says-ai-agents-put-google-search-in-harm-s-way/cN5vN34R9Cl?.tsrc=rss",
+      "time": "2026-12-14T06:56:53+00:00",
+      "ko": "구글이 차세대 AI 칩을 자체적으로만 쓰기로 했다는 보도예요."
+    },
+    {
+      "ticker": "ORCL",
+      "title": "Tom Lee Reveals 7 Picks For 2027 — Sees An AI ‘Demand Shock Ahead’ Amid CoreWeave And Oracle Funding Concerns",
+      "source": "Yahoo Finance",
+      "link": "https://stocktwits.com/news-articles/markets/equity/tom-lee-7-picks-2027-ai-demand-shock-coreweave-oracle-funding-concerns/cN5vNdZR9Ck?.tsrc=rss",
+      "time": "2026-12-14T06:56:16+00:00",
+      "ko": "톰 리가 2027년 추천 7종목을 내며 AI 수요 급증을 예상했지만, 오라클 자금 조달 우려도 언급했어요."
+    },
+    {
+      "ticker": "NVDA",
+      "title": "Trump and Xi to meet in Florida on Tuesday as U.S.-China trade tensions persist",
+      "source": "Yahoo Finance",
+      "link": "https://finance.yahoo.com/economy/policy/articles/trump-xi-meet-florida-tuesday-065258704.html?.tsrc=rss",
+      "time": "2026-12-14T06:52:58+00:00",
+      "ko": "트럼프·시진핑이 화요일 플로리다에서 만나요. 무역 갈등이 이어지는 중이에요."
+    }
+  ],
+  "congress": {
+    "filings": [
+      {
+        "name": "Hon. Rohit Khanna",
+        "district": "CA17",
+        "filed": "2026-12-10",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116437.pdf"
+      },
+      {
+        "name": "Hon. David J. Taylor",
+        "district": "OH02",
+        "filed": "2026-12-10",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038015.pdf"
+      },
+      {
+        "name": "Hon. Jake Auchincloss",
+        "district": "MA04",
+        "filed": "2026-12-10",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036867.pdf"
+      },
+      {
+        "name": "Hon. Steve Cohen",
+        "district": "TN09",
+        "filed": "2026-12-08",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037975.pdf"
+      },
+      {
+        "name": "Hon. John J Mr McGuire III",
+        "district": "VA05",
+        "filed": "2026-12-08",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037974.pdf"
+      },
+      {
+        "name": "Hon. Maria Elvira Salazar",
+        "district": "FL27",
+        "filed": "2026-12-08",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037940.pdf"
+      },
+      {
+        "name": "Hon. Carol Devine Miller",
+        "district": "WV01",
+        "filed": "2026-12-07",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037987.pdf"
+      },
+      {
+        "name": "Hon. Daniel Goldman",
+        "district": "NY10",
+        "filed": "2026-12-07",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037942.pdf"
+      },
+      {
+        "name": "Tony Wied",
+        "district": "WI08",
+        "filed": "2026-12-04",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116425.pdf"
+      },
+      {
+        "name": "Hon. Mike Kelly",
+        "district": "PA16",
+        "filed": "2026-12-04",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037961.pdf"
+      },
+      {
+        "name": "Hon. Lloyd Doggett",
+        "district": "TX37",
+        "filed": "2026-12-04",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037960.pdf"
+      },
+      {
+        "name": "Hon. Greg Steube",
+        "district": "FL17",
+        "filed": "2026-12-04",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035057.pdf"
+      },
+      {
+        "name": "Hon. Harold Dallas Rogers",
+        "district": "KY05",
+        "filed": "2026-12-03",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116423.pdf"
+      },
+      {
+        "name": "Hon. Harold Dallas Rogers",
+        "district": "KY05",
+        "filed": "2026-12-03",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116422.pdf"
+      },
+      {
+        "name": "Hon. Harold Dallas Rogers",
+        "district": "KY05",
+        "filed": "2026-12-03",
+        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116421.pdf"
+      }
+    ],
+    "pelosi": [],
+    "since": "2026-11-14"
+  },
+  "summary": [
+    "금요일(12/11) 미국 반도체가 크게 반등했어요. 브로드컴 +8.7%, 마이크론 +6.6%, AMD +3.2%예요.",
+    "메타는 20일 신고가를 넘었고, 브로드컴은 20일선을 되찾았어요.",
+    "이번 주 핵심: 오라클 실적(12/14 장 마감 후), 미·중 정상회담(12/15), 마이크론 실적(12/17)."
+  ],
+  "night": {
+    "candidates": [
+      {
+        "symbol": "AVGO",
+        "reason": "금요일 +8.7%, 20일선 회복. 급등 다음 날 되돌림 주의",
+        "close": 350.8
+      },
+      {
+        "symbol": "META",
+        "reason": "20일 신고가 돌파(+5.9%)",
+        "close": 687.34
+      },
+      {
+        "symbol": "MU",
+        "reason": "금요일 +6.6%, 12/17 실적 앞두고 변동성 큼",
+        "close": 756.75
+      }
+    ],
+    "rules": [
+      "단타는 전체 자금의 10% 안에서만 해요.",
+      "−5%면 주의, −7%면 손절해요. 물타기(내려갈 때 더 사기)는 하지 않아요.",
+      "한 달 손실이 27만원이 되면 그 달 단타는 멈춰요.",
+      "장 시작 직후 15분은 지켜보기만 해요. 급등 추격은 하지 않아요.",
+      "주문은 항상 직접 해요. 자동 주문은 쓰지 않아요."
+    ],
+    "note": "초안이에요. 필요한 항목은 말씀해 주시면 추가할게요. 후보는 장 마감 스캔·급변동 기준이며 매수 추천이 아니에요."
+  },
+  "notes": [
+    "SEC 재무 숫자는 연락처(User-Agent)가 필요해서 아직 비어 있어요."
+  ],
+  "disclaimer": "참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요."
+}
