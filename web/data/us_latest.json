@@ -1,347 +1,2268 @@
 {
-  "updated_at": "2026-12-14T08:49:18+00:00",
-  "as_of": "2026-12-11 close",
-  "watchlist": [
-    "NVDA",
-    "MU",
-    "AMD",
-    "AVGO",
-    "TSM",
-    "ORCL",
-    "MSFT",
-    "AAPL",
-    "META",
-    "TSLA",
-    "PLTR",
-    "GOOGL"
-  ],
-  "analyst": [],
-  "scan": {
-    "hits": [
-      {
-        "symbol": "AVGO",
-        "setups": [
-          "20일선 회복"
-        ],
-        "price": 350.8,
-        "rsi": 57.5,
-        "close_date": "2026-12-11"
-      },
-      {
-        "symbol": "META",
-        "setups": [
-          "20일 신고가 돌파"
-        ],
-        "price": 687.34,
-        "rsi": 62.5,
-        "close_date": "2026-12-11"
-      }
+ "updated_at": "2026-12-14T22:47:13+00:00",
+ "as_of": "2026-12-14 close",
+ "watchlist": [
+  "NVDA",
+  "MU",
+  "AMD",
+  "AVGO",
+  "TSM",
+  "ORCL",
+  "MSFT",
+  "AAPL",
+  "META",
+  "TSLA",
+  "PLTR",
+  "GOOGL"
+ ],
+ "analyst": [
+  {
+   "ticker": "NVDA",
+   "result": {
+    "entity": "NVIDIA CORP",
+    "cik": "0001045810",
+    "rows": [
+     {
+      "end": "2026-10-25",
+      "start": "2026-07-27",
+      "fiscal": "Q3 2027",
+      "derived": false,
+      "revenue": 115844000000,
+      "gross_profit": 86676000000,
+      "operating_income": 77520000000,
+      "net_income": 65287000000,
+      "eps_diluted": 2.7,
+      "gross_margin": 74.8,
+      "operating_margin": 66.9,
+      "net_margin": 56.4,
+      "revenue_yoy": 103.2,
+      "net_income_yoy": 104.6,
+      "eps_yoy": 107.7,
+      "filed": "2026-12-09",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-07-26",
+      "start": "2026-04-27",
+      "fiscal": "Q2 2027",
+      "derived": false,
+      "revenue": 96221000000,
+      "gross_profit": 72142000000,
+      "operating_income": 63734000000,
+      "net_income": 59688000000,
+      "eps_diluted": 2.46,
+      "gross_margin": 75.0,
+      "operating_margin": 66.2,
+      "net_margin": 62.0,
+      "revenue_yoy": 105.9,
+      "net_income_yoy": 125.9,
+      "eps_yoy": 127.8,
+      "filed": "2026-08-26",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-04-26",
+      "start": "2026-01-26",
+      "fiscal": "Q1 2027",
+      "derived": false,
+      "revenue": 81615000000,
+      "gross_profit": 61157000000,
+      "operating_income": 53536000000,
+      "net_income": 58321000000,
+      "eps_diluted": 2.39,
+      "gross_margin": 74.9,
+      "operating_margin": 65.6,
+      "net_margin": 71.5,
+      "revenue_yoy": 85.2,
+      "net_income_yoy": 210.6,
+      "eps_yoy": 214.5,
+      "filed": "2026-05-20",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-01-25",
+      "start": "2025-10-27",
+      "fiscal": "Q4 2026",
+      "derived": true,
+      "revenue": 68127000000,
+      "gross_profit": 51093000000,
+      "operating_income": 44299000000,
+      "net_income": 42960000000,
+      "eps_diluted": 1.76,
+      "gross_margin": 75.0,
+      "operating_margin": 65.0,
+      "net_margin": 63.1,
+      "revenue_yoy": 73.2,
+      "net_income_yoy": 94.5,
+      "eps_yoy": 97.8,
+      "filed": "2026-02-25",
+      "form": "10-K"
+     },
+     {
+      "end": "2025-10-26",
+      "start": "2025-07-28",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 57006000000,
+      "gross_profit": 41849000000,
+      "operating_income": 36010000000,
+      "net_income": 31910000000,
+      "eps_diluted": 1.3,
+      "gross_margin": 73.4,
+      "operating_margin": 63.2,
+      "net_margin": 56.0,
+      "revenue_yoy": 62.5,
+      "net_income_yoy": 65.3,
+      "eps_yoy": 66.7,
+      "filed": "2026-12-09",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-07-27",
+      "start": "2025-04-28",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 46743000000,
+      "gross_profit": 33853000000,
+      "operating_income": 28440000000,
+      "net_income": 26422000000,
+      "eps_diluted": 1.08,
+      "gross_margin": 72.4,
+      "operating_margin": 60.8,
+      "net_margin": 56.5,
+      "revenue_yoy": 55.6,
+      "net_income_yoy": 59.2,
+      "eps_yoy": 61.2,
+      "filed": "2026-08-26",
+      "form": "10-Q"
+     }
     ],
-    "scanned": 12,
-    "note": "스캔은 조건에 맞는 차트 목록이지 매수 추천이 아니에요."
-  },
-  "moves": [
-    {
-      "symbol": "AVGO",
-      "price": 350.8,
-      "pct": 8.72,
-      "moving": true
+    "ttm": {
+     "revenue": 361807000000,
+     "net_income": 226256000000,
+     "eps_diluted": 9.31
     },
-    {
-      "symbol": "MU",
-      "price": 756.75,
-      "pct": 6.62,
-      "moving": true
-    },
-    {
-      "symbol": "META",
-      "price": 687.34,
-      "pct": 5.85,
-      "moving": true
-    },
-    {
-      "symbol": "AMD",
-      "price": 420.28,
-      "pct": 3.15,
-      "moving": true
-    },
-    {
-      "symbol": "TSM",
-      "price": 330.97,
-      "pct": 2.07,
-      "moving": false
-    },
-    {
-      "symbol": "NVDA",
-      "price": 127.53,
-      "pct": 1.56,
-      "moving": false
-    },
-    {
-      "symbol": "GOOGL",
-      "price": 268.85,
-      "pct": -1.15,
-      "moving": false
-    },
-    {
-      "symbol": "AAPL",
-      "price": 338.65,
-      "pct": -0.81,
-      "moving": false
-    },
-    {
-      "symbol": "PLTR",
-      "price": 179.83,
-      "pct": -0.57,
-      "moving": false
-    },
-    {
-      "symbol": "ORCL",
-      "price": 97.18,
-      "pct": 0.43,
-      "moving": false
-    },
-    {
-      "symbol": "MSFT",
-      "price": 439.91,
-      "pct": -0.38,
-      "moving": false
-    },
-    {
-      "symbol": "TSLA",
-      "price": 349.17,
-      "pct": 0.37,
-      "moving": false
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "Revenues"
+     ],
+     "cost_of_revenue": [
+      "CostOfGoodsAndServicesSold",
+      "CostOfRevenue"
+     ],
+     "gross_profit": [
+      "GrossProfit"
+     ],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
     }
-  ],
-  "news": [
-    {
-      "ticker": "NVDA",
-      "title": "A New Rule Opens 401(k)s to Crypto. Bitcoin Fits Best.",
-      "source": "Yahoo Finance",
-      "link": "https://www.fool.com/investing/2026/12/14/a-new-rule-opens-401-k-s-to-crypto-bitcoin-fits-best/?.tsrc=rss",
-      "time": "2026-12-14T08:34:02+00:00",
-      "ko": "퇴직연금(401k)에 암호화폐를 담을 수 있게 된 새 규칙 기사예요. 주식 영향은 작아요."
+   },
+   "filings": {
+    "report": {
+     "form": "10-Q",
+     "filed": "2026-12-09",
+     "period": "2026-10-25",
+     "accession": "0001045810-26-000101",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
     },
-    {
-      "ticker": "NVDA",
-      "title": "5 Cheap Tech Stocks to Buy Before the New Year",
-      "source": "Yahoo Finance",
-      "link": "https://www.fool.com/investing/2026/12/14/5-cheap-tech-stocks-to-buy-before-the-new-year/?.tsrc=rss",
-      "time": "2026-12-14T08:34:02+00:00",
-      "ko": "PER 11배 아래의 싼 기술주 5개를 소개한 기사예요."
-    },
-    {
-      "ticker": "NVDA",
-      "title": "Overnight Stock Trading Is Here: What It Could Mean for Markets",
-      "source": "Yahoo Finance",
-      "link": "https://www.fool.com/investing/2026/12/14/overnight-stock-trading-is-here-what-it-could-mean-for-markets/?.tsrc=rss",
-      "time": "2026-12-14T08:20:02+00:00",
-      "ko": "미국 주식 야간 거래가 시작돼 시장에 어떤 영향이 있을지 다룬 기사예요."
-    },
-    {
-      "ticker": "TSM",
-      "title": "TSMC Reportedly Plans 10% Price Hike As Chip Demand Tightens, Stock Ticks Higher Overnight",
-      "source": "Yahoo Finance",
-      "link": "https://stocktwits.com/news-articles/markets/equity/tsmc-reportedly-plans-10-price-hike-as-chip-demand-tightens-stock-ticks-higher-overnight/cN5v8gxR9Cp?.tsrc=rss",
-      "time": "2026-12-14T08:19:42+00:00",
-      "ko": "TSMC가 칩 가격을 약 10% 올릴 계획이라는 보도. 반도체 수요가 빠듯하다는 뜻이에요."
-    },
-    {
-      "ticker": "MSFT",
-      "title": "Black Hat Europe 2026 Sees Record Attendance with Focus on AI Security and Cybercrime",
-      "source": "Yahoo Finance",
-      "link": "https://finance.yahoo.com/technology/ai/articles/black-hat-europe-2026-sees-080000722.html?.tsrc=rss",
-      "time": "2026-12-14T08:00:00+00:00",
-      "ko": "보안 콘퍼런스 블랙햇 유럽 참가자가 역대 최대였다는 기사예요."
-    },
-    {
-      "ticker": "NVDA",
-      "title": "Nvidia Should Lower Its Guidance In 2027 To Help Semiconductor Industry Bottom, Says Klay Group Analyst",
-      "source": "Yahoo Finance",
-      "link": "https://stocktwits.com/news-articles/markets/equity/nvidia-should-lower-its-guidance-in-2027-to-help-semiconductor-industry-bottom-says-klay-group-analyst/cN5vnppR9Co?.tsrc=rss",
-      "time": "2026-12-14T07:55:44+00:00",
-      "ko": "한 애널리스트는 엔비디아가 2027년 전망을 낮춰야 반도체 업황이 바닥을 칠 수 있다고 봤어요."
-    },
-    {
-      "ticker": "MU",
-      "title": "Oracle, Micron Results, Anthropic IPO Lockup Expiry To Keep Tech Investors Busy As Holidays Approach",
-      "source": "Yahoo Finance",
-      "link": "https://stocktwits.com/news-articles/markets/equity/oracle-micron-results-anthropic-ipo-lockup-expiry-to-keep-tech-investors-busy-as-holidays-approach/cN5vnZfR9C8?.tsrc=rss",
-      "time": "2026-12-14T07:50:24+00:00",
-      "ko": "이번 주 오라클·마이크론 실적이 기술주 방향을 정할 일정이에요."
-    },
-    {
-      "ticker": "TSLA",
-      "title": "Michael Burry Hails Tesla Rival BYD As World’s ‘Most Advantaged’ Carmaker — Sees ‘Tremendous Upside’ In His Top HK Bet",
-      "source": "Yahoo Finance",
-      "link": "https://stocktwits.com/news-articles/markets/equity/michael-burry-tesla-rival-byd-advantaged-carmaker-tremendous-upside-top-hk-bet/cN5vnBuR9CF?.tsrc=rss",
-      "time": "2026-12-14T07:38:15+00:00",
-      "ko": "마이클 버리가 테슬라 경쟁사 BYD를 높이 평가했다는 기사예요."
-    },
-    {
-      "ticker": "NVDA",
-      "title": "Anthropic PBC (ANT) Publicly Clashes Over China Chip Rules With A Key Supplier",
-      "source": "Yahoo Finance",
-      "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-pbc-ant-publicly-clashes-070657178.html?.tsrc=rss",
-      "time": "2026-12-14T07:06:57+00:00",
-      "ko": "Anthropic과 주요 공급사가 대중국 칩 규제를 두고 공개적으로 부딪혔다는 기사예요."
-    },
-    {
-      "ticker": "GOOGL",
-      "title": "Google Reportedly Keeps Next-Gen AI Chips In-House — Cathie Wood Says AI Agents Put Google Search In Harm’s Way",
-      "source": "Yahoo Finance",
-      "link": "https://stocktwits.com/news-articles/markets/equity/google-reportedly-keeps-next-gen-ai-chips-in-house-cathie-wood-says-ai-agents-put-google-search-in-harm-s-way/cN5vN34R9Cl?.tsrc=rss",
-      "time": "2026-12-14T06:56:53+00:00",
-      "ko": "구글이 차세대 AI 칩을 자체적으로만 쓰기로 했다는 보도예요."
-    },
-    {
-      "ticker": "ORCL",
-      "title": "Tom Lee Reveals 7 Picks For 2027 — Sees An AI ‘Demand Shock Ahead’ Amid CoreWeave And Oracle Funding Concerns",
-      "source": "Yahoo Finance",
-      "link": "https://stocktwits.com/news-articles/markets/equity/tom-lee-7-picks-2027-ai-demand-shock-coreweave-oracle-funding-concerns/cN5vNdZR9Ck?.tsrc=rss",
-      "time": "2026-12-14T06:56:16+00:00",
-      "ko": "톰 리가 2027년 추천 7종목을 내며 AI 수요 급증을 예상했지만, 오라클 자금 조달 우려도 언급했어요."
-    },
-    {
-      "ticker": "NVDA",
-      "title": "Trump and Xi to meet in Florida on Tuesday as U.S.-China trade tensions persist",
-      "source": "Yahoo Finance",
-      "link": "https://finance.yahoo.com/economy/policy/articles/trump-xi-meet-florida-tuesday-065258704.html?.tsrc=rss",
-      "time": "2026-12-14T06:52:58+00:00",
-      "ko": "트럼프·시진핑이 화요일 플로리다에서 만나요. 무역 갈등이 이어지는 중이에요."
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-11-17",
+     "accession": "0001045810-26-000088",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm",
+     "exhibit": null,
+     "index": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm"
     }
-  ],
-  "congress": {
-    "filings": [
-      {
-        "name": "Hon. Rohit Khanna",
-        "district": "CA17",
-        "filed": "2026-12-10",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116437.pdf"
-      },
-      {
-        "name": "Hon. David J. Taylor",
-        "district": "OH02",
-        "filed": "2026-12-10",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038015.pdf"
-      },
-      {
-        "name": "Hon. Jake Auchincloss",
-        "district": "MA04",
-        "filed": "2026-12-10",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036867.pdf"
-      },
-      {
-        "name": "Hon. Steve Cohen",
-        "district": "TN09",
-        "filed": "2026-12-08",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037975.pdf"
-      },
-      {
-        "name": "Hon. John J Mr McGuire III",
-        "district": "VA05",
-        "filed": "2026-12-08",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037974.pdf"
-      },
-      {
-        "name": "Hon. Maria Elvira Salazar",
-        "district": "FL27",
-        "filed": "2026-12-08",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037940.pdf"
-      },
-      {
-        "name": "Hon. Carol Devine Miller",
-        "district": "WV01",
-        "filed": "2026-12-07",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037987.pdf"
-      },
-      {
-        "name": "Hon. Daniel Goldman",
-        "district": "NY10",
-        "filed": "2026-12-07",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037942.pdf"
-      },
-      {
-        "name": "Tony Wied",
-        "district": "WI08",
-        "filed": "2026-12-04",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116425.pdf"
-      },
-      {
-        "name": "Hon. Mike Kelly",
-        "district": "PA16",
-        "filed": "2026-12-04",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037961.pdf"
-      },
-      {
-        "name": "Hon. Lloyd Doggett",
-        "district": "TX37",
-        "filed": "2026-12-04",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037960.pdf"
-      },
-      {
-        "name": "Hon. Greg Steube",
-        "district": "FL17",
-        "filed": "2026-12-04",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035057.pdf"
-      },
-      {
-        "name": "Hon. Harold Dallas Rogers",
-        "district": "KY05",
-        "filed": "2026-12-03",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116423.pdf"
-      },
-      {
-        "name": "Hon. Harold Dallas Rogers",
-        "district": "KY05",
-        "filed": "2026-12-03",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116422.pdf"
-      },
-      {
-        "name": "Hon. Harold Dallas Rogers",
-        "district": "KY05",
-        "filed": "2026-12-03",
-        "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116421.pdf"
-      }
-    ],
-    "pelosi": [],
-    "since": "2026-11-14"
+   },
+   "changes": [
+    "Quarter ending 2026-10-25: revenue $115.84B (+103.2% vs a year earlier), net income $65.29B (+104.6%), diluted EPS $2.70 (+107.7%).",
+    "Gross margin 74.8% (-0.2 points vs the quarter before).",
+    "Operating margin 66.9% (+0.7 points vs the quarter before).",
+    "Net margin 56.4% (-5.6 points vs the quarter before).",
+    "Revenue +20.4% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
   },
-  "summary": [
-    "금요일(12/11) 미국 반도체가 크게 반등했어요. 브로드컴 +8.7%, 마이크론 +6.6%, AMD +3.2%예요.",
-    "메타는 20일 신고가를 넘었고, 브로드컴은 20일선을 되찾았어요.",
-    "이번 주 핵심: 오라클 실적(12/14 장 마감 후), 미·중 정상회담(12/15), 마이크론 실적(12/17)."
-  ],
-  "night": {
-    "candidates": [
-      {
-        "symbol": "AVGO",
-        "reason": "금요일 +8.7%, 20일선 회복. 급등 다음 날 되돌림 주의",
-        "close": 350.8
-      },
-      {
-        "symbol": "META",
-        "reason": "20일 신고가 돌파(+5.9%)",
-        "close": 687.34
-      },
-      {
-        "symbol": "MU",
-        "reason": "금요일 +6.6%, 12/17 실적 앞두고 변동성 큼",
-        "close": 756.75
-      }
+  {
+   "ticker": "MU",
+   "result": {
+    "entity": "MICRON TECHNOLOGY INC",
+    "cik": "0000723125",
+    "rows": [
+     {
+      "end": "2026-09-03",
+      "start": "2026-05-29",
+      "fiscal": "Q4 2026",
+      "derived": true,
+      "revenue": 54229000000,
+      "gross_profit": 47047000000,
+      "operating_income": 43751000000,
+      "net_income": 37701000000,
+      "eps_diluted": 32.99,
+      "gross_margin": 86.8,
+      "operating_margin": 80.7,
+      "net_margin": 69.5,
+      "revenue_yoy": 379.3,
+      "net_income_yoy": 1077.8,
+      "eps_yoy": 1065.7,
+      "filed": "2026-10-09",
+      "form": "10-K"
+     },
+     {
+      "end": "2026-05-28",
+      "start": "2026-02-27",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 41456000000,
+      "gross_profit": 35056000000,
+      "operating_income": 33318000000,
+      "net_income": 28243000000,
+      "eps_diluted": 24.67,
+      "gross_margin": 84.6,
+      "operating_margin": 80.4,
+      "net_margin": 68.1,
+      "revenue_yoy": 345.7,
+      "net_income_yoy": 1398.3,
+      "eps_yoy": 1368.5,
+      "filed": "2026-06-25",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-02-26",
+      "start": "2025-11-28",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 23860000000,
+      "gross_profit": 17755000000,
+      "operating_income": 16135000000,
+      "net_income": 13785000000,
+      "eps_diluted": 12.07,
+      "gross_margin": 74.4,
+      "operating_margin": 67.6,
+      "net_margin": 57.8,
+      "revenue_yoy": 196.3,
+      "net_income_yoy": 770.8,
+      "eps_yoy": 756.0,
+      "filed": "2026-03-19",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-11-27",
+      "start": "2025-08-29",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 13643000000,
+      "gross_profit": 7646000000,
+      "operating_income": 6136000000,
+      "net_income": 5240000000,
+      "eps_diluted": 4.6,
+      "gross_margin": 56.0,
+      "operating_margin": 45.0,
+      "net_margin": 38.4,
+      "revenue_yoy": 56.7,
+      "net_income_yoy": 180.2,
+      "eps_yoy": 175.4,
+      "filed": "2025-12-18",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-08-28",
+      "start": "2025-05-30",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 11315000000,
+      "gross_profit": 5054000000,
+      "operating_income": 3654000000,
+      "net_income": 3201000000,
+      "eps_diluted": 2.83,
+      "gross_margin": 44.7,
+      "operating_margin": 32.3,
+      "net_margin": 28.3,
+      "revenue_yoy": 46.0,
+      "net_income_yoy": 260.9,
+      "eps_yoy": 249.4,
+      "filed": "2026-10-09",
+      "form": "10-K"
+     },
+     {
+      "end": "2025-05-29",
+      "start": "2025-02-28",
+      "fiscal": "Q3 2025",
+      "derived": false,
+      "revenue": 9301000000,
+      "gross_profit": 3508000000,
+      "operating_income": 2169000000,
+      "net_income": 1885000000,
+      "eps_diluted": 1.68,
+      "gross_margin": 37.7,
+      "operating_margin": 23.3,
+      "net_margin": 20.3,
+      "revenue_yoy": 36.6,
+      "net_income_yoy": 467.8,
+      "eps_yoy": 460.0,
+      "filed": "2026-06-25",
+      "form": "10-Q"
+     }
     ],
-    "rules": [
-      "단타는 전체 자금의 10% 안에서만 해요.",
-      "−5%면 주의, −7%면 손절해요. 물타기(내려갈 때 더 사기)는 하지 않아요.",
-      "한 달 손실이 27만원이 되면 그 달 단타는 멈춰요.",
-      "장 시작 직후 15분은 지켜보기만 해요. 급등 추격은 하지 않아요.",
-      "주문은 항상 직접 해요. 자동 주문은 쓰지 않아요."
-    ],
-    "note": "초안이에요. 필요한 항목은 말씀해 주시면 추가할게요. 후보는 장 마감 스캔·급변동 기준이며 매수 추천이 아니에요."
+    "ttm": {
+     "revenue": 133188000000,
+     "net_income": 84969000000,
+     "eps_diluted": 74.33
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "Revenues",
+      "SalesRevenueNet"
+     ],
+     "cost_of_revenue": [
+      "CostOfGoodsAndServicesSold"
+     ],
+     "gross_profit": [
+      "GrossProfit"
+     ],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-K",
+     "filed": "2026-10-09",
+     "period": "2026-09-03",
+     "accession": "0000723125-26-000023",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-09-30",
+     "accession": "0000723125-26-000018",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/mu-20260930.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/0000723125-26-000018-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-09-03 (derived from the 10-K): revenue $54.23B (+379.3% vs a year earlier), net income $37.70B (+1077.8%), diluted EPS $32.99 (+1065.7%).",
+    "Gross margin 86.8% (+2.2 points vs the quarter before).",
+    "Operating margin 80.7% (+0.3 points vs the quarter before).",
+    "Net margin 69.5% (+1.4 points vs the quarter before).",
+    "Revenue +30.8% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
   },
-  "notes": [
-    "SEC 재무 숫자는 연락처(User-Agent)가 필요해서 아직 비어 있어요."
+  {
+   "ticker": "AMD",
+   "result": {
+    "entity": "ADVANCED MICRO DEVICES INC",
+    "cik": "0000002488",
+    "rows": [
+     {
+      "end": "2026-09-26",
+      "start": "2026-06-28",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 13377000000,
+      "gross_profit": 7210000000,
+      "operating_income": 2832000000,
+      "net_income": 2428000000,
+      "eps_diluted": 1.46,
+      "gross_margin": 53.9,
+      "operating_margin": 21.2,
+      "net_margin": 18.2,
+      "revenue_yoy": 44.7,
+      "net_income_yoy": 95.3,
+      "eps_yoy": 94.7,
+      "filed": "2026-11-04",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-06-27",
+      "start": "2026-03-29",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 11536000000,
+      "gross_profit": 6203000000,
+      "operating_income": 1990000000,
+      "net_income": 2297000000,
+      "eps_diluted": 1.38,
+      "gross_margin": 53.8,
+      "operating_margin": 17.3,
+      "net_margin": 19.9,
+      "revenue_yoy": 50.1,
+      "net_income_yoy": 163.4,
+      "eps_yoy": 155.6,
+      "filed": "2026-08-05",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-03-28",
+      "start": "2025-12-28",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 10253000000,
+      "gross_profit": 5416000000,
+      "operating_income": 1476000000,
+      "net_income": 1383000000,
+      "eps_diluted": 0.84,
+      "gross_margin": 52.8,
+      "operating_margin": 14.4,
+      "net_margin": 13.5,
+      "revenue_yoy": 37.8,
+      "net_income_yoy": 95.1,
+      "eps_yoy": 90.9,
+      "filed": "2026-05-06",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-12-27",
+      "start": "2025-09-28",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 10270000000,
+      "gross_profit": 5577000000,
+      "operating_income": 1752000000,
+      "net_income": 1511000000,
+      "eps_diluted": 0.92,
+      "gross_margin": 54.3,
+      "operating_margin": 17.1,
+      "net_margin": 14.7,
+      "revenue_yoy": 34.1,
+      "net_income_yoy": 213.5,
+      "eps_yoy": 206.7,
+      "filed": "2026-02-04",
+      "form": "10-K"
+     },
+     {
+      "end": "2025-09-27",
+      "start": "2025-06-29",
+      "fiscal": "Q3 2025",
+      "derived": false,
+      "revenue": 9246000000,
+      "gross_profit": 4780000000,
+      "operating_income": 1270000000,
+      "net_income": 1243000000,
+      "eps_diluted": 0.75,
+      "gross_margin": 51.7,
+      "operating_margin": 13.7,
+      "net_margin": 13.4,
+      "revenue_yoy": 35.6,
+      "net_income_yoy": 61.2,
+      "eps_yoy": 59.6,
+      "filed": "2026-11-04",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-06-28",
+      "start": "2025-03-30",
+      "fiscal": "Q2 2025",
+      "derived": false,
+      "revenue": 7685000000,
+      "gross_profit": 3059000000,
+      "operating_income": -134000000,
+      "net_income": 872000000,
+      "eps_diluted": 0.54,
+      "gross_margin": 39.8,
+      "operating_margin": -1.7,
+      "net_margin": 11.3,
+      "revenue_yoy": 31.7,
+      "net_income_yoy": 229.1,
+      "eps_yoy": 237.5,
+      "filed": "2026-08-05",
+      "form": "10-Q"
+     }
+    ],
+    "ttm": {
+     "revenue": 45436000000,
+     "net_income": 7619000000,
+     "eps_diluted": 4.6
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "SalesRevenueNet",
+      "SalesRevenueGoodsNet"
+     ],
+     "cost_of_revenue": [
+      "CostOfGoodsAndServicesSold",
+      "CostOfGoodsSold"
+     ],
+     "gross_profit": [
+      "GrossProfit"
+     ],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-Q",
+     "filed": "2026-11-04",
+     "period": "2026-09-26",
+     "accession": "0000002488-26-000191",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-11-03",
+     "accession": "0000002488-26-000188",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/amd-20261103.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/amdq32026earningsslidesf.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/0000002488-26-000188-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-09-26: revenue $13.38B (+44.7% vs a year earlier), net income $2.43B (+95.3%), diluted EPS $1.46 (+94.7%).",
+    "Gross margin 53.9% (+0.1 points vs the quarter before).",
+    "Operating margin 21.2% (+3.9 points vs the quarter before).",
+    "Net margin 18.2% (-1.7 points vs the quarter before).",
+    "Revenue +16.0% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
+  },
+  {
+   "ticker": "AVGO",
+   "result": {
+    "entity": "Broadcom Inc.",
+    "cik": "0001730168",
+    "rows": [
+     {
+      "end": "2026-08-02",
+      "start": "2026-05-04",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 29591000000,
+      "gross_profit": 20456000000,
+      "operating_income": 15955000000,
+      "net_income": 13088000000,
+      "eps_diluted": 2.68,
+      "gross_margin": 69.1,
+      "operating_margin": 53.9,
+      "net_margin": 44.2,
+      "revenue_yoy": 85.5,
+      "net_income_yoy": 216.1,
+      "eps_yoy": 215.3,
+      "filed": "2026-09-10",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-05-03",
+      "start": "2026-02-02",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 22187000000,
+      "gross_profit": 15415000000,
+      "operating_income": 10788000000,
+      "net_income": 9310000000,
+      "eps_diluted": 1.91,
+      "gross_margin": 69.5,
+      "operating_margin": 48.6,
+      "net_margin": 42.0,
+      "revenue_yoy": 47.9,
+      "net_income_yoy": 87.5,
+      "eps_yoy": 85.4,
+      "filed": "2026-06-09",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-02-01",
+      "start": "2025-11-03",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 19311000000,
+      "gross_profit": 13157000000,
+      "operating_income": 8563000000,
+      "net_income": 7349000000,
+      "eps_diluted": 1.5,
+      "gross_margin": 68.1,
+      "operating_margin": 44.3,
+      "net_margin": 38.1,
+      "revenue_yoy": 29.5,
+      "net_income_yoy": 33.5,
+      "eps_yoy": 31.6,
+      "filed": "2026-03-11",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-11-02",
+      "start": "2025-08-04",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 18015000000,
+      "gross_profit": 12249000000,
+      "operating_income": 7508000000,
+      "net_income": 8518000000,
+      "eps_diluted": 1.75,
+      "gross_margin": 68.0,
+      "operating_margin": 41.7,
+      "net_margin": 47.3,
+      "revenue_yoy": 28.2,
+      "net_income_yoy": 97.0,
+      "eps_yoy": 92.3,
+      "filed": "2025-12-18",
+      "form": "10-K"
+     },
+     {
+      "end": "2025-08-03",
+      "start": "2025-05-05",
+      "fiscal": "Q3 2025",
+      "derived": false,
+      "revenue": 15952000000,
+      "gross_profit": 10703000000,
+      "operating_income": 5887000000,
+      "net_income": 4140000000,
+      "eps_diluted": 0.85,
+      "gross_margin": 67.1,
+      "operating_margin": 36.9,
+      "net_margin": 26.0,
+      "revenue_yoy": 22.0,
+      "net_income_yoy": 320.8,
+      "eps_yoy": 312.5,
+      "filed": "2026-09-10",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-05-04",
+      "start": "2025-02-03",
+      "fiscal": "Q2 2025",
+      "derived": false,
+      "revenue": 15004000000,
+      "gross_profit": 10197000000,
+      "operating_income": 5829000000,
+      "net_income": 4965000000,
+      "eps_diluted": 1.03,
+      "gross_margin": 68.0,
+      "operating_margin": 38.8,
+      "net_margin": 33.1,
+      "revenue_yoy": 20.2,
+      "net_income_yoy": 134.1,
+      "eps_yoy": 134.1,
+      "filed": "2026-06-09",
+      "form": "10-Q"
+     }
+    ],
+    "ttm": {
+     "revenue": 89104000000,
+     "net_income": 38265000000,
+     "eps_diluted": 7.84
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "Revenues"
+     ],
+     "cost_of_revenue": [
+      "CostOfGoodsAndServicesSold",
+      "CostOfRevenue",
+      "CostOfGoodsSold"
+     ],
+     "gross_profit": [
+      "GrossProfit"
+     ],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss",
+      "ProfitLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-Q",
+     "filed": "2026-09-10",
+     "period": "2026-08-02",
+     "accession": "0001730168-26-000080",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-12-09",
+     "accession": "0001730168-26-000089",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/0001730168-26-000089-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-08-02: revenue $29.59B (+85.5% vs a year earlier), net income $13.09B (+216.1%), diluted EPS $2.68 (+215.3%).",
+    "Gross margin 69.1% (-0.4 points vs the quarter before).",
+    "Operating margin 53.9% (+5.3 points vs the quarter before).",
+    "Net margin 44.2% (+2.2 points vs the quarter before).",
+    "Revenue +33.4% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
+  },
+  {
+   "ticker": "ORCL",
+   "result": {
+    "entity": "ORACLE CORP",
+    "cik": "0001341439",
+    "rows": [
+     {
+      "end": "2026-08-31",
+      "start": "2026-06-01",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 19345000000,
+      "gross_profit": null,
+      "operating_income": 6728000000,
+      "net_income": 4760000000,
+      "eps_diluted": 1.56,
+      "gross_margin": null,
+      "operating_margin": 34.8,
+      "net_margin": 24.6,
+      "revenue_yoy": 29.6,
+      "net_income_yoy": 62.6,
+      "eps_yoy": 54.5,
+      "filed": "2026-09-11",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-05-31",
+      "start": "2026-03-01",
+      "fiscal": "Q4 2026",
+      "derived": true,
+      "revenue": 19183000000,
+      "gross_profit": null,
+      "operating_income": 6134000000,
+      "net_income": 4304000000,
+      "eps_diluted": 1.45,
+      "gross_margin": null,
+      "operating_margin": 32.0,
+      "net_margin": 22.4,
+      "revenue_yoy": 20.6,
+      "net_income_yoy": 25.6,
+      "eps_yoy": 21.8,
+      "filed": "2026-06-22",
+      "form": "10-K"
+     },
+     {
+      "end": "2026-02-28",
+      "start": "2025-12-01",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 17190000000,
+      "gross_profit": null,
+      "operating_income": 5464000000,
+      "net_income": 3721000000,
+      "eps_diluted": 1.27,
+      "gross_margin": null,
+      "operating_margin": 31.8,
+      "net_margin": 21.6,
+      "revenue_yoy": 21.7,
+      "net_income_yoy": 26.7,
+      "eps_yoy": 24.5,
+      "filed": "2026-03-11",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-11-30",
+      "start": "2025-09-01",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 16058000000,
+      "gross_profit": null,
+      "operating_income": 4731000000,
+      "net_income": 6135000000,
+      "eps_diluted": 2.1,
+      "gross_margin": null,
+      "operating_margin": 29.5,
+      "net_margin": 38.2,
+      "revenue_yoy": 14.2,
+      "net_income_yoy": 94.7,
+      "eps_yoy": 90.9,
+      "filed": "2025-12-11",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-08-31",
+      "start": "2025-06-01",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 14926000000,
+      "gross_profit": null,
+      "operating_income": 4277000000,
+      "net_income": 2927000000,
+      "eps_diluted": 1.01,
+      "gross_margin": null,
+      "operating_margin": 28.7,
+      "net_margin": 19.6,
+      "revenue_yoy": 12.2,
+      "net_income_yoy": -0.1,
+      "eps_yoy": -1.9,
+      "filed": "2026-09-11",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-05-31",
+      "start": "2025-03-01",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 15903000000,
+      "gross_profit": null,
+      "operating_income": 5109000000,
+      "net_income": 3427000000,
+      "eps_diluted": 1.19,
+      "gross_margin": null,
+      "operating_margin": 32.1,
+      "net_margin": 21.5,
+      "revenue_yoy": 11.3,
+      "net_income_yoy": 9.0,
+      "eps_yoy": 7.2,
+      "filed": "2026-06-22",
+      "form": "10-K"
+     }
+    ],
+    "ttm": {
+     "revenue": 71776000000,
+     "net_income": 18920000000,
+     "eps_diluted": 6.38
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "Revenues"
+     ],
+     "cost_of_revenue": [
+      "CostOfRevenue"
+     ],
+     "gross_profit": [
+      "GrossProfit"
+     ],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss",
+      "NetIncomeLossAvailableToCommonStockholdersBasic"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-Q",
+     "filed": "2026-09-11",
+     "period": "2026-08-31",
+     "accession": "0001193125-26-389274",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-12-14",
+     "accession": "0001193125-26-495937",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/0001193125-26-495937-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-08-31: revenue $19.34B (+29.6% vs a year earlier), net income $4.76B (+62.6%), diluted EPS $1.56 (+54.5%).",
+    "Operating margin 34.8% (+2.8 points vs the quarter before).",
+    "Net margin 24.6% (+2.2 points vs the quarter before).",
+    "Revenue +0.8% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
+  },
+  {
+   "ticker": "MSFT",
+   "result": {
+    "entity": "MICROSOFT CORP",
+    "cik": "0000789019",
+    "rows": [
+     {
+      "end": "2026-09-30",
+      "start": "2026-07-01",
+      "fiscal": "Q1 2027",
+      "derived": false,
+      "revenue": 92279000000,
+      "gross_profit": 62559000000,
+      "operating_income": 45915000000,
+      "net_income": 36629000000,
+      "eps_diluted": 4.92,
+      "gross_margin": 67.8,
+      "operating_margin": 49.8,
+      "net_margin": 39.7,
+      "revenue_yoy": 18.8,
+      "net_income_yoy": 32.0,
+      "eps_yoy": 32.3,
+      "filed": "2026-10-28",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-06-30",
+      "start": "2026-04-01",
+      "fiscal": "Q4 2026",
+      "derived": true,
+      "revenue": 90007000000,
+      "gross_profit": 60482000000,
+      "operating_income": 40603000000,
+      "net_income": 35766000000,
+      "eps_diluted": 4.8,
+      "gross_margin": 67.2,
+      "operating_margin": 45.1,
+      "net_margin": 39.7,
+      "revenue_yoy": 17.7,
+      "net_income_yoy": 31.3,
+      "eps_yoy": 31.5,
+      "filed": "2026-07-29",
+      "form": "10-K"
+     },
+     {
+      "end": "2026-03-31",
+      "start": "2026-01-01",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 82886000000,
+      "gross_profit": 56058000000,
+      "operating_income": 38398000000,
+      "net_income": 31778000000,
+      "eps_diluted": 4.27,
+      "gross_margin": 67.6,
+      "operating_margin": 46.3,
+      "net_margin": 38.3,
+      "revenue_yoy": 18.3,
+      "net_income_yoy": 23.1,
+      "eps_yoy": 23.4,
+      "filed": "2026-04-29",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-12-31",
+      "start": "2025-10-01",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 81273000000,
+      "gross_profit": 55295000000,
+      "operating_income": 38275000000,
+      "net_income": 38458000000,
+      "eps_diluted": 5.16,
+      "gross_margin": 68.0,
+      "operating_margin": 47.1,
+      "net_margin": 47.3,
+      "revenue_yoy": 16.7,
+      "net_income_yoy": 59.5,
+      "eps_yoy": 59.8,
+      "filed": "2026-01-28",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-09-30",
+      "start": "2025-07-01",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 77673000000,
+      "gross_profit": 53630000000,
+      "operating_income": 37961000000,
+      "net_income": 27747000000,
+      "eps_diluted": 3.72,
+      "gross_margin": 69.0,
+      "operating_margin": 48.9,
+      "net_margin": 35.7,
+      "revenue_yoy": 18.4,
+      "net_income_yoy": 12.5,
+      "eps_yoy": 12.7,
+      "filed": "2026-10-28",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-06-30",
+      "start": "2025-04-01",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 76441000000,
+      "gross_profit": 52427000000,
+      "operating_income": 34323000000,
+      "net_income": 27233000000,
+      "eps_diluted": 3.65,
+      "gross_margin": 68.6,
+      "operating_margin": 44.9,
+      "net_margin": 35.6,
+      "revenue_yoy": 18.1,
+      "net_income_yoy": 23.6,
+      "eps_yoy": 24.1,
+      "filed": "2026-07-29",
+      "form": "10-K"
+     }
+    ],
+    "ttm": {
+     "revenue": 346445000000,
+     "net_income": 142631000000,
+     "eps_diluted": 19.15
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "Revenues",
+      "SalesRevenueNet"
+     ],
+     "cost_of_revenue": [
+      "CostOfGoodsAndServicesSold",
+      "CostOfRevenue"
+     ],
+     "gross_profit": [
+      "GrossProfit"
+     ],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-Q",
+     "filed": "2026-10-28",
+     "period": "2026-09-30",
+     "accession": "0001193125-26-436133",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-10-28",
+     "accession": "0001193125-26-436122",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-20261028.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/0001193125-26-436122-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-09-30: revenue $92.28B (+18.8% vs a year earlier), net income $36.63B (+32.0%), diluted EPS $4.92 (+32.3%).",
+    "Gross margin 67.8% (+0.6 points vs the quarter before).",
+    "Operating margin 49.8% (+4.7 points vs the quarter before).",
+    "Net margin 39.7% (+0.0 points vs the quarter before).",
+    "Revenue +2.5% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
+  },
+  {
+   "ticker": "AAPL",
+   "result": {
+    "entity": "Apple Inc.",
+    "cik": "0000320193",
+    "rows": [
+     {
+      "end": "2026-09-26",
+      "start": "2026-06-28",
+      "fiscal": "Q4 2026",
+      "derived": true,
+      "revenue": 114477000000,
+      "gross_profit": 54820000000,
+      "operating_income": 35631000000,
+      "net_income": 30711000000,
+      "eps_diluted": 2.11,
+      "gross_margin": 47.9,
+      "operating_margin": 31.1,
+      "net_margin": 26.8,
+      "revenue_yoy": 11.7,
+      "net_income_yoy": 11.8,
+      "eps_yoy": 14.7,
+      "filed": "2026-11-03",
+      "form": "10-K"
+     },
+     {
+      "end": "2026-06-27",
+      "start": "2026-03-29",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 109417000000,
+      "gross_profit": 54770000000,
+      "operating_income": 35695000000,
+      "net_income": 29789000000,
+      "eps_diluted": 2.02,
+      "gross_margin": 50.1,
+      "operating_margin": 32.6,
+      "net_margin": 27.2,
+      "revenue_yoy": 16.4,
+      "net_income_yoy": 27.1,
+      "eps_yoy": 28.7,
+      "filed": "2026-07-31",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-03-28",
+      "start": "2025-12-28",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 111184000000,
+      "gross_profit": 54781000000,
+      "operating_income": 35885000000,
+      "net_income": 29578000000,
+      "eps_diluted": 2.01,
+      "gross_margin": 49.3,
+      "operating_margin": 32.3,
+      "net_margin": 26.6,
+      "revenue_yoy": 16.6,
+      "net_income_yoy": 19.4,
+      "eps_yoy": 21.8,
+      "filed": "2026-05-01",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-12-27",
+      "start": "2025-09-28",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 143756000000,
+      "gross_profit": 69231000000,
+      "operating_income": 50852000000,
+      "net_income": 42097000000,
+      "eps_diluted": 2.84,
+      "gross_margin": 48.2,
+      "operating_margin": 35.4,
+      "net_margin": 29.3,
+      "revenue_yoy": 15.7,
+      "net_income_yoy": 15.9,
+      "eps_yoy": 18.3,
+      "filed": "2026-01-30",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-09-27",
+      "start": "2025-06-29",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 102466000000,
+      "gross_profit": 48341000000,
+      "operating_income": 32427000000,
+      "net_income": 27466000000,
+      "eps_diluted": 1.84,
+      "gross_margin": 47.2,
+      "operating_margin": 31.6,
+      "net_margin": 26.8,
+      "revenue_yoy": 7.9,
+      "net_income_yoy": 86.4,
+      "eps_yoy": 89.7,
+      "filed": "2026-11-03",
+      "form": "10-K"
+     },
+     {
+      "end": "2025-06-28",
+      "start": "2025-03-30",
+      "fiscal": "Q3 2025",
+      "derived": false,
+      "revenue": 94036000000,
+      "gross_profit": 43718000000,
+      "operating_income": 28202000000,
+      "net_income": 23434000000,
+      "eps_diluted": 1.57,
+      "gross_margin": 46.5,
+      "operating_margin": 30.0,
+      "net_margin": 24.9,
+      "revenue_yoy": 9.6,
+      "net_income_yoy": 9.3,
+      "eps_yoy": 12.1,
+      "filed": "2026-07-31",
+      "form": "10-Q"
+     }
+    ],
+    "ttm": {
+     "revenue": 478834000000,
+     "net_income": 132175000000,
+     "eps_diluted": 8.98
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "Revenues",
+      "SalesRevenueNet"
+     ],
+     "cost_of_revenue": [
+      "CostOfGoodsAndServicesSold"
+     ],
+     "gross_profit": [
+      "GrossProfit"
+     ],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-K",
+     "filed": "2026-11-03",
+     "period": "2026-09-26",
+     "accession": "0000320193-26-000026",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-11-02",
+     "accession": "0000320193-26-000024",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/0000320193-26-000024-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-09-26 (derived from the 10-K): revenue $114.48B (+11.7% vs a year earlier), net income $30.71B (+11.8%), diluted EPS $2.11 (+14.7%).",
+    "Gross margin 47.9% (-2.2 points vs the quarter before).",
+    "Operating margin 31.1% (-1.5 points vs the quarter before).",
+    "Net margin 26.8% (-0.4 points vs the quarter before).",
+    "Revenue +4.6% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
+  },
+  {
+   "ticker": "META",
+   "result": {
+    "entity": "Meta Platforms, Inc.",
+    "cik": "0001326801",
+    "rows": [
+     {
+      "end": "2026-09-30",
+      "start": "2026-07-01",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 64601000000,
+      "gross_profit": 51232000000,
+      "operating_income": 12988000000,
+      "net_income": 9860000000,
+      "eps_diluted": 3.83,
+      "gross_margin": 79.3,
+      "operating_margin": 20.1,
+      "net_margin": 15.3,
+      "revenue_yoy": 26.1,
+      "net_income_yoy": 264.0,
+      "eps_yoy": 264.8,
+      "filed": "2026-10-22",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-06-30",
+      "start": "2026-04-01",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 60801000000,
+      "gross_profit": 49471000000,
+      "operating_income": 18775000000,
+      "net_income": 15848000000,
+      "eps_diluted": 6.18,
+      "gross_margin": 81.4,
+      "operating_margin": 30.9,
+      "net_margin": 26.1,
+      "revenue_yoy": 28.0,
+      "net_income_yoy": -13.6,
+      "eps_yoy": -13.4,
+      "filed": "2026-07-30",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-03-31",
+      "start": "2026-01-01",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 56311000000,
+      "gross_profit": 46093000000,
+      "operating_income": 22872000000,
+      "net_income": 26773000000,
+      "eps_diluted": 10.44,
+      "gross_margin": 81.9,
+      "operating_margin": 40.6,
+      "net_margin": 47.5,
+      "revenue_yoy": 33.1,
+      "net_income_yoy": 60.9,
+      "eps_yoy": 62.4,
+      "filed": "2026-04-30",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-12-31",
+      "start": "2025-10-01",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 59894000000,
+      "gross_profit": 48988000000,
+      "operating_income": 24745000000,
+      "net_income": 22768000000,
+      "eps_diluted": 8.87,
+      "gross_margin": 81.8,
+      "operating_margin": 41.3,
+      "net_margin": 38.0,
+      "revenue_yoy": 23.8,
+      "net_income_yoy": 9.3,
+      "eps_yoy": 11.4,
+      "filed": "2026-01-29",
+      "form": "10-K"
+     },
+     {
+      "end": "2025-09-30",
+      "start": "2025-07-01",
+      "fiscal": "Q3 2025",
+      "derived": false,
+      "revenue": 51242000000,
+      "gross_profit": 42036000000,
+      "operating_income": 20535000000,
+      "net_income": 2709000000,
+      "eps_diluted": 1.05,
+      "gross_margin": 82.0,
+      "operating_margin": 40.1,
+      "net_margin": 5.3,
+      "revenue_yoy": 26.2,
+      "net_income_yoy": -82.7,
+      "eps_yoy": -82.6,
+      "filed": "2026-10-22",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-06-30",
+      "start": "2025-04-01",
+      "fiscal": "Q2 2025",
+      "derived": false,
+      "revenue": 47516000000,
+      "gross_profit": 39025000000,
+      "operating_income": 20441000000,
+      "net_income": 18337000000,
+      "eps_diluted": 7.14,
+      "gross_margin": 82.1,
+      "operating_margin": 43.0,
+      "net_margin": 38.6,
+      "revenue_yoy": 21.6,
+      "net_income_yoy": 36.2,
+      "eps_yoy": 38.4,
+      "filed": "2026-07-30",
+      "form": "10-Q"
+     }
+    ],
+    "ttm": {
+     "revenue": 241607000000,
+     "net_income": 75249000000,
+     "eps_diluted": 29.32
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "Revenues"
+     ],
+     "cost_of_revenue": [
+      "CostOfRevenue"
+     ],
+     "gross_profit": [],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-Q",
+     "filed": "2026-10-22",
+     "period": "2026-09-30",
+     "accession": "0001628280-26-066773",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-10-21",
+     "accession": "0001628280-26-066700",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-20261019.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/0001628280-26-066700-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-09-30: revenue $64.60B (+26.1% vs a year earlier), net income $9.86B (+264.0%), diluted EPS $3.83 (+264.8%).",
+    "Gross margin 79.3% (-2.1 points vs the quarter before).",
+    "Operating margin 20.1% (-10.8 points vs the quarter before).",
+    "Net margin 15.3% (-10.8 points vs the quarter before).",
+    "Revenue +6.2% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
+  },
+  {
+   "ticker": "TSLA",
+   "result": {
+    "entity": "Tesla, Inc.",
+    "cik": "0001318605",
+    "rows": [
+     {
+      "end": "2026-09-30",
+      "start": "2026-07-01",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 28046000000,
+      "gross_profit": 5494000000,
+      "operating_income": 718000000,
+      "net_income": 787000000,
+      "eps_diluted": 0.22,
+      "gross_margin": 19.6,
+      "operating_margin": 2.6,
+      "net_margin": 2.8,
+      "revenue_yoy": -0.2,
+      "net_income_yoy": -42.7,
+      "eps_yoy": -43.6,
+      "filed": "2026-10-22",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-06-30",
+      "start": "2026-04-01",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 28236000000,
+      "gross_profit": 4751000000,
+      "operating_income": 398000000,
+      "net_income": 1114000000,
+      "eps_diluted": 0.32,
+      "gross_margin": 16.8,
+      "operating_margin": 1.4,
+      "net_margin": 3.9,
+      "revenue_yoy": 25.5,
+      "net_income_yoy": -4.9,
+      "eps_yoy": -3.0,
+      "filed": "2026-07-23",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-03-31",
+      "start": "2026-01-01",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 22387000000,
+      "gross_profit": 4720000000,
+      "operating_income": 941000000,
+      "net_income": 477000000,
+      "eps_diluted": 0.13,
+      "gross_margin": 21.1,
+      "operating_margin": 4.2,
+      "net_margin": 2.1,
+      "revenue_yoy": 15.8,
+      "net_income_yoy": 16.6,
+      "eps_yoy": 8.3,
+      "filed": "2026-04-23",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-12-31",
+      "start": "2025-10-01",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 24901000000,
+      "gross_profit": 5009000000,
+      "operating_income": 1409000000,
+      "net_income": 840000000,
+      "eps_diluted": 0.24,
+      "gross_margin": 20.1,
+      "operating_margin": 5.7,
+      "net_margin": 3.4,
+      "revenue_yoy": -3.1,
+      "net_income_yoy": -60.5,
+      "eps_yoy": -60.7,
+      "filed": "2026-01-29",
+      "form": "10-K"
+     },
+     {
+      "end": "2025-09-30",
+      "start": "2025-07-01",
+      "fiscal": "Q3 2025",
+      "derived": false,
+      "revenue": 28095000000,
+      "gross_profit": 5054000000,
+      "operating_income": 1624000000,
+      "net_income": 1373000000,
+      "eps_diluted": 0.39,
+      "gross_margin": 18.0,
+      "operating_margin": 5.8,
+      "net_margin": 4.9,
+      "revenue_yoy": 11.6,
+      "net_income_yoy": -36.8,
+      "eps_yoy": -37.1,
+      "filed": "2026-10-22",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-06-30",
+      "start": "2025-04-01",
+      "fiscal": "Q2 2025",
+      "derived": false,
+      "revenue": 22496000000,
+      "gross_profit": 3878000000,
+      "operating_income": 923000000,
+      "net_income": 1172000000,
+      "eps_diluted": 0.33,
+      "gross_margin": 17.2,
+      "operating_margin": 4.1,
+      "net_margin": 5.2,
+      "revenue_yoy": -11.8,
+      "net_income_yoy": -16.3,
+      "eps_yoy": -17.5,
+      "filed": "2026-07-23",
+      "form": "10-Q"
+     }
+    ],
+    "ttm": {
+     "revenue": 103570000000,
+     "net_income": 3218000000,
+     "eps_diluted": 0.91
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "Revenues"
+     ],
+     "cost_of_revenue": [
+      "CostOfRevenue"
+     ],
+     "gross_profit": [
+      "GrossProfit"
+     ],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted",
+      "EarningsPerShareBasicAndDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-Q",
+     "filed": "2026-10-22",
+     "period": "2026-09-30",
+     "accession": "0001628280-26-066775",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-10-21",
+     "accession": "0001628280-26-066738",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/tsla-20261021.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/0001628280-26-066738-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-09-30: revenue $28.05B (-0.2% vs a year earlier), net income $787.0M (-42.7%), diluted EPS $0.22 (-43.6%).",
+    "Gross margin 19.6% (+2.8 points vs the quarter before).",
+    "Operating margin 2.6% (+1.2 points vs the quarter before).",
+    "Net margin 2.8% (-1.1 points vs the quarter before).",
+    "Net income is above operating income: it includes gains outside the business (investments, tax items). Check the 10-Q before reading it as growth.",
+    "Revenue -0.7% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
+  },
+  {
+   "ticker": "PLTR",
+   "result": {
+    "entity": "Palantir Technologies Inc.",
+    "cik": "0001321655",
+    "rows": [
+     {
+      "end": "2026-09-30",
+      "start": "2026-07-01",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 2313411000,
+      "gross_profit": 1930125000,
+      "operating_income": 1084845000,
+      "net_income": 1128012000,
+      "eps_diluted": 0.44,
+      "gross_margin": 83.4,
+      "operating_margin": 46.9,
+      "net_margin": 48.8,
+      "revenue_yoy": 95.9,
+      "net_income_yoy": 137.2,
+      "eps_yoy": 144.4,
+      "filed": "2026-11-03",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-06-30",
+      "start": "2026-04-01",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 1935464000,
+      "gross_profit": 1638594000,
+      "operating_income": 912004000,
+      "net_income": 1061890000,
+      "eps_diluted": 0.41,
+      "gross_margin": 84.7,
+      "operating_margin": 47.1,
+      "net_margin": 54.9,
+      "revenue_yoy": 92.8,
+      "net_income_yoy": 225.0,
+      "eps_yoy": 215.4,
+      "filed": "2026-08-04",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-03-31",
+      "start": "2026-01-01",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 1632583000,
+      "gross_profit": 1416785000,
+      "operating_income": 753998000,
+      "net_income": 870527000,
+      "eps_diluted": 0.34,
+      "gross_margin": 86.8,
+      "operating_margin": 46.2,
+      "net_margin": 53.3,
+      "revenue_yoy": 84.7,
+      "net_income_yoy": 306.7,
+      "eps_yoy": 325.0,
+      "filed": "2026-05-05",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-12-31",
+      "start": "2025-10-01",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 1406802000,
+      "gross_profit": 1190836000,
+      "operating_income": 575394000,
+      "net_income": 608676000,
+      "eps_diluted": 0.24,
+      "gross_margin": 84.6,
+      "operating_margin": 40.9,
+      "net_margin": 43.3,
+      "revenue_yoy": 70.0,
+      "net_income_yoy": 670.4,
+      "eps_yoy": 700.0,
+      "filed": "2026-02-17",
+      "form": "10-K"
+     },
+     {
+      "end": "2025-09-30",
+      "start": "2025-07-01",
+      "fiscal": "Q3 2025",
+      "derived": false,
+      "revenue": 1181092000,
+      "gross_profit": 973785000,
+      "operating_income": 393256000,
+      "net_income": 475599000,
+      "eps_diluted": 0.18,
+      "gross_margin": 82.4,
+      "operating_margin": 33.3,
+      "net_margin": 40.3,
+      "revenue_yoy": 62.8,
+      "net_income_yoy": 231.4,
+      "eps_yoy": 200.0,
+      "filed": "2026-11-03",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-06-30",
+      "start": "2025-04-01",
+      "fiscal": "Q2 2025",
+      "derived": false,
+      "revenue": 1003697000,
+      "gross_profit": 810763000,
+      "operating_income": 269317000,
+      "net_income": 326727000,
+      "eps_diluted": 0.13,
+      "gross_margin": 80.8,
+      "operating_margin": 26.8,
+      "net_margin": 32.6,
+      "revenue_yoy": 48.0,
+      "net_income_yoy": 143.6,
+      "eps_yoy": 116.7,
+      "filed": "2026-08-04",
+      "form": "10-Q"
+     }
+    ],
+    "ttm": {
+     "revenue": 7288260000,
+     "net_income": 3669105000,
+     "eps_diluted": 1.43
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "RevenueFromContractWithCustomerIncludingAssessedTax"
+     ],
+     "cost_of_revenue": [
+      "CostOfRevenue"
+     ],
+     "gross_profit": [
+      "GrossProfit"
+     ],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-Q",
+     "filed": "2026-11-03",
+     "period": "2026-09-30",
+     "accession": "0001321655-26-000048",
+     "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-11-02",
+     "accession": "0001321655-26-000045",
+     "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/pltr-20261102.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/0001321655-26-000045-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-09-30: revenue $2.31B (+95.9% vs a year earlier), net income $1.13B (+137.2%), diluted EPS $0.44 (+144.4%).",
+    "Gross margin 83.4% (-1.3 points vs the quarter before).",
+    "Operating margin 46.9% (-0.2 points vs the quarter before).",
+    "Net margin 48.8% (-6.1 points vs the quarter before).",
+    "Net income is above operating income: it includes gains outside the business (investments, tax items). Check the 10-Q before reading it as growth.",
+    "Revenue +19.5% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
+  },
+  {
+   "ticker": "GOOGL",
+   "result": {
+    "entity": "Alphabet Inc.",
+    "cik": "0001652044",
+    "rows": [
+     {
+      "end": "2026-09-30",
+      "start": "2026-07-01",
+      "fiscal": "Q3 2026",
+      "derived": false,
+      "revenue": 127577000000,
+      "gross_profit": 76158000000,
+      "operating_income": 40576000000,
+      "net_income": 26468000000,
+      "eps_diluted": 2.12,
+      "gross_margin": 59.7,
+      "operating_margin": 31.8,
+      "net_margin": 20.7,
+      "revenue_yoy": 24.7,
+      "net_income_yoy": -24.3,
+      "eps_yoy": -26.1,
+      "filed": "2026-10-29",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-06-30",
+      "start": "2026-04-01",
+      "fiscal": "Q2 2026",
+      "derived": false,
+      "revenue": 119796000000,
+      "gross_profit": 73853000000,
+      "operating_income": 40770000000,
+      "net_income": 112193000000,
+      "eps_diluted": 9.11,
+      "gross_margin": 61.6,
+      "operating_margin": 34.0,
+      "net_margin": 93.7,
+      "revenue_yoy": 24.2,
+      "net_income_yoy": 297.9,
+      "eps_yoy": 294.4,
+      "filed": "2026-07-23",
+      "form": "10-Q"
+     },
+     {
+      "end": "2026-03-31",
+      "start": "2026-01-01",
+      "fiscal": "Q1 2026",
+      "derived": false,
+      "revenue": 109896000000,
+      "gross_profit": 68625000000,
+      "operating_income": 39696000000,
+      "net_income": 62578000000,
+      "eps_diluted": 5.11,
+      "gross_margin": 62.4,
+      "operating_margin": 36.1,
+      "net_margin": 56.9,
+      "revenue_yoy": 21.8,
+      "net_income_yoy": 81.2,
+      "eps_yoy": 81.9,
+      "filed": "2026-04-30",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-12-31",
+      "start": "2025-10-01",
+      "fiscal": "Q4 2025",
+      "derived": true,
+      "revenue": 113828000000,
+      "gross_profit": 68062000000,
+      "operating_income": 35934000000,
+      "net_income": 34455000000,
+      "eps_diluted": 2.82,
+      "gross_margin": 59.8,
+      "operating_margin": 31.6,
+      "net_margin": 30.3,
+      "revenue_yoy": 18.0,
+      "net_income_yoy": 29.8,
+      "eps_yoy": 31.8,
+      "filed": "2026-02-05",
+      "form": "10-K"
+     },
+     {
+      "end": "2025-09-30",
+      "start": "2025-07-01",
+      "fiscal": "Q3 2025",
+      "derived": false,
+      "revenue": 102346000000,
+      "gross_profit": 60977000000,
+      "operating_income": 31228000000,
+      "net_income": 34979000000,
+      "eps_diluted": 2.87,
+      "gross_margin": 59.6,
+      "operating_margin": 30.5,
+      "net_margin": 34.2,
+      "revenue_yoy": 15.9,
+      "net_income_yoy": 33.0,
+      "eps_yoy": 35.4,
+      "filed": "2026-10-29",
+      "form": "10-Q"
+     },
+     {
+      "end": "2025-06-30",
+      "start": "2025-04-01",
+      "fiscal": "Q2 2025",
+      "derived": false,
+      "revenue": 96428000000,
+      "gross_profit": 57389000000,
+      "operating_income": 31271000000,
+      "net_income": 28196000000,
+      "eps_diluted": 2.31,
+      "gross_margin": 59.5,
+      "operating_margin": 32.4,
+      "net_margin": 29.2,
+      "revenue_yoy": 13.8,
+      "net_income_yoy": 19.4,
+      "eps_yoy": 22.2,
+      "filed": "2026-07-23",
+      "form": "10-Q"
+     }
+    ],
+    "ttm": {
+     "revenue": 471097000000,
+     "net_income": 235694000000,
+     "eps_diluted": 19.16
+    },
+    "concepts": {
+     "revenue": [
+      "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "Revenues"
+     ],
+     "cost_of_revenue": [
+      "CostOfRevenue"
+     ],
+     "gross_profit": [],
+     "operating_income": [
+      "OperatingIncomeLoss"
+     ],
+     "net_income": [
+      "NetIncomeLoss"
+     ],
+     "eps_diluted": [
+      "EarningsPerShareDiluted"
+     ]
+    }
+   },
+   "filings": {
+    "report": {
+     "form": "10-Q",
+     "filed": "2026-10-29",
+     "period": "2026-09-30",
+     "accession": "0001652044-26-000084",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+    },
+    "earnings_8k": {
+     "form": "8-K",
+     "filed": "2026-10-28",
+     "accession": "0001652044-26-000080",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/goog-20261028.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/0001652044-26-000080-index.htm"
+    }
+   },
+   "changes": [
+    "Quarter ending 2026-09-30: revenue $127.58B (+24.7% vs a year earlier), net income $26.47B (-24.3%), diluted EPS $2.12 (-26.1%).",
+    "Gross margin 59.7% (-1.9 points vs the quarter before).",
+    "Operating margin 31.8% (-2.2 points vs the quarter before).",
+    "Net margin 20.7% (-73.0 points vs the quarter before).",
+    "Revenue +6.5% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+   ],
+   "note": null
+  }
+ ],
+ "scan": {
+  "hits": [
+   {
+    "symbol": "MSFT",
+    "setups": [
+     "oversold"
+    ],
+    "price": 428.19,
+    "rsi": 29.1,
+    "close_date": "2026-12-14"
+   }
   ],
-  "disclaimer": "참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요."
+  "scanned": 12,
+  "note": "스캔은 조건에 맞는 차트 목록이지 매수 추천이 아니에요."
+ },
+ "moves": [
+  {
+   "symbol": "META",
+   "price": 659.14,
+   "pct": -4.03,
+   "moving": true
+  },
+  {
+   "symbol": "TSLA",
+   "price": 362.57,
+   "pct": 3.84,
+   "moving": true
+  },
+  {
+   "symbol": "NVDA",
+   "price": 123.62,
+   "pct": -3.07,
+   "moving": true
+  },
+  {
+   "symbol": "AMD",
+   "price": 408.5,
+   "pct": -2.8,
+   "moving": false
+  },
+  {
+   "symbol": "MSFT",
+   "price": 428.19,
+   "pct": -2.66,
+   "moving": false
+  },
+  {
+   "symbol": "TSM",
+   "price": 323.2,
+   "pct": -2.35,
+   "moving": false
+  },
+  {
+   "symbol": "MU",
+   "price": 739.65,
+   "pct": -2.26,
+   "moving": false
+  },
+  {
+   "symbol": "PLTR",
+   "price": 175.89,
+   "pct": -2.19,
+   "moving": false
+  },
+  {
+   "symbol": "AAPL",
+   "price": 332.67,
+   "pct": -1.77,
+   "moving": false
+  },
+  {
+   "symbol": "ORCL",
+   "price": 98.6,
+   "pct": 1.46,
+   "moving": false
+  },
+  {
+   "symbol": "GOOGL",
+   "price": 266.59,
+   "pct": -0.84,
+   "moving": false
+  },
+  {
+   "symbol": "AVGO",
+   "price": 348.12,
+   "pct": -0.76,
+   "moving": false
+  }
+ ],
+ "news": [
+  {
+   "ticker": "NVDA",
+   "title": "Why Nvidia Stock Will Be Nursing Its Scandal Hangover for a Long Time",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/m/c9230e4a-4786-39ea-8598-71402ecbd24b/why-nvidia-stock-will-be.html?.tsrc=rss",
+   "time": "2026-12-14T22:18:00+00:00",
+   "ko": "엔비디아, 수출 논란 후유증이 오래갈 이유"
+  },
+  {
+   "ticker": "MU",
+   "title": "Stock Market Today, Dec. 14: S&P 500 Sinks 1% as Oracle Earnings Raise the Stakes for Micron and the AI Trade",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-s-and-p-500-sinks-1-as-oracle-earnings-raise-the-stakes-for-micron-and-the-ai-trade/?.tsrc=rss",
+   "time": "2026-12-14T22:14:23+00:00",
+   "ko": "오늘의 증시: S&P500 1% 하락, 오라클 실적에 관심"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Nvidia erases Huang comeback rally—and then some",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-erases-huang-comeback-rally-221415017.html?.tsrc=rss",
+   "time": "2026-12-14T22:14:15+00:00",
+   "ko": "엔비디아, 젠슨 황 발언으로 오른 몫을 모두 반납"
+  },
+  {
+   "ticker": "GOOGL",
+   "title": "'Everything has a trade-off ': Quiet data centers may come at a cost to communities",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/video/everything-has-a-trade-off--quiet-data-centers-may-come-at-a-cost-to-communities-221018594.html?.tsrc=rss",
+   "time": "2026-12-14T22:10:18+00:00",
+   "ko": "조용한 데이터센터의 숨은 비용"
+  },
+  {
+   "ticker": "MU",
+   "title": "Dow Jones Futures: S&P 500, Nasdaq, Nvidia Sell Off But Anthropic, SpaceX, Tesla Rally; Oracle Climbs On Earnings",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/m/168e3edf-639c-3715-b2fe-d64f7a61200e/dow-jones-futures%3A-s%26p-500%2C.html?.tsrc=rss",
+   "time": "2026-12-14T22:06:10+00:00",
+   "ko": "다우 선물: 엔비디아 하락 속 앤트로픽·스페이스X는 강세"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Taiwan Semiconductor Manufacturing vs. ASML: Which AI Stock Will Outperform in 2027?",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/14/taiwan-semiconductor-manufacturing-vs-asml-which-ai-stock-will-outperform-in-2027/?.tsrc=rss",
+   "time": "2026-12-14T22:05:02+00:00",
+   "ko": "TSMC와 ASML, 어느 AI 주식이 나을까"
+  },
+  {
+   "ticker": "GOOGL",
+   "title": "Oracle Second-Quarter Results Top Estimates as Cloud Infrastructure Sales Surge",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/technology/articles/oracle-second-quarter-results-top-220003869.html?.tsrc=rss",
+   "time": "2026-12-14T22:00:03+00:00",
+   "ko": "오라클 2분기 실적, 클라우드 인프라 매출 호조"
+  },
+  {
+   "ticker": "ORCL",
+   "title": "Stock Market Today, Dec. 14: Oracle's AI Revenue Surges 146%, but Massive Spending Raises Questions",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-oracle-s-ai-revenue-surges-146-but-massive-spending-raises-questions/?.tsrc=rss",
+   "time": "2026-12-14T21:57:50+00:00",
+   "ko": "오라클 AI 매출 146% 급증, 그러나 대규모 투자 부담"
+  },
+  {
+   "ticker": "GOOGL",
+   "title": "Billionaires Laura and John Arnold’s Foundation Reported a $345 Million 13F Portfolio, Up 4.5%, With Just 5 Positions and Alphabet as Its Biggest Stock",
+   "source": "Yahoo Finance",
+   "link": "https://247wallst.com/investing/2026/12/14/billionaires-laura-and-john-arnolds-foundation-reported-a-345-million-13f-portfolio-up-4-5-with-just-5-positions-and-alphabet-as-its-biggest-stock/?.tsrc=rss",
+   "time": "2026-12-14T21:56:24+00:00",
+   "ko": "아널드 재단, 3억4,500만 달러 투자 신고"
+  },
+  {
+   "ticker": "GOOGL",
+   "title": "Oracle stock climbs as Q2 earnings and revenue top estimates",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/oracle-stock-climbs-q2-earnings-215354095.html?.tsrc=rss",
+   "time": "2026-12-14T21:53:54+00:00",
+   "ko": "오라클, 2분기 이익·매출 예상 상회로 상승"
+  },
+  {
+   "ticker": "ORCL",
+   "title": "Oracle Reports Revenue That Tops Estimates on Cloud Demand",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/video/oracle-reports-revenue-tops-estimates-214949781.html?.tsrc=rss",
+   "time": "2026-12-14T21:49:49+00:00",
+   "ko": "오라클, 클라우드 수요로 매출 예상 상회"
+  },
+  {
+   "ticker": "ORCL",
+   "title": "Oracle: Fiscal Q2 Earnings Snapshot",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/oracle-fiscal-q2-earnings-snapshot-214927557.html?.tsrc=rss",
+   "time": "2026-12-14T21:49:27+00:00",
+   "ko": "오라클 2분기 실적 요약"
+  }
+ ],
+ "congress": {
+  "filings": [
+   {
+    "name": "Hon. Nancy Pelosi",
+    "district": "CA11",
+    "filed": "2026-12-11",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037991.pdf"
+   },
+   {
+    "name": "Hon. Rohit Khanna",
+    "district": "CA17",
+    "filed": "2026-12-10",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116437.pdf"
+   },
+   {
+    "name": "Hon. David J. Taylor",
+    "district": "OH02",
+    "filed": "2026-12-10",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038015.pdf"
+   },
+   {
+    "name": "Hon. Jake Auchincloss",
+    "district": "MA04",
+    "filed": "2026-12-10",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036867.pdf"
+   },
+   {
+    "name": "Hon. Steve Cohen",
+    "district": "TN09",
+    "filed": "2026-12-08",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037975.pdf"
+   },
+   {
+    "name": "Hon. John J Mr McGuire III",
+    "district": "VA05",
+    "filed": "2026-12-08",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037974.pdf"
+   },
+   {
+    "name": "Hon. Maria Elvira Salazar",
+    "district": "FL27",
+    "filed": "2026-12-08",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037940.pdf"
+   },
+   {
+    "name": "Hon. Carol Devine Miller",
+    "district": "WV01",
+    "filed": "2026-12-07",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037987.pdf"
+   },
+   {
+    "name": "Hon. Daniel Goldman",
+    "district": "NY10",
+    "filed": "2026-12-07",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037942.pdf"
+   },
+   {
+    "name": "Tony Wied",
+    "district": "WI08",
+    "filed": "2026-12-04",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116425.pdf"
+   },
+   {
+    "name": "Hon. Mike Kelly",
+    "district": "PA16",
+    "filed": "2026-12-04",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037961.pdf"
+   },
+   {
+    "name": "Hon. Lloyd Doggett",
+    "district": "TX37",
+    "filed": "2026-12-04",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037960.pdf"
+   },
+   {
+    "name": "Hon. Greg Steube",
+    "district": "FL17",
+    "filed": "2026-12-04",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20035057.pdf"
+   },
+   {
+    "name": "Hon. Harold Dallas Rogers",
+    "district": "KY05",
+    "filed": "2026-12-03",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116423.pdf"
+   },
+   {
+    "name": "Hon. Harold Dallas Rogers",
+    "district": "KY05",
+    "filed": "2026-12-03",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116422.pdf"
+   }
+  ],
+  "pelosi": [
+   {
+    "name": "Hon. Nancy Pelosi",
+    "district": "CA11",
+    "filed": "2026-12-11",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037991.pdf"
+   }
+  ],
+  "since": "2026-11-14"
+ },
+ "summary": [
+  "12/14 미국은 반도체지수 −3.07%, 나스닥 −1.18%로 내렸어요. 엔비디아가 중국 수출 허가 논란으로 19개월 최저까지 떨어졌어요.",
+  "오라클은 실적이 예상보다 좋았지만(클라우드 매출 급증) AI 투자 자금 걱정이 더 컸어요. 테슬라(+3.84%)만 크게 올랐어요.",
+  "펠로시 의원의 새 주식 매매 신고(12/11)가 올라왔어요. SEC 실적 분석도 이제 켜졌어요."
+ ],
+ "night": {
+  "candidates": [
+   {
+    "symbol": "MU",
+    "reason": "목요일 실적 발표 앞, 오늘 −2.26%. 메모리 업황 기대가 남았는지 확인",
+    "close": 739.65
+   },
+   {
+    "symbol": "ORCL",
+    "reason": "실적 호조로 시간외 +4.5%. 정규장에서 유지되는지",
+    "close": 98.6
+   },
+   {
+    "symbol": "MSFT",
+    "reason": "RSI 29로 과매도. 반등 신호가 나오는지",
+    "close": 428.19
+   }
+  ],
+  "rules": [
+   "단타는 전체 자금의 10% 안에서만 해요.",
+   "−5%면 주의, −7%면 손절해요. 물타기(내려갈 때 더 사기)는 하지 않아요.",
+   "한 달 손실이 27만원이 되면 그 달 단타는 멈춰요.",
+   "장 시작 직후 15분은 지켜보기만 해요. 급등 추격은 하지 않아요.",
+   "주문은 항상 직접 해요. 자동 주문은 쓰지 않아요."
+  ],
+  "note": "12/14 종가 기준 지켜볼 후보예요. 매수 추천이 아니고, 주문은 직접 해요. 밤 11시 55분에 시가 돌파 스캔 결과를 단타 스캐너 페이지에 올려요."
+ },
+ "notes": [],
+ "disclaimer": "참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요."
 }
