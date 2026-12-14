@@ -612,6 +612,55 @@
     $('ref-note').textContent = r.note || '';
   }
 
+  // ---------- 미국장 · 밤 단타 ----------
+  async function loadUS() {
+    let u;
+    try { const res = await fetch('data/us_latest.json', { cache: 'no-store' }); if (!res.ok) return; u = await res.json(); }
+    catch (e) { return; }
+    const usd = (n) => isNum(n) ? '$' + n.toFixed(2) : '—';
+    const pct = (n) => isNum(n) ? (n > 0 ? '+' : '') + n.toFixed(2) + '%' : '';
+    $('us-basis').textContent = `기준: ${u.as_of || '미국 장 마감'} · 관심 종목 ${(u.watchlist || []).length}개`;
+    const sm = $('us-summary'); sm.replaceChildren(); (u.summary || []).forEach((t) => sm.append(el('li', null, t))); sm.hidden = !(u.summary || []).length;
+    const mv = $('us-moves'); mv.replaceChildren();
+    (u.moves || []).forEach((m) => {
+      const b = el('span', 'us-move' + (m.moving ? ' moving' : ''));
+      b.append(el('b', null, m.symbol), el('span', null, usd(m.price) + ' '), el('span', m.pct > 0 ? 'us-up' : m.pct < 0 ? 'us-down' : null, pct(m.pct)));
+      mv.append(b);
+    });
+    const sc = $('us-scan'); sc.replaceChildren();
+    const hits = (u.scan && u.scan.hits) || [];
+    if (!hits.length) { const tr = el('tr'); const td = el('td', 'muted', '오늘은 조건에 맞는 종목이 없어요.'); td.colSpan = 4; tr.append(td); sc.append(tr); }
+    hits.forEach((h) => { const tr = el('tr'); tr.append(el('td', null, h.symbol), el('td', null, (h.setups || []).join(', ')), el('td', 'num', usd(h.price)), el('td', 'num', isNum(h.rsi) ? String(h.rsi) : '—')); sc.append(tr); });
+    const nw = $('us-news'); nw.replaceChildren();
+    (u.news || []).forEach((n) => {
+      const li = el('li'); li.append(el('span', 'tag', n.ticker || ''), ' ');
+      const url = safeUrl(n.link); li.append(url ? linkA(n.title || '', url) : el('span', null, n.title || ''));
+      if (n.ko) li.append(el('span', 'ko', n.ko));
+      nw.append(li);
+    });
+    const cg = u.congress || {};
+    $('us-congress-since').textContent = cg.since ? `(${cg.since} 이후 신고)` : '';
+    $('us-pelosi').textContent = (cg.pelosi || []).length ? `펠로시 의원 신고 ${cg.pelosi.length}건이 있어요.` : '최근 30일 동안 펠로시 의원의 새 신고는 없어요.';
+    const cl = $('us-congress'); cl.replaceChildren();
+    (cg.filings || []).forEach((f) => { const li = el('li'); li.append(`${f.filed || ''} · ${f.name || ''} (${f.district || ''}) `); const url = safeUrl(f.url); if (url) li.append(linkA('신고서', url)); cl.append(li); });
+    const an = $('us-analyst'); an.replaceChildren();
+    if (!(u.analyst || []).length) an.append(el('p', 'muted', 'SEC 연락처 설정 후 채워져요.'));
+    const nt = $('us-notes'); nt.replaceChildren(); (u.notes || []).forEach((t) => nt.append(el('li', null, t)));
+    $('us-disclaimer').textContent = u.disclaimer || '';
+    const night = u.night || {};
+    const nc = $('night-cands'); nc.replaceChildren();
+    const cands = night.candidates || [];
+    if (!cands.length) { const tr = el('tr'); const td = el('td', 'muted', '아직 후보가 없어요. 평일 아침 브리핑 때 채워져요.'); td.colSpan = 5; tr.append(td); nc.append(tr); }
+    cands.forEach((c) => {
+      const tr = el('tr');
+      const c5 = isNum(c.close) ? c.close * 0.95 : null, c7 = isNum(c.close) ? c.close * 0.93 : null;
+      tr.append(el('td', null, c.symbol), el('td', null, c.reason || ''), el('td', 'num', usd(c.close)), el('td', 'num', usd(c5)), el('td', 'num', usd(c7)));
+      nc.append(tr);
+    });
+    const nr = $('night-rules'); nr.replaceChildren(); (night.rules || []).forEach((t) => nr.append(el('li', null, t)));
+    $('night-note').textContent = night.note || '';
+  }
+
   // ---------- 투자 보고서 ----------
   const manwon = (n) => fmt.format(Math.round(n / 10000)) + '만원';
   const rpct = (n, t) => (n / t * 100).toFixed(1) + '%';
@@ -840,6 +889,7 @@
     load(start);
     loadLatestNews();
     loadReference();
+    loadUS();
     loadReport();
     loadSignals().then(() => { renderHoldings(); renderTemp(); });
   }
