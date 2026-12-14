@@ -661,6 +661,77 @@
     $('night-note').textContent = night.note || '';
   }
 
+  // ---------- 단타 스캐너 (PC trader 스킬 결과) ----------
+  const SCAN_STEPS = [
+    ['scan', '일봉 스캔: 미국 전 종목에서 조건에 맞는 차트 찾기'],
+    ['orb', '시가 범위 돌파 스캔 (장 시작 20분 뒤)'],
+    ['news', '후보 뉴스·공시 확인 (호재/악재, 출처)'],
+    ['entry', '고른 종목의 매수 타점 확인'],
+    ['exit', '손절가·익절가 정하기'],
+    ['sim', '1만 번 시뮬레이션 + 과거 같은 규칙 결과'],
+    ['budget', '예산에 맞는 수량 계산 + 손실 한도 확인'],
+  ];
+  async function loadScan() {
+    let d;
+    try { const res = await fetch('data/us_scan.json', { cache: 'no-store' }); if (!res.ok) return; d = await res.json(); }
+    catch (e) { return; }
+    const usd = (n) => isNum(n) ? '$' + n.toFixed(2) : '—';
+    const n0 = (n) => isNum(n) ? fmt.format(n) : '—';
+    const t = d.tonight || {};
+    $('scan-basis').textContent = `종가 기준: ${(d.as_of || '—').replace(' close', '')} · 스캔 시각: ${d.scanned_at ? new Date(d.scanned_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '—'} · 데이터: ${d.source || '—'} (무료 데이터라 늦을 수 있어요)`;
+    const st = $('scan-stats'); st.replaceChildren();
+    [['전체 종목', d.universe], ['실제 스캔', d.scanned], ['실패', d.failed], ['조건 통과', d.matched]].forEach(([k, v]) => {
+      const b = el('div', 'scan-stat'); b.append(el('b', null, n0(v)), el('span', null, k)); st.append(b);
+    });
+    const done = new Set(t.steps_done || []); if (d.scanned) done.add('scan');
+    const ol = $('scan-steps'); ol.replaceChildren();
+    SCAN_STEPS.forEach(([k, label]) => { const li = el('li', done.has(k) ? 'done' : null, label); li.append(el('span', 'st', done.has(k) ? '완료' : '대기')); ol.append(li); });
+
+    $('scan-night-date').textContent = t.date || '';
+    const nb = $('scan-night-body');
+    if (t.status && t.status !== 'pending') {
+      nb.replaceChildren();
+      if (t.summary) nb.append(el('p', null, t.summary));
+      if ((t.orb || []).length) {
+        nb.append(el('p', 'pick-label', '시가 범위 돌파'));
+        const w = el('div', 'table-wrap'); const tb = el('table', 'table');
+        const th = el('thead'); const hr = el('tr'); ['종목', '현재가', '시가 범위 고가', '메모'].forEach((x, i) => hr.append(el('th', i && i < 3 ? 'num' : null, x))); th.append(hr);
+        const bd = el('tbody'); t.orb.forEach((o) => { const tr = el('tr'); tr.append(el('td', null, o.symbol), el('td', 'num', usd(o.price)), el('td', 'num', usd(o.or_high)), el('td', null, o.note || '')); bd.append(tr); });
+        tb.append(th, bd); w.append(tb); nb.append(w);
+      }
+      (t.news || []).forEach((nw) => {
+        nb.append(el('p', 'pick-label', `${nw.symbol} 뉴스`));
+        const ul = el('ul', 'small');
+        [['good', '호재', 'scan-good'], ['bad', '악재', 'scan-bad']].forEach(([k, lab, cls]) => (nw[k] || []).forEach((x) => {
+          const li = el('li'); li.append(el('b', cls, lab + ' '), x.t || ''); const u = safeUrl(x.url); if (u) { li.append(' '); li.append(linkA('출처', u)); } ul.append(li);
+        }));
+        nb.append(ul);
+      });
+      const pl = t.plan;
+      if (pl && pl.symbol) {
+        nb.append(el('p', 'pick-label', `계획: ${pl.symbol}`));
+        const g = el('div', 'scan-plan');
+        [['매수 타점', usd(pl.entry)], ['손절가', usd(pl.stop)], ['익절가', usd(pl.target)], ['수량', isNum(pl.qty) ? pl.qty + '주' : '—'], ['최대 손실', usd(pl.risk_usd)], ['손실 한도', pl.risk_ok === true ? '통과' : pl.risk_ok === false ? '초과' : '—']]
+          .forEach(([k, v]) => { const b = el('div', 'scan-stat'); b.append(el('b', null, v), el('span', null, k)); g.append(b); });
+        nb.append(g);
+        const sm = pl.sims;
+        if (sm) nb.append(el('p', 'small', `${n0(sm.n)}번 시뮬레이션: 익절가 먼저 ${sm.target_first}% · 손절가 먼저 ${sm.stop_first}% · 둘 다 안 닿음 ${sm.neither}%`));
+        if (pl.history) nb.append(el('p', 'small', '과거 같은 규칙: ' + pl.history));
+        if (pl.note) nb.append(el('p', 'muted small', pl.note));
+      }
+      if (t.note) nb.append(el('p', 'muted small', t.note));
+    }
+
+    const box = $('scan-groups'); box.replaceChildren();
+    (d.groups || []).forEach((g) => {
+      const det = el('details', 'scan-group'); const sm = el('summary', null, g.name); sm.append(el('small', null, `${g.count}개 · ${g.desc}`)); det.append(sm);
+      const w = el('div', 'table-wrap'); const tb = el('table', 'table');
+      const th = el('thead'); const hr = el('tr'); ['종목', '종가', 'RSI', '거래대금(백만$)'].forEach((x, i) => hr.append(el('th', i ? 'num' : null, x))); th.append(hr);
+      const bd = el('tbody'); (g.top || []).forEach((r) => { const tr = el('tr'); tr.append(el('td', null, r.symbol), el('td', 'num', usd(r.price)), el('td', 'num', isNum(r.rsi) ? String(r.rsi) : '—'), el('td', 'num', isNum(r.value_musd) ? fmt.format(r.value_musd) : '—')); bd.append(tr); });
+      tb.append(th, bd); w.append(tb); det.append(w); box.append(det);
+    });
+  }
+
   // ---------- 투자 보고서 ----------
   const manwon = (n) => fmt.format(Math.round(n / 10000)) + '만원';
   const rpct = (n, t) => (n / t * 100).toFixed(1) + '%';
@@ -890,6 +961,7 @@
     loadLatestNews();
     loadReference();
     loadUS();
+    loadScan();
     loadReport();
     loadSignals().then(() => { renderHoldings(); renderTemp(); });
   }

@@ -1,0 +1,828 @@
+{
+ "scanned_at": "2026-12-14T09:10:09Z",
+ "as_of": "2026-12-11 close",
+ "universe": 5907,
+ "scanned": 1744,
+ "failed": 2,
+ "matched": 466,
+ "filters": {
+  "min_price": 5.0,
+  "min_volume": 1000000
+ },
+ "source": "yahoo",
+ "groups": [
+  {
+   "key": "breakout_20d",
+   "name": "20일 신고가 돌파",
+   "desc": "최근 20일 중 가장 높은 종가를 넘었어요.",
+   "count": 83,
+   "top": [
+    {
+     "symbol": "SPCX",
+     "price": 144.76,
+     "rsi": 56.2,
+     "volume": 220859816,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 31971.7
+    },
+    {
+     "symbol": "META",
+     "price": 687.34,
+     "rsi": 62.5,
+     "volume": 22297686,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 15326.1
+    },
+    {
+     "symbol": "SHOP",
+     "price": 161.28,
+     "rsi": 61.1,
+     "volume": 87872139,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 14172.0
+    },
+    {
+     "symbol": "APP",
+     "price": 448.53,
+     "rsi": 66.8,
+     "volume": 4815351,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 2159.8
+    },
+    {
+     "symbol": "GE",
+     "price": 346.19,
+     "rsi": 60.4,
+     "volume": 5490331,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 1900.7
+    },
+    {
+     "symbol": "PDD",
+     "price": 91.52,
+     "rsi": 64.7,
+     "volume": 12621231,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 1155.1
+    },
+    {
+     "symbol": "UAL",
+     "price": 113.19,
+     "rsi": 56.8,
+     "volume": 8937603,
+     "setups": [
+      "breakout_20d",
+      "reclaim_ma20"
+     ],
+     "value_musd": 1011.6
+    },
+    {
+     "symbol": "RBLX",
+     "price": 71.58,
+     "rsi": 77.3,
+     "volume": 14069372,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 1007.1
+    },
+    {
+     "symbol": "ABNB",
+     "price": 189.61,
+     "rsi": 59.9,
+     "volume": 4952162,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 939.0
+    },
+    {
+     "symbol": "LSCC",
+     "price": 149.03,
+     "rsi": 67.4,
+     "volume": 6093679,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 908.1
+    },
+    {
+     "symbol": "CVNA",
+     "price": 77.97,
+     "rsi": 61.5,
+     "volume": 11552311,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 900.7
+    },
+    {
+     "symbol": "HWM",
+     "price": 234.27,
+     "rsi": 58.9,
+     "volume": 3715168,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 870.4
+    },
+    {
+     "symbol": "LYV",
+     "price": 195.93,
+     "rsi": 71.8,
+     "volume": 4181549,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 819.3
+    },
+    {
+     "symbol": "CHWY",
+     "price": 26.72,
+     "rsi": 73.4,
+     "volume": 22995770,
+     "setups": [
+      "breakout_20d"
+     ],
+     "value_musd": 614.4
+    },
+    {
+     "symbol": "MSGR",
+     "price": 296.52,
+     "rsi": 67.5,
+     "volume": 1412887,
+     "setups": [
+      "breakout_20d",
+      "bull_flag"
+     ],
+     "value_musd": 418.9
+    }
+   ]
+  },
+  {
+   "key": "bull_flag",
+   "name": "불 플래그",
+   "desc": "크게 오른 뒤 좁게 쉬는 깃발 모양이에요.",
+   "count": 82,
+   "top": [
+    {
+     "symbol": "AMGN",
+     "price": 472.32,
+     "rsi": 54.7,
+     "volume": 1961932,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 926.7
+    },
+    {
+     "symbol": "INSM",
+     "price": 170.09,
+     "rsi": 80.6,
+     "volume": 5230355,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 889.6
+    },
+    {
+     "symbol": "HUM",
+     "price": 414.77,
+     "rsi": 48.0,
+     "volume": 1635236,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 678.2
+    },
+    {
+     "symbol": "RKT",
+     "price": 15.54,
+     "rsi": 60.6,
+     "volume": 36871367,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 573.0
+    },
+    {
+     "symbol": "MSGR",
+     "price": 296.52,
+     "rsi": 67.5,
+     "volume": 1412887,
+     "setups": [
+      "breakout_20d",
+      "bull_flag"
+     ],
+     "value_musd": 418.9
+    },
+    {
+     "symbol": "BIIB",
+     "price": 301.84,
+     "rsi": 69.3,
+     "volume": 1383521,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 417.6
+    },
+    {
+     "symbol": "ITT",
+     "price": 224.82,
+     "rsi": 56.8,
+     "volume": 1628078,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 366.0
+    },
+    {
+     "symbol": "CELH",
+     "price": 35.41,
+     "rsi": 62.1,
+     "volume": 10290981,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 364.4
+    },
+    {
+     "symbol": "QSR",
+     "price": 79.83,
+     "rsi": 61.1,
+     "volume": 4066005,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 324.6
+    },
+    {
+     "symbol": "TKO",
+     "price": 214.55,
+     "rsi": 68.7,
+     "volume": 1411276,
+     "setups": [
+      "breakout_20d",
+      "bull_flag"
+     ],
+     "value_musd": 302.8
+    },
+    {
+     "symbol": "PINS",
+     "price": 20.5,
+     "rsi": 54.5,
+     "volume": 13312338,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 272.9
+    },
+    {
+     "symbol": "BAH",
+     "price": 107.48,
+     "rsi": 74.4,
+     "volume": 2497410,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 268.4
+    },
+    {
+     "symbol": "ARES",
+     "price": 129.74,
+     "rsi": 46.7,
+     "volume": 1977485,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 256.6
+    },
+    {
+     "symbol": "CTSH",
+     "price": 61.42,
+     "rsi": 44.6,
+     "volume": 3766806,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 231.4
+    },
+    {
+     "symbol": "CAVA",
+     "price": 61.22,
+     "rsi": 57.9,
+     "volume": 3413715,
+     "setups": [
+      "bull_flag"
+     ],
+     "value_musd": 209.0
+    }
+   ]
+  },
+  {
+   "key": "reclaim_ma20",
+   "name": "20일선 회복",
+   "desc": "20일 평균선 아래에 있다가 다시 위로 올라왔어요.",
+   "count": 133,
+   "top": [
+    {
+     "symbol": "AVGO",
+     "price": 350.8,
+     "rsi": 57.5,
+     "volume": 59666364,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 20931.0
+    },
+    {
+     "symbol": "NFLX",
+     "price": 61.89,
+     "rsi": 51.3,
+     "volume": 60843906,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 3765.6
+    },
+    {
+     "symbol": "MRVL",
+     "price": 148.86,
+     "rsi": 45.2,
+     "volume": 18825657,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 2802.4
+    },
+    {
+     "symbol": "SKHY",
+     "price": 128.85,
+     "rsi": 48.8,
+     "volume": 17139653,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 2208.4
+    },
+    {
+     "symbol": "FER",
+     "price": 60.77,
+     "rsi": 54.5,
+     "volume": 31781414,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 1931.4
+    },
+    {
+     "symbol": "WDC",
+     "price": 303.89,
+     "rsi": 47.8,
+     "volume": 5123926,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 1557.1
+    },
+    {
+     "symbol": "AAL",
+     "price": 12.92,
+     "rsi": 53.9,
+     "volume": 89953712,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 1162.2
+    },
+    {
+     "symbol": "UAL",
+     "price": 113.19,
+     "rsi": 56.8,
+     "volume": 8937603,
+     "setups": [
+      "breakout_20d",
+      "reclaim_ma20"
+     ],
+     "value_musd": 1011.6
+    },
+    {
+     "symbol": "DAL",
+     "price": 85.58,
+     "rsi": 54.7,
+     "volume": 9737489,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 833.3
+    },
+    {
+     "symbol": "NU",
+     "price": 12.62,
+     "rsi": 51.0,
+     "volume": 65495488,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 826.6
+    },
+    {
+     "symbol": "BABA",
+     "price": 87.22,
+     "rsi": 42.4,
+     "volume": 8635440,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 753.2
+    },
+    {
+     "symbol": "CBRS",
+     "price": 105.31,
+     "rsi": 49.6,
+     "volume": 6160054,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 648.7
+    },
+    {
+     "symbol": "GM",
+     "price": 84.13,
+     "rsi": 50.9,
+     "volume": 7650916,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 643.7
+    },
+    {
+     "symbol": "HCA",
+     "price": 481.3,
+     "rsi": 52.0,
+     "volume": 1309753,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 630.4
+    },
+    {
+     "symbol": "AFRM",
+     "price": 66.17,
+     "rsi": 53.6,
+     "volume": 9498626,
+     "setups": [
+      "reclaim_ma20"
+     ],
+     "value_musd": 628.5
+    }
+   ]
+  },
+  {
+   "key": "oversold",
+   "name": "과매도 (RSI 30 미만)",
+   "desc": "많이 떨어져서 RSI가 30 아래예요. 더 떨어질 수도 있어요.",
+   "count": 173,
+   "top": [
+    {
+     "symbol": "NOW",
+     "price": 75.55,
+     "rsi": 21.9,
+     "volume": 39524721,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 2986.1
+    },
+    {
+     "symbol": "JPM",
+     "price": 302.9,
+     "rsi": 29.9,
+     "volume": 7988275,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 2419.6
+    },
+    {
+     "symbol": "BAC",
+     "price": 45.33,
+     "rsi": 25.6,
+     "volume": 52630736,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 2385.8
+    },
+    {
+     "symbol": "CVX",
+     "price": 198.47,
+     "rsi": 29.7,
+     "volume": 10978541,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 2178.9
+    },
+    {
+     "symbol": "UBER",
+     "price": 60.37,
+     "rsi": 28.2,
+     "volume": 32598274,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 1968.0
+    },
+    {
+     "symbol": "MSTR",
+     "price": 60.16,
+     "rsi": 27.4,
+     "volume": 29636296,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 1782.9
+    },
+    {
+     "symbol": "CRM",
+     "price": 164.55,
+     "rsi": 23.6,
+     "volume": 10538968,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 1734.2
+    },
+    {
+     "symbol": "HBAN",
+     "price": 12.64,
+     "rsi": 17.7,
+     "volume": 117448118,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 1484.5
+    },
+    {
+     "symbol": "C",
+     "price": 107.68,
+     "rsi": 29.3,
+     "volume": 13775343,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 1483.3
+    },
+    {
+     "symbol": "UMBF",
+     "price": 116.59,
+     "rsi": 25.6,
+     "volume": 10027150,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 1169.1
+    },
+    {
+     "symbol": "WFC",
+     "price": 75.61,
+     "rsi": 27.6,
+     "volume": 13460777,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 1017.8
+    },
+    {
+     "symbol": "COF",
+     "price": 169.67,
+     "rsi": 23.5,
+     "volume": 4793643,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 813.3
+    },
+    {
+     "symbol": "LPLA",
+     "price": 252.71,
+     "rsi": 29.9,
+     "volume": 3171363,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 801.4
+    },
+    {
+     "symbol": "GME",
+     "price": 20.8,
+     "rsi": 23.6,
+     "volume": 35829872,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 745.3
+    },
+    {
+     "symbol": "OXY",
+     "price": 50.11,
+     "rsi": 25.9,
+     "volume": 12973837,
+     "setups": [
+      "oversold"
+     ],
+     "value_musd": 650.1
+    }
+   ]
+  },
+  {
+   "key": "oversold_bounce",
+   "name": "과매도 반등",
+   "desc": "과매도 구간에서 오르기 시작했어요.",
+   "count": 30,
+   "top": [
+    {
+     "symbol": "BAC",
+     "price": 45.33,
+     "rsi": 25.6,
+     "volume": 52630736,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 2385.8
+    },
+    {
+     "symbol": "LPLA",
+     "price": 252.71,
+     "rsi": 29.9,
+     "volume": 3171363,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 801.4
+    },
+    {
+     "symbol": "EBAY",
+     "price": 105.62,
+     "rsi": 38.0,
+     "volume": 7506315,
+     "setups": [
+      "oversold_bounce"
+     ],
+     "value_musd": 792.8
+    },
+    {
+     "symbol": "ROST",
+     "price": 190.33,
+     "rsi": 27.7,
+     "volume": 3255846,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 619.7
+    },
+    {
+     "symbol": "WHR",
+     "price": 20.8,
+     "rsi": 29.8,
+     "volume": 12512618,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 260.3
+    },
+    {
+     "symbol": "BIRK",
+     "price": 25.23,
+     "rsi": 24.2,
+     "volume": 8356709,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 210.8
+    },
+    {
+     "symbol": "BFAM",
+     "price": 46.23,
+     "rsi": 28.9,
+     "volume": 1808208,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 83.6
+    },
+    {
+     "symbol": "LINE",
+     "price": 30.0,
+     "rsi": 30.0,
+     "volume": 2437832,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 73.1
+    },
+    {
+     "symbol": "EMBJ",
+     "price": 19.62,
+     "rsi": 22.0,
+     "volume": 3260176,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 64.0
+    },
+    {
+     "symbol": "SNEX",
+     "price": 36.53,
+     "rsi": 29.0,
+     "volume": 1608496,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 58.8
+    },
+    {
+     "symbol": "BKV",
+     "price": 11.39,
+     "rsi": 21.0,
+     "volume": 3699161,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 42.1
+    },
+    {
+     "symbol": "MEI",
+     "price": 5.46,
+     "rsi": 29.8,
+     "volume": 7245122,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 39.6
+    },
+    {
+     "symbol": "CENTA",
+     "price": 31.44,
+     "rsi": 30.5,
+     "volume": 1226956,
+     "setups": [
+      "oversold_bounce"
+     ],
+     "value_musd": 38.6
+    },
+    {
+     "symbol": "AMBA",
+     "price": 30.98,
+     "rsi": 26.5,
+     "volume": 1238677,
+     "setups": [
+      "oversold",
+      "oversold_bounce"
+     ],
+     "value_musd": 38.4
+    },
+    {
+     "symbol": "FG",
+     "price": 19.51,
+     "rsi": 35.6,
+     "volume": 1526797,
+     "setups": [
+      "oversold_bounce"
+     ],
+     "value_musd": 29.8
+    }
+   ]
+  }
+ ],
+ "tonight": {
+  "status": "pending",
+  "date": null
+ }
+}
