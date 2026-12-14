@@ -278,20 +278,32 @@
     return stockList;
   }
 
+  // 검색용 이름 정리: 공백 제거, 소문자, 한글로 쓴 영문 회사 약칭을 영문으로.
+  const NAME_ALIAS = [['엘지', 'lg'], ['에스케이', 'sk'], ['씨제이', 'cj'], ['케이티', 'kt'], ['지에스', 'gs'], ['에이치디', 'hd'], ['엘에스', 'ls']];
+  function normName(s) { let n = String(s || '').trim().toLowerCase().replace(/\s+/g, ''); NAME_ALIAS.forEach(([k, v]) => { n = n.split(k).join(v); }); return n; }
+  function grams(s) { const g = new Set(); for (let i = 0; i < s.length - 1; i += 1) g.add(s.slice(i, i + 2)); if (!g.size) g.add(s); return g; }
+
   // 종목 검색창을 붙여요. onPick(code, name) 이 고른 종목을 받아요.
   function bindSearch(inputId, ulId, onPick, mark) {
     const input = $(inputId); const ul = $(ulId);
     const close = () => { ul.hidden = true; ul.replaceChildren(); };
     input.addEventListener('focus', ensureStockList);
     input.addEventListener('input', async () => {
-      const q = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      const q = normName(input.value);
       if (!q) { close(); return; }
       const list = await ensureStockList();
-      const hits = [];
+      let hits = [];
       for (const [name, code] of list) {
-        const n = name.toLowerCase().replace(/\s+/g, '');
+        const n = normName(name);
         if (code.startsWith(q) || n.includes(q)) hits.push([name, code, n.startsWith(q) || code === q ? 0 : 1]);
-        if (hits.length > 60) break;
+      }
+      // 오타(예: 솔류션)나 띄어쓰기가 달라도 찾도록 비슷한 이름을 골라요.
+      if (!hits.length && q.length >= 3) {
+        const qg = grams(q);
+        for (const [name, code] of list) {
+          const ng = grams(normName(name)); let same = 0; qg.forEach((g) => { if (ng.has(g)) same += 1; });
+          const sc = same / qg.size; if (sc >= 0.5) hits.push([name, code, 2 - sc]);
+        }
       }
       hits.sort((a, b) => a[2] - b[2] || a[0].length - b[0].length);
       ul.replaceChildren();
