@@ -454,3 +454,64 @@ body.zv-lock{overflow:hidden}
 .scan-group .table-wrap{padding:0 10px 10px}
 .scan-good{color:#c0392b}.scan-bad{color:#2b5fc0}
 .scan-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}
+
+/* ================================================================
+   2026-12-14 차분한 금융 신문 스타일 (AI 느낌 줄이기)
+   - 파스텔·그라데이션·둥근 알약·떠오르는 그림자 대신
+     종이색 바탕, 진한 잉크색 글자, 얇은 선, 한 가지 강조색(남색)
+   - 이 블록이 앞의 규칙을 덮어써요. 되돌리려면 이 블록만 지우면 돼요.
+   ================================================================ */
+:root{
+  --bg:#f5f3ee; --panel:#fffefb; --fg:#16181d; --muted:#5f6368; --line:#dcd8cf;
+  --brand:#1c3d6e; --brand-2:#1c3d6e;
+  --sky:#fffefb; --sky-b:#dcd8cf; --peach:#fffefb; --peach-b:#dcd8cf; --lilac:#fffefb; --lilac-b:#dcd8cf;
+  --rose:#fbf1ef; --rose-b:#d9b3ab; --mint:#eef5f0; --mint-b:#a9c9b4; --lemon:#faf6e8; --lemon-b:#d8cc9c;
+  --radius:4px; --hi:none;
+  --shadow:none; --shadow-sm:none; --shadow-lift:none;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121416; --panel:#191c1f; --fg:#e9e7e2; --muted:#9a9c9f; --line:#2c3035;
+    --brand:#8fb0e0; --brand-2:#8fb0e0;
+    --sky:#191c1f; --sky-b:#2c3035; --peach:#191c1f; --peach-b:#2c3035; --lilac:#191c1f; --lilac-b:#2c3035;
+    --rose:#24191a; --rose-b:#5a3a36; --mint:#18221c; --mint-b:#365243; --lemon:#222019; --lemon-b:#4e4730;
+  }
+}
+body{letter-spacing:-.005em}
+/* 머리띠: 흐림 효과 대신 단색 + 굵은 아래선 */
+.site-header{background:var(--panel);backdrop-filter:none;border-bottom:2px solid var(--fg)}
+.brand{font-family:Georgia,"Times New Roman","Nanum Myeongjo","Batang",serif;font-size:20px;letter-spacing:-.01em}
+.brand-mark{background:var(--fg) !important;box-shadow:none !important;border-radius:2px}
+.nav a{border-radius:0;padding:8px 9px;border-bottom:2px solid transparent}
+.nav a:hover{background:transparent;border-bottom-color:var(--line)}
+.nav a.active,.nav a[aria-current="page"]{background:transparent !important;color:var(--fg) !important;border-bottom-color:var(--fg);font-weight:700;box-shadow:none !important}
+.date-pick select{border-radius:2px}
+/* 첫 화면: 그라데이션 제거, 신문 1면처럼 */
+.hero{background:var(--bg) !important;box-shadow:none !important;border-bottom:1px solid var(--line)}
+h1{background:none !important;color:var(--fg) !important;-webkit-text-fill-color:currentColor;font-family:Georgia,"Times New Roman","Nanum Myeongjo","Batang",serif;font-weight:700;letter-spacing:-.02em}
+.eyebrow{color:var(--muted);letter-spacing:.08em}
+h2{font-size:19px;letter-spacing:-.01em}
+.section-head{border-top:2px solid var(--fg);padding-top:10px}
+.section-head h2::before{display:none !important}
+/* 카드: 그림자·색 배경 없이 얇은 선 */
+.card,[class*="card-"]{background:var(--panel) !important;background-image:none !important;border:1px solid var(--line) !important;box-shadow:none !important;border-radius:var(--radius)}
+.stat,.tile,.theme,.pick,.watch,.news-item,.team,.event,.scan-stat,.scan-group,.us-move,.ref-col{box-shadow:none !important;border-radius:var(--radius) !important;background-image:none !important}
+.stat:hover,.theme:hover,.pick:hover,.watch:hover,.news-item:hover,.team:hover,.event:hover,.tile:hover,.tile:focus-visible,.chart-zoom:hover{transform:none !important;box-shadow:none !important}
+.tile:hover,.tile:focus-visible{border-color:var(--fg)}
+.stat-value{background:none !important;color:var(--fg) !important;-webkit-text-fill-color:currentColor}
+.stat-short::before,.stat-long::before,.stat-event::before{height:3px}
+.stat-short::before{background:var(--up)}.stat-long::before{background:var(--ok)}.stat-event::before{background:var(--warn)}
+[class^="tl-"],[class*=" tl-"],.t1,.t2,.t3,.t4,.t5,.t6,.t7,.f1,.f2,.f3,.f4,.f5{background:var(--panel) !important}
+.tile b{font-size:16px}
+/* 알약 모양 → 작은 네모 표시 */
+.tag,.zone,.score,.entry,.event-stock,.fc-chip,.news-col h3,.flow li,.scan-steps li .st{border-radius:2px !important;box-shadow:none !important}
+.event-stock{background:var(--bg)}
+.btn{background:var(--fg) !important;color:var(--panel) !important;box-shadow:none !important;border-radius:2px}
+.notice,.notice-inline{border-radius:2px;border-style:solid;border-width:0 0 0 3px;border-color:var(--warn);background:var(--lemon)}
+.pick-label{text-transform:none;letter-spacing:.04em;color:var(--fg);border-bottom:1px solid var(--line);padding-bottom:3px}
+.table th{font-weight:600;color:var(--muted);border-bottom:1px solid var(--fg)}
+.gauge{border-radius:0}
+/* 바깥 카드 테두리 없애고 제목 위 굵은 선만 남겨 신문 지면처럼 */
+.card{border:0 !important;background:transparent !important;padding:4px 0 12px !important}
+.hero .card-market{border:1px solid var(--line) !important;background:var(--panel) !important;padding:20px !important}
+@media (min-width:901px){.nav{min-width:0;overflow-x:auto;scrollbar-width:none}.nav a{padding:8px 7px;font-size:13.5px}}
