@@ -822,127 +822,166 @@
   }
  ],
  "tonight": {
-  "status": "done",
-  "date": "2026-12-14 (한국 12/14 23:56 기준)",
-  "summary": "시가 범위(9:30~9:45) 위로 뚫은 종목: 거래대금 상위 200개를 확인해 91개. Yahoo 5분봉이라 실시간이 아니에요. SEC 공시는 연락처 미설정으로 건너뛰었어요. 종목을 직접 고르면 타점부터 이어서 계산해요.",
+  "status": "고르는 중",
+  "date": "2026-12-16",
+  "summary": "뉴욕 9:56 기준 5,907개 조회(실패 0), 거래 많은 후보 200개 중 79개가 시가 15분 고점을 돌파했어요(부분 결과). 바이오·헬스케어가 많았어요.",
   "steps_done": [
    "orb",
-   "news",
-   "entry",
-   "exit",
-   "sim",
-   "budget"
+   "news"
   ],
   "orb": [
    {
-    "symbol": "ANT",
-    "price": 125.41,
-    "or_high": 122.64,
-    "note": "전일 대비 +3.3%"
+    "symbol": "LEGN",
+    "price": 16.85,
+    "or_high": 16.47,
+    "note": "전일 대비 +7.1%"
    },
    {
-    "symbol": "INCY",
-    "price": 124.4,
-    "or_high": 122.87,
-    "note": "+7.4%, 뉴스 확인 안 됨"
+    "symbol": "TXG",
+    "price": 64.38,
+    "or_high": 63.33,
+    "note": "전일 대비 +5.5%"
    },
    {
-    "symbol": "BSP",
-    "price": 41.12,
-    "or_high": 40.63,
-    "note": "10:02엔 −1.2%로 밀림"
+    "symbol": "MOH",
+    "price": 216.6,
+    "or_high": 213.09,
+    "note": "전일 대비 +1.3%"
    },
    {
-    "symbol": "SNAP",
-    "price": 5.68,
-    "or_high": 5.61,
-    "note": "+3.3%"
+    "symbol": "TWST",
+    "price": 109.39,
+    "or_high": 107.68,
+    "note": "전일 대비 +7.9%"
    },
    {
-    "symbol": "TSEM",
-    "price": 134.46,
-    "or_high": 133.02,
-    "note": "+4.9%"
+    "symbol": "ORKA",
+    "price": 113.65,
+    "or_high": 112.0,
+    "note": "전일 대비 +7.9%"
    },
    {
-    "symbol": "ALAB",
-    "price": 199.02,
-    "or_high": 197.05,
-    "note": "+5.7%"
+    "symbol": "SMMT",
+    "price": 23.48,
+    "or_high": 23.19,
+    "note": "전일 대비 +3.9%"
    },
    {
-    "symbol": "TLN",
-    "price": 376.6,
-    "or_high": 373.07,
-    "note": "+3.3%"
+    "symbol": "FIVE",
+    "price": 191.42,
+    "or_high": 189.21,
+    "note": "전일 대비 +2.9%"
    },
    {
-    "symbol": "HUT",
-    "price": 59.33,
-    "or_high": 58.81,
-    "note": "+4.5%"
+    "symbol": "HUM",
+    "price": 422.19,
+    "or_high": 417.59,
+    "note": "전일 대비 +1.2%"
    }
   ],
   "news": [
    {
-    "symbol": "ANT",
-    "good": [
-     {
-      "t": "도이치뱅크 매수 개시, 목표가 $170",
-      "url": "https://www.proactiveinvestors.com/companies/news/1103487/anthropic-could-generate-273bn-revenue-by-2028-deutsche-bank-forecasts-1103487.html"
-     },
-     {
-      "t": "씨티 매수, 목표가 $185",
-      "url": "https://www.tikr.com/blog/anthropic-is-near-its-high-as-its-lockup-ends-citi-sees-another-52"
-     },
-     {
-      "t": "제프리스 최선호주, 목표가 $165",
-      "url": "https://247wallst.com/investing/2026/12/14/jefferies-brent-thill-just-named-anthropic-a-top-pick-with-a-165-target-today-the-stock-is-sliding-4-ahead-of-a-303-million-share-lockup-expiry/"
-     }
-    ],
+    "symbol": "LEGN",
+    "good": [],
     "bad": [
      {
-      "t": "내일(화) IPO 락업 해제, 최대 3.03억 주 매도 가능",
-      "url": "https://www.proactiveinvestors.com/companies/news/1103491/anthropic-shares-fall-ahead-of-tuesday-s-ipo-lockup-expiration-1103491.html"
-     },
-     {
-      "t": "Nscale, 웨스트버지니아 데이터센터 공사 중단",
-      "url": "https://www.tikr.com/blog/nscale-halts-its-anthropic-campus-caterpillar-has-2-gw-of-generators-riding-on-it"
+      "t": "최근 1주 −10.9%, 올해 −25.4% (오늘 상승은 회사 뉴스 없이 움직이는 중)",
+      "url": "https://finance.yahoo.com/healthcare/articles/legend-biotech-legn-clinical-updates-231606221.html"
      }
     ]
    },
    {
-    "symbol": "ALAB",
+    "symbol": "TXG",
     "good": [
      {
-      "t": "Scorpio X 연환산 매출 10억 달러 돌파 예상",
-      "url": "https://www.marketbeat.com/instant-alerts/event-astera-labs-sees-scorpio-x-run-rate-surging-past-1-billion-as-ai-demand-grows-2026-12-14/"
-     },
-     {
-      "t": "CFO: 수요 변화 없음, 3분기 매출 사상 최대",
-      "url": "https://www.marketbeat.com/instant-alerts/event-astera-labs-sees-steady-demand-as-scorpio-hits-1-billion-run-rate-2026-12-13/"
+      "t": "UC 샌디에이고 암센터와 다년간 연구 협력 발표",
+      "url": "https://finance.yahoo.com/healthcare/articles/10x-genomics-announces-collaboration-advance-140000168.html"
      }
     ],
     "bad": []
+   },
+   {
+    "symbol": "MOH",
+    "good": [
+     {
+      "t": "4분기 실적 발표일 2027/2/3 확정 (중립)",
+      "url": "https://finance.yahoo.com/healthcare/articles/molina-healthcare-announces-updated-date-211500076.html"
+     }
+    ],
+    "bad": []
+   },
+   {
+    "symbol": "TWST",
+    "good": [
+     {
+      "t": "1년 +216%, 분기 매출 $126.6M로 증가, 적자 축소",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/missed-twist-biosciences-217-rally-231711582.html"
+     }
+    ],
+    "bad": [
+     {
+      "t": "여전히 적자, 오늘 상승의 당일 뉴스 없음",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/missed-twist-biosciences-217-rally-231711582.html"
+     }
+    ]
+   },
+   {
+    "symbol": "ORKA",
+    "good": [
+     {
+      "t": "건선 신약 1년 데이터 양호, 3상 2027년 1분기로 앞당김",
+      "url": "https://www.biopharmadive.com/news/oruka-psoriasis-drug-long-term-results-everlast-skyrizi/877202/"
+     }
+    ],
+    "bad": [
+     {
+      "t": "$800M 유상증자 확정 (주당 $100, 12/17 마감), 올해 이미 +210%",
+      "url": "https://finance.yahoo.com/healthcare/articles/oruka-therapeutics-announces-pricing-upsized-034000770.html"
+     }
+    ]
+   },
+   {
+    "symbol": "SMMT",
+    "good": [
+     {
+      "t": "3상에서 키트루다 조합보다 진행·사망 위험 30% 감소, 부채 없음",
+      "url": "https://www.tikr.com/blog/summit-therapeutics-is-up-60-in-a-month-is-beating-keytruda-really-that-good"
+     }
+    ],
+    "bad": [
+     {
+      "t": "심각한 부작용 비율 더 높음, FDA가 다른 적응증 거절, 한 달 +60%",
+      "url": "https://www.tikr.com/blog/summit-therapeutics-is-up-60-in-a-month-is-beating-keytruda-really-that-good"
+     }
+    ]
+   },
+   {
+    "symbol": "FIVE",
+    "good": [
+     {
+      "t": "3분기 동일점포 매출 +15.9%, 4분기 매출 전망 상향",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/holiday-strategies-drive-sales-growth-155100255.html"
+     }
+    ],
+    "bad": []
+   },
+   {
+    "symbol": "HUM",
+    "good": [
+     {
+      "t": "2027년 주당순이익 최소 $20 전망, 4분기 연속 예상 상회",
+      "url": "https://finance.yahoo.com/healthcare/articles/3-health-insurers-2027-pricing-124700887.html"
+     }
+    ],
+    "bad": [
+     {
+      "t": "3분기 의료비 비율 93.7%로 악화",
+      "url": "https://finance.yahoo.com/healthcare/articles/3-health-insurers-2027-pricing-124700887.html"
+     }
+    ]
    }
   ],
-  "note": "INCY·TSEM·TLN·BSP는 24시간 안 뉴스 없음. 헤드라인 기준이라 원문 확인 필요. 매수 추천 아님, 주문은 직접.",
-  "plan": {
-   "symbol": "SNAP",
-   "entry": 5.67,
-   "stop": 5.51,
-   "target": 5.99,
-   "qty": 179,
-   "risk_usd": 28.64,
-   "risk_ok": true,
-   "sims": {
-    "n": 10000,
-    "target_first": 7.2,
-    "stop_first": 31.4,
-    "neither": 61.3
-   },
-   "history": "최근 57거래일 신호 44번: 목표 7, 손절 21, 둘 다 안 닿음 16, 평균 −0.03R (손절 쪽으로 기운 계획)",
-   "note": "9:50 신호(5.67) 기준. 한국 00:06에는 5.59로 레인지 고가(5.61) 아래로 되돌아옴. 예산 180만원=$1,360(환율 1,323), 1회 한도 $95. 05:55 전 정리 계획. 주문은 보내지 않음."
-  }
+  "plan": null,
+  "note": "규칙에 맞은 차트 목록이지 매수 추천이 아니에요. 종목은 직접 골라요. 주문은 하지 않아요."
  }
 }
