@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-16T22:44:44+00:00",
- "as_of": "2026-12-16 close",
+ "updated_at": "2026-12-17T22:44:58+00:00",
+ "as_of": "2026-12-17 close",
  "watchlist": [
   "NVDA",
   "MU",
@@ -350,11 +350,11 @@
     },
     "earnings_8k": {
      "form": "8-K",
-     "filed": "2026-09-30",
-     "accession": "0000723125-26-000018",
-     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/mu-20260930.htm",
-     "exhibit": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
-     "index": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/0000723125-26-000018-index.htm"
+     "filed": "2026-12-17",
+     "accession": "0000723125-26-000042",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm",
+     "exhibit": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+     "index": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/0000723125-26-000042-index.htm"
     }
    },
    "changes": [
@@ -1944,59 +1944,76 @@
  "scan": {
   "hits": [
    {
-    "symbol": "NVDA",
-    "setups": [
-     "과매도 반등"
-    ],
-    "price": 123.28,
-    "rsi": 33.0,
-    "close_date": "2026-12-16"
-   },
-   {
     "symbol": "MU",
     "setups": [
      "20일 신고가 돌파"
     ],
-    "price": 801.79,
-    "rsi": 55.8,
-    "close_date": "2026-12-16"
-   },
-   {
-    "symbol": "AMD",
-    "setups": [
-     "20일선 회복"
-    ],
-    "price": 454.45,
-    "rsi": 49.7,
-    "close_date": "2026-12-16"
+    "price": 859.81,
+    "rsi": 60.3,
+    "close_date": "2026-12-17"
    },
    {
     "symbol": "AVGO",
     "setups": [
      "20일 신고가 돌파"
     ],
-    "price": 360.68,
-    "rsi": 60.3,
-    "close_date": "2026-12-16"
+    "price": 389.05,
+    "rsi": 67.1,
+    "close_date": "2026-12-17"
    },
    {
     "symbol": "MSFT",
     "setups": [
-     "oversold",
      "과매도 반등"
     ],
-    "price": 422.29,
-    "rsi": 27.8,
-    "close_date": "2026-12-16"
+    "price": 439.2,
+    "rsi": 37.2,
+    "close_date": "2026-12-17"
+   },
+   {
+    "symbol": "META",
+    "setups": [
+     "20일 신고가 돌파"
+    ],
+    "price": 703.8,
+    "rsi": 63.4,
+    "close_date": "2026-12-17"
+   },
+   {
+    "symbol": "GOOGL",
+    "setups": [
+     "20일선 회복"
+    ],
+    "price": 279.92,
+    "rsi": 47.6,
+    "close_date": "2026-12-17"
+   },
+   {
+    "symbol": "TSM",
+    "setups": [
+     "20일선 회복"
+    ],
+    "price": 357.07,
+    "rsi": 50.1,
+    "close_date": "2026-12-17"
+   },
+   {
+    "symbol": "ORCL",
+    "setups": [
+     "20일 신고가 돌파"
+    ],
+    "price": 120.01,
+    "rsi": 58.9,
+    "close_date": "2026-12-17"
    },
    {
     "symbol": "PLTR",
     "setups": [
-     "bull_flag"
+     "20일 신고가 돌파"
     ],
-    "price": 182.96,
-    "rsi": 55.7,
-    "close_date": "2026-12-16"
+    "price": 194.8,
+    "rsi": 63.1,
+    "close_date": "2026-12-17"
    }
   ],
   "scanned": 12,
@@ -2004,178 +2021,196 @@
  },
  "moves": [
   {
-   "symbol": "AMD",
-   "price": 454.45,
-   "pct": 9.3,
-   "moving": true
-  },
-  {
-   "symbol": "MU",
-   "price": 801.79,
-   "pct": 7.87,
-   "moving": true
-  },
-  {
-   "symbol": "TSM",
-   "price": 333.4,
-   "pct": 5.04,
-   "moving": true
-  },
-  {
-   "symbol": "ORCL",
-   "price": 112.42,
-   "pct": 3.79,
-   "moving": true
-  },
-  {
    "symbol": "NVDA",
-   "price": 123.28,
-   "pct": 3.41,
+   "price": 137.77,
+   "pct": 11.75,
+   "moving": true
+  },
+  {
+   "symbol": "AMD",
+   "price": 507.18,
+   "pct": 11.6,
    "moving": true
   },
   {
    "symbol": "AVGO",
-   "price": 360.68,
-   "pct": 3.07,
+   "price": 389.05,
+   "pct": 7.87,
    "moving": true
   },
   {
-   "symbol": "META",
-   "price": 677.91,
-   "pct": 3.07,
+   "symbol": "MU",
+   "price": 859.81,
+   "pct": 7.24,
+   "moving": true
+  },
+  {
+   "symbol": "TSM",
+   "price": 357.07,
+   "pct": 7.1,
+   "moving": true
+  },
+  {
+   "symbol": "ORCL",
+   "price": 120.01,
+   "pct": 6.75,
    "moving": true
   },
   {
    "symbol": "PLTR",
-   "price": 182.96,
-   "pct": 2.81,
-   "moving": false
+   "price": 194.8,
+   "pct": 6.47,
+   "moving": true
   },
   {
    "symbol": "GOOGL",
-   "price": 266.0,
-   "pct": 1.31,
-   "moving": false
-  },
-  {
-   "symbol": "TSLA",
-   "price": 363.56,
-   "pct": -0.72,
-   "moving": false
-  },
-  {
-   "symbol": "AAPL",
-   "price": 326.57,
-   "pct": -0.34,
-   "moving": false
+   "price": 279.92,
+   "pct": 5.23,
+   "moving": true
   },
   {
    "symbol": "MSFT",
-   "price": 422.29,
-   "pct": 0.0,
+   "price": 439.2,
+   "pct": 4.0,
+   "moving": true
+  },
+  {
+   "symbol": "META",
+   "price": 703.8,
+   "pct": 3.82,
+   "moving": true
+  },
+  {
+   "symbol": "TSLA",
+   "price": 376.03,
+   "pct": 3.43,
+   "moving": true
+  },
+  {
+   "symbol": "AAPL",
+   "price": 328.73,
+   "pct": 0.66,
    "moving": false
   }
  ],
  "news": [
   {
    "ticker": "AVGO",
-   "title": "Half of Broadcom's revenue came from five customers last year",
+   "title": "Dow Jones Futures: Nasdaq, Nvidia Fly, Palantir Leads New Buys; Micron Falls Late Despite Strong Earnings",
    "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/markets/stocks/article/half-of-broadcoms-revenue-came-from-five-customers-last-year-223714136.html?.tsrc=rss",
-   "time": "2026-12-16T22:35:56+00:00",
-   "ko": "브로드컴 작년 매출의 절반이 고객 5곳에서 나왔어요"
-  },
-  {
-   "ticker": "AVGO",
-   "title": "SpaceX partners with Broadcom to develop custom AI chip, Reuters reports",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/spacex-partners-broadcom-develop-custom-223311851.html?.tsrc=rss",
-   "time": "2026-12-16T22:33:11+00:00",
-   "ko": "스페이스X, 브로드컴과 맞춤형 AI 칩 개발 (로이터)"
+   "link": "https://finance.yahoo.com/m/9fb619af-df1b-3b63-a8a9-e50c60331585/dow-jones-futures%3A-nasdaq%2C.html?.tsrc=rss",
+   "time": "2026-12-17T22:38:33+00:00",
+   "ko": "나스닥·엔비디아 급등, 마이크론은 좋은 실적에도 시간외 하락"
   },
   {
    "ticker": "TSLA",
-   "title": "Tesla kicks off regulatory push to bring robotaxi service to California",
+   "title": "Elon Musk says owning a Tesla, or any car, will soon be optional",
    "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/tesla-kicks-off-regulatory-push-223049179.html?.tsrc=rss",
-   "time": "2026-12-16T22:30:49+00:00",
-   "ko": "테슬라, 캘리포니아 로보택시 허가 절차 시작"
+   "link": "https://www.thestreet.com/investing/stocks/elon-musk-says-owning-a-tesla-or-any-car-will-soon-be-optional?.tsrc=rss",
+   "time": "2026-12-17T22:33:00+00:00",
+   "ko": "머스크 \"곧 차를 소유하지 않아도 되는 시대\""
   },
   {
-   "ticker": "ORCL",
-   "title": "Oracle’s (ORCL) “AI Gamble” No Longer Needs a Home Run as Q2 Eases Funding Fears",
+   "ticker": "AVGO",
+   "title": "Stock Market Today, Dec. 17: SpaceX Rises as CEO Elon Musk Denies AI Chip Report",
    "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/oracle-orcl-ai-gamble-no-223012844.html?.tsrc=rss",
-   "time": "2026-12-16T22:30:12+00:00",
-   "ko": "오라클, 2분기 실적으로 AI 투자 자금 걱정이 줄었어요"
-  },
-  {
-   "ticker": "GOOGL",
-   "title": "Google’s latest service shutdown says a lot about where it’s headed",
-   "source": "Yahoo Finance",
-   "link": "https://www.thestreet.com/crypto/technology/googles-latest-service-shutdown-says-a-lot-about-where-its-headed?.tsrc=rss",
-   "time": "2026-12-16T22:30:00+00:00",
-   "ko": "구글의 서비스 종료로 본 회사의 방향"
-  },
-  {
-   "ticker": "MU",
-   "title": "Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/m/2b3ea87e-8660-3ccb-bb2f-48b8b6b3efc3/dow-jones-futures%3A-ai-leads.html?.tsrc=rss",
-   "time": "2026-12-16T22:30:00+00:00",
-   "ko": "AI주가 반등 주도, 마이크론 실적·러트닉 청문회 앞둬"
-  },
-  {
-   "ticker": "MU",
-   "title": "Micron Soars 8% in Chip Rebound Before Earnings: Strategist Says “Nobody Thinks Micron Is Going to Miss”",
-   "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/micron-soars-8-in-chip-rebound-before-earnings-strategist-says-nobody-thinks-micron-is-going-to-miss?ref=yahoofinance&tlnk=yf-261216-8wpqmxfg&.tsrc=rss",
-   "time": "2026-12-16T22:25:03+00:00",
-   "ko": "마이크론, 실적 앞두고 8% 급등"
-  },
-  {
-   "ticker": "META",
-   "title": "Meta Met Its 2026 Data Center Capacity Target Early and Is Already Building for 2027. That’s Great News for Nvidia",
-   "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/meta-met-its-2026-data-center-capacity-target-early-and-is-already-building-for-2027-thats-great-news-for-nvidia?ref=yahoofinance&tlnk=yf-261216-w8x9mw59&.tsrc=rss",
-   "time": "2026-12-16T22:21:24+00:00",
-   "ko": "메타, 2026년 데이터센터 목표를 일찍 달성하고 2027년 준비"
+   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-spacex-rises-as-ceo-elon-musk-denies-ai-chip-report/?.tsrc=rss",
+   "time": "2026-12-17T22:30:43+00:00",
+   "ko": "스페이스X 상승, 머스크는 AI 칩 보도 부인"
   },
   {
    "ticker": "NVDA",
-   "title": "Jensen Huang and Nvidia face scrutiny over Megaspeed timeline",
+   "title": "There’s Only 1 Way Nvidia Gets Back to $5 Trillion. It Has Little to Do With AI.",
    "source": "Yahoo Finance",
-   "link": "https://www.axios.com/2026/12/16/jensen-huang-howard-lutnick-megaspeed#utm_source=yahoo_finance&utm_medium=partner&utm_campaign=subs-partner-yahoo-finance-AI?.tsrc=rss",
-   "time": "2026-12-16T22:21:08+00:00",
-   "ko": "엔비디아, 메가스피드 관련 일정으로 조사 압박"
+   "link": "https://www.fool.com/investing/2026/12/17/there-s-only-1-way-nvidia-gets-back-to-usd5-trillion-it-has-little-to-do-with-ai/?.tsrc=rss",
+   "time": "2026-12-17T22:15:07+00:00",
+   "ko": "엔비디아가 시가총액 5조 달러로 돌아가는 방법"
   },
   {
-   "ticker": "TSM",
-   "title": "Taiwan Semiconductor Soars 5% on Trump-Xi Chip Talks, $22.6 Billion Texas Plant: CEO Cites “Immense Market Demand”",
+   "ticker": "NVDA",
+   "title": "Dell Technologies (DELL) Senate Testimony Exposed AI Server Export Channels And Looming Indictments",
    "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/taiwan-semiconductor-soars-5-on-trump-xi-chip-talks-22-6-billion-texas-plant-ceo-cites-immense-market-demand?ref=yahoofinance&tlnk=yf-261216-vcrf775h&.tsrc=rss",
-   "time": "2026-12-16T22:19:24+00:00",
-   "ko": "TSMC, 미중 반도체 대화와 텍사스 226억 달러 공장 소식에 5% 상승"
+   "link": "https://finance.yahoo.com/technology/ai/articles/dell-technologies-dell-senate-testimony-221307684.html?.tsrc=rss",
+   "time": "2026-12-17T22:13:07+00:00",
+   "ko": "델 상원 증언, AI 서버 수출 경로와 기소 가능성 드러나"
   },
   {
-   "ticker": "MU",
-   "title": "Bank of America dramatically resets Micron stock target for 2027",
+   "ticker": "NVDA",
+   "title": "Cisco's Jeetu Patel explains Nvidia's plan to rent chips abroad",
    "source": "Yahoo Finance",
-   "link": "https://www.thestreet.com/investing/stocks/bank-of-america-dramatically-cuts-micron-stock-target-2027?.tsrc=rss",
-   "time": "2026-12-16T22:17:00+00:00",
-   "ko": "BofA, 2027년 마이크론 목표가 대폭 조정"
+   "link": "https://finance.yahoo.com/video/ciscos-jeetu-patel-explains-nvidias-plan-to-rent-chips-abroad-221008350.html?.tsrc=rss",
+   "time": "2026-12-17T22:10:08+00:00",
+   "ko": "시스코 임원, 엔비디아의 해외 칩 임대 계획 설명"
+  },
+  {
+   "ticker": "AAPL",
+   "title": "CNBC’s Joe Terranova Says the Best Investors Can Hope for Right Now Is Market Stabilization",
+   "source": "Yahoo Finance",
+   "link": "https://247wallst.com/investing/2026/12/17/cnbcs-joe-terranova-says-the-best-investors-can-hope-for-right-now-is-market-stabilization/?.tsrc=rss",
+   "time": "2026-12-17T22:07:56+00:00",
+   "ko": "CNBC 진행자 \"지금은 시장 안정만 바라도 다행\""
   },
   {
    "ticker": "AMD",
-   "title": "Stock Market Today, Dec. 16: Nvidia Rises After Beijing Readout on Expanded Chip Exports",
+   "title": "Stock Market Today, Dec. 17: Nvidia Jumps on Renewed AI-Chip Demand Ahead of Micron Earnings",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-on-expanded-chip-exports/?.tsrc=rss",
-   "time": "2026-12-16T22:16:53+00:00",
-   "ko": "중국 측 발표로 반도체 수출 확대 기대, 엔비디아 상승"
+   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings/?.tsrc=rss",
+   "time": "2026-12-17T22:06:54+00:00",
+   "ko": "마이크론 실적 앞두고 AI 칩 수요 기대에 엔비디아 급등"
+  },
+  {
+   "ticker": "PLTR",
+   "title": "Palantir Soars 6% in AI Rally as Karp Says Sovereign AI Copycats’ Products “Will Never Work”",
+   "source": "Yahoo Finance",
+   "link": "https://www.tikr.com/blog/palantir-soars-6-in-ai-rally-as-karp-says-sovereign-ai-copycats-products-will-never-work?ref=yahoofinance&tlnk=yf-261217-x958wj2w&.tsrc=rss",
+   "time": "2026-12-17T22:04:45+00:00",
+   "ko": "팔란티어 6% 상승, CEO \"국가 AI 모방품은 안 통한다\""
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Perplexity CEO on new coding agent, enterprise expansions",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/video/perplexity-ceo-on-new-coding-agent-enterprise-expansions-220432367.html?.tsrc=rss",
+   "time": "2026-12-17T22:04:32+00:00",
+   "ko": "퍼플렉시티 CEO, 새 코딩 에이전트와 기업 확장"
+  },
+  {
+   "ticker": "META",
+   "title": "Nebius Soars 10% as Anthropic’s $17 Billion Chip Loan Talks Lift Neoclouds",
+   "source": "Yahoo Finance",
+   "link": "https://www.tikr.com/blog/nebius-soars-10-as-anthropics-17-billion-chip-loan-talks-lift-neoclouds?ref=yahoofinance&tlnk=yf-261217-4rm7gv4c&.tsrc=rss",
+   "time": "2026-12-17T22:04:00+00:00",
+   "ko": "앤트로픽의 170억 달러 칩 대출 협상 보도에 네비우스 10% 급등"
+  },
+  {
+   "ticker": "GOOGL",
+   "title": "Deepwater’s Munster Shifts From ‘Cautious To Cautiously Optimistic’ On Alphabet As Google Clamps Down On Rival AI Agents",
+   "source": "Yahoo Finance",
+   "link": "https://stocktwits.com/news-articles/markets/equity/deepwater-s-munster-shifts-from-cautious-to-cautiously-optimistic-on-alphabet-as-google-clamps-down-on-rival-ai-agents/cNdcurFRa2x?.tsrc=rss",
+   "time": "2026-12-17T22:01:18+00:00",
+   "ko": "딥워터 먼스터, 알파벳 전망을 '조심'에서 '조심스러운 낙관'으로"
   }
  ],
  "congress": {
   "filings": [
+   {
+    "name": "Hon. Scott H. Peters",
+    "district": "CA50",
+    "filed": "2026-12-16",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf"
+   },
+   {
+    "name": "Hon. Mark Messmer",
+    "district": "IN08",
+    "filed": "2026-12-16",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037968.pdf"
+   },
+   {
+    "name": "Hon. Grace Meng",
+    "district": "NY06",
+    "filed": "2026-12-16",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20021826.pdf"
+   },
    {
     "name": "Hon. William R. Timmons IV",
     "district": "SC04",
@@ -2247,24 +2282,6 @@
     "district": "VA05",
     "filed": "2026-12-08",
     "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037974.pdf"
-   },
-   {
-    "name": "Hon. Maria Elvira Salazar",
-    "district": "FL27",
-    "filed": "2026-12-08",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037940.pdf"
-   },
-   {
-    "name": "Hon. Carol Devine Miller",
-    "district": "WV01",
-    "filed": "2026-12-07",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037987.pdf"
-   },
-   {
-    "name": "Hon. Daniel Goldman",
-    "district": "NY10",
-    "filed": "2026-12-07",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037942.pdf"
    }
   ],
   "pelosi": [
@@ -2275,29 +2292,29 @@
     "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037991.pdf"
    }
   ],
-  "since": "2026-11-16"
+  "since": "2026-11-17"
  },
  "summary": [
-  "12/16 미국은 반도체가 이끌며 나스닥 +1.48%, S&P500 +1.17%로 사흘 만에 반등했어요. 반도체지수는 +5.99%.",
-  "애플·마이크론의 85억 달러 메모리 협력과 대중국 반도체 수출 완화 기대가 겹쳤어요. 마이크론 +7.9%, AMD +9.3%.",
-  "다만 1월 금리 인상 확률이 80%대이고 유가도 3% 올라, 오늘 밤 마이크론 실적이 다음 고비예요."
+  "12/17 미국은 나스닥 +4.14%, S&P500 +3.19%로 크게 올랐어요. 반도체지수는 +8.65%로 이틀 새 15% 가까이 반등했어요.",
+  "엔비디아 +11.75%, AMD +11.6%. 마이크론의 HBM 공장 계획과 삼성의 텍사스 투자 확대 보도로 AI 투자 믿음이 살아났어요.",
+  "다만 마이크론은 실적 발표 뒤 시간외에서 밀렸고, 10년물 금리 4.97%·유가 80달러로 금리 부담은 그대로예요."
  ],
  "night": {
   "candidates": [
    {
     "symbol": "MU",
-    "reason": "오늘 장 마감 후 실적. 어제 +7.9%라 기대가 이미 많이 반영됐어요",
-    "close": 801.79
+    "reason": "좋은 실적에도 시간외 하락. 정규장에서 얼마나 밀리는지",
+    "close": 859.81
    },
    {
     "symbol": "NVDA",
-    "reason": "과매도 반등 신호. 러트닉 장관 청문회(수출 허가) 결과 확인",
-    "close": 123.28
+    "reason": "+11.75% 급등 다음 날, 차익 매물이 나오는지",
+    "close": 137.77
    },
    {
     "symbol": "AVGO",
-    "reason": "20일 신고가 돌파, 스페이스X 맞춤 칩 협력 보도",
-    "close": 360.68
+    "reason": "20일 신고가 돌파가 이어지는지",
+    "close": 389.05
    }
   ],
   "rules": [
@@ -2307,7 +2324,7 @@
    "장 시작 직후 15분은 지켜보기만 해요. 급등 추격은 하지 않아요.",
    "주문은 항상 직접 해요. 자동 주문은 쓰지 않아요."
   ],
-  "note": "12/16 종가 기준 지켜볼 후보예요. 매수 추천이 아니고, 주문은 직접 해요. 밤 11시 55분에 시가 돌파 스캔 결과를 단타 스캐너 페이지에 올려요."
+  "note": "12/17 종가 기준 지켜볼 후보예요. 매수 추천이 아니고, 주문은 직접 해요. 밤 11시 55분에 시가 돌파 스캔 결과를 단타 스캐너 페이지에 올려요."
  },
  "notes": [],
  "disclaimer": "참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요."
