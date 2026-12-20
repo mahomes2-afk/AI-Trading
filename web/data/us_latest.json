@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-17T22:44:58+00:00",
- "as_of": "2026-12-17 close",
+ "updated_at": "2026-12-20T22:45:15+00:00",
+ "as_of": "2026-12-18 close",
  "watchlist": [
   "NVDA",
   "MU",
@@ -198,6 +198,25 @@
     "cik": "0000723125",
     "rows": [
      {
+      "end": "2026-12-03",
+      "start": "2026-09-04",
+      "fiscal": "Q1 2027",
+      "derived": false,
+      "revenue": 63613000000,
+      "gross_profit": 55165000000,
+      "operating_income": 52763000000,
+      "net_income": 47211000000,
+      "eps_diluted": 41.19,
+      "gross_margin": 86.7,
+      "operating_margin": 82.9,
+      "net_margin": 74.2,
+      "revenue_yoy": 366.3,
+      "net_income_yoy": 801.0,
+      "eps_yoy": 795.4,
+      "filed": "2026-12-18",
+      "form": "10-Q"
+     },
+     {
       "end": "2026-09-03",
       "start": "2026-05-29",
       "fiscal": "Q4 2026",
@@ -270,7 +289,7 @@
       "revenue_yoy": 56.7,
       "net_income_yoy": 180.2,
       "eps_yoy": 175.4,
-      "filed": "2025-12-18",
+      "filed": "2026-12-18",
       "form": "10-Q"
      },
      {
@@ -291,31 +310,12 @@
       "eps_yoy": 249.4,
       "filed": "2026-10-09",
       "form": "10-K"
-     },
-     {
-      "end": "2025-05-29",
-      "start": "2025-02-28",
-      "fiscal": "Q3 2025",
-      "derived": false,
-      "revenue": 9301000000,
-      "gross_profit": 3508000000,
-      "operating_income": 2169000000,
-      "net_income": 1885000000,
-      "eps_diluted": 1.68,
-      "gross_margin": 37.7,
-      "operating_margin": 23.3,
-      "net_margin": 20.3,
-      "revenue_yoy": 36.6,
-      "net_income_yoy": 467.8,
-      "eps_yoy": 460.0,
-      "filed": "2026-06-25",
-      "form": "10-Q"
      }
     ],
     "ttm": {
-     "revenue": 133188000000,
-     "net_income": 84969000000,
-     "eps_diluted": 74.33
+     "revenue": 183158000000,
+     "net_income": 126940000000,
+     "eps_diluted": 110.92
     },
     "concepts": {
      "revenue": [
@@ -342,11 +342,11 @@
    },
    "filings": {
     "report": {
-     "form": "10-K",
-     "filed": "2026-10-09",
-     "period": "2026-09-03",
-     "accession": "0000723125-26-000023",
-     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"
+     "form": "10-Q",
+     "filed": "2026-12-18",
+     "period": "2026-12-03",
+     "accession": "0000723125-26-000044",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm"
     },
     "earnings_8k": {
      "form": "8-K",
@@ -358,11 +358,11 @@
     }
    },
    "changes": [
-    "Quarter ending 2026-09-03 (derived from the 10-K): revenue $54.23B (+379.3% vs a year earlier), net income $37.70B (+1077.8%), diluted EPS $32.99 (+1065.7%).",
-    "Gross margin 86.8% (+2.2 points vs the quarter before).",
-    "Operating margin 80.7% (+0.3 points vs the quarter before).",
-    "Net margin 69.5% (+1.4 points vs the quarter before).",
-    "Revenue +30.8% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
+    "Quarter ending 2026-12-03: revenue $63.61B (+366.3% vs a year earlier), net income $47.21B (+801.0%), diluted EPS $41.19 (+795.4%).",
+    "Gross margin 86.7% (-0.1 points vs the quarter before).",
+    "Operating margin 82.9% (+2.2 points vs the quarter before).",
+    "Net margin 74.2% (+4.7 points vs the quarter before).",
+    "Revenue +17.3% vs the quarter before (many businesses are seasonal: compare with a year earlier first)."
    ],
    "note": null
   },
@@ -1944,76 +1944,67 @@
  "scan": {
   "hits": [
    {
-    "symbol": "MU",
+    "symbol": "NVDA",
     "setups": [
-     "20일 신고가 돌파"
+     "20일선 회복"
     ],
-    "price": 859.81,
-    "rsi": 60.3,
-    "close_date": "2026-12-17"
+    "price": 141.22,
+    "rsi": 46.1,
+    "close_date": "2026-12-18"
    },
    {
     "symbol": "AVGO",
     "setups": [
      "20일 신고가 돌파"
     ],
-    "price": 389.05,
-    "rsi": 67.1,
-    "close_date": "2026-12-17"
+    "price": 391.05,
+    "rsi": 67.5,
+    "close_date": "2026-12-18"
    },
    {
-    "symbol": "MSFT",
+    "symbol": "TSLA",
     "setups": [
-     "과매도 반등"
+     "20일선 회복"
     ],
-    "price": 439.2,
-    "rsi": 37.2,
-    "close_date": "2026-12-17"
+    "price": 393.33,
+    "rsi": 55.3,
+    "close_date": "2026-12-18"
+   },
+   {
+    "symbol": "AMD",
+    "setups": [
+     "20일 신고가 돌파"
+    ],
+    "price": 512.84,
+    "rsi": 57.5,
+    "close_date": "2026-12-18"
    },
    {
     "symbol": "META",
     "setups": [
      "20일 신고가 돌파"
     ],
-    "price": 703.8,
-    "rsi": 63.4,
-    "close_date": "2026-12-17"
-   },
-   {
-    "symbol": "GOOGL",
-    "setups": [
-     "20일선 회복"
-    ],
-    "price": 279.92,
-    "rsi": 47.6,
-    "close_date": "2026-12-17"
-   },
-   {
-    "symbol": "TSM",
-    "setups": [
-     "20일선 회복"
-    ],
-    "price": 357.07,
-    "rsi": 50.1,
-    "close_date": "2026-12-17"
-   },
-   {
-    "symbol": "ORCL",
-    "setups": [
-     "20일 신고가 돌파"
-    ],
-    "price": 120.01,
-    "rsi": 58.9,
-    "close_date": "2026-12-17"
+    "price": 712.46,
+    "rsi": 64.5,
+    "close_date": "2026-12-18"
    },
    {
     "symbol": "PLTR",
     "setups": [
      "20일 신고가 돌파"
     ],
-    "price": 194.8,
-    "rsi": 63.1,
-    "close_date": "2026-12-17"
+    "price": 204.26,
+    "rsi": 67.7,
+    "close_date": "2026-12-18"
+   },
+   {
+    "symbol": "ORCL",
+    "setups": [
+     "20일 신고가 돌파"
+    ],
+    "price": 120.46,
+    "rsi": 59.2,
+    "close_date": "2026-12-18"
    }
   ],
   "scanned": 12,
@@ -2021,178 +2012,190 @@
  },
  "moves": [
   {
-   "symbol": "NVDA",
-   "price": 137.77,
-   "pct": 11.75,
-   "moving": true
-  },
-  {
-   "symbol": "AMD",
-   "price": 507.18,
-   "pct": 11.6,
-   "moving": true
-  },
-  {
-   "symbol": "AVGO",
-   "price": 389.05,
-   "pct": 7.87,
-   "moving": true
-  },
-  {
    "symbol": "MU",
-   "price": 859.81,
-   "pct": 7.24,
-   "moving": true
-  },
-  {
-   "symbol": "TSM",
-   "price": 357.07,
-   "pct": 7.1,
-   "moving": true
-  },
-  {
-   "symbol": "ORCL",
-   "price": 120.01,
-   "pct": 6.75,
+   "price": 806.37,
+   "pct": -6.22,
    "moving": true
   },
   {
    "symbol": "PLTR",
-   "price": 194.8,
-   "pct": 6.47,
-   "moving": true
-  },
-  {
-   "symbol": "GOOGL",
-   "price": 279.92,
-   "pct": 5.23,
-   "moving": true
-  },
-  {
-   "symbol": "MSFT",
-   "price": 439.2,
-   "pct": 4.0,
-   "moving": true
-  },
-  {
-   "symbol": "META",
-   "price": 703.8,
-   "pct": 3.82,
+   "price": 204.26,
+   "pct": 4.86,
    "moving": true
   },
   {
    "symbol": "TSLA",
-   "price": 376.03,
-   "pct": 3.43,
+   "price": 393.33,
+   "pct": 4.6,
    "moving": true
   },
   {
+   "symbol": "MSFT",
+   "price": 452.15,
+   "pct": 2.95,
+   "moving": false
+  },
+  {
    "symbol": "AAPL",
-   "price": 328.73,
-   "pct": 0.66,
+   "price": 337.76,
+   "pct": 2.75,
+   "moving": false
+  },
+  {
+   "symbol": "NVDA",
+   "price": 141.22,
+   "pct": 2.5,
+   "moving": false
+  },
+  {
+   "symbol": "META",
+   "price": 712.46,
+   "pct": 1.23,
+   "moving": false
+  },
+  {
+   "symbol": "AMD",
+   "price": 512.84,
+   "pct": 1.12,
+   "moving": false
+  },
+  {
+   "symbol": "GOOGL",
+   "price": 282.49,
+   "pct": 0.92,
+   "moving": false
+  },
+  {
+   "symbol": "TSM",
+   "price": 355.06,
+   "pct": -0.56,
+   "moving": false
+  },
+  {
+   "symbol": "AVGO",
+   "price": 391.05,
+   "pct": 0.51,
+   "moving": false
+  },
+  {
+   "symbol": "ORCL",
+   "price": 120.46,
+   "pct": 0.37,
    "moving": false
   }
  ],
  "news": [
   {
-   "ticker": "AVGO",
-   "title": "Dow Jones Futures: Nasdaq, Nvidia Fly, Palantir Leads New Buys; Micron Falls Late Despite Strong Earnings",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/m/9fb619af-df1b-3b63-a8a9-e50c60331585/dow-jones-futures%3A-nasdaq%2C.html?.tsrc=rss",
-   "time": "2026-12-17T22:38:33+00:00",
-   "ko": "나스닥·엔비디아 급등, 마이크론은 좋은 실적에도 시간외 하락"
-  },
-  {
-   "ticker": "TSLA",
-   "title": "Elon Musk says owning a Tesla, or any car, will soon be optional",
-   "source": "Yahoo Finance",
-   "link": "https://www.thestreet.com/investing/stocks/elon-musk-says-owning-a-tesla-or-any-car-will-soon-be-optional?.tsrc=rss",
-   "time": "2026-12-17T22:33:00+00:00",
-   "ko": "머스크 \"곧 차를 소유하지 않아도 되는 시대\""
-  },
-  {
-   "ticker": "AVGO",
-   "title": "Stock Market Today, Dec. 17: SpaceX Rises as CEO Elon Musk Denies AI Chip Report",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-spacex-rises-as-ceo-elon-musk-denies-ai-chip-report/?.tsrc=rss",
-   "time": "2026-12-17T22:30:43+00:00",
-   "ko": "스페이스X 상승, 머스크는 AI 칩 보도 부인"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "There’s Only 1 Way Nvidia Gets Back to $5 Trillion. It Has Little to Do With AI.",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/17/there-s-only-1-way-nvidia-gets-back-to-usd5-trillion-it-has-little-to-do-with-ai/?.tsrc=rss",
-   "time": "2026-12-17T22:15:07+00:00",
-   "ko": "엔비디아가 시가총액 5조 달러로 돌아가는 방법"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Dell Technologies (DELL) Senate Testimony Exposed AI Server Export Channels And Looming Indictments",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/dell-technologies-dell-senate-testimony-221307684.html?.tsrc=rss",
-   "time": "2026-12-17T22:13:07+00:00",
-   "ko": "델 상원 증언, AI 서버 수출 경로와 기소 가능성 드러나"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Cisco's Jeetu Patel explains Nvidia's plan to rent chips abroad",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/video/ciscos-jeetu-patel-explains-nvidias-plan-to-rent-chips-abroad-221008350.html?.tsrc=rss",
-   "time": "2026-12-17T22:10:08+00:00",
-   "ko": "시스코 임원, 엔비디아의 해외 칩 임대 계획 설명"
-  },
-  {
    "ticker": "AAPL",
-   "title": "CNBC’s Joe Terranova Says the Best Investors Can Hope for Right Now Is Market Stabilization",
+   "title": "We Decoded Robert Kiyosaki’s Cryptic Post After His Crypto Exit",
    "source": "Yahoo Finance",
-   "link": "https://247wallst.com/investing/2026/12/17/cnbcs-joe-terranova-says-the-best-investors-can-hope-for-right-now-is-market-stabilization/?.tsrc=rss",
-   "time": "2026-12-17T22:07:56+00:00",
-   "ko": "CNBC 진행자 \"지금은 시장 안정만 바라도 다행\""
+   "link": "https://beincrypto.com/robert-kiyosaki-cryptic-x-post-decoded-crypto-exit/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "time": "2026-12-20T22:09:08+00:00",
+   "ko": "기요사키의 암호화폐 처분 글 해석"
   },
   {
-   "ticker": "AMD",
-   "title": "Stock Market Today, Dec. 17: Nvidia Jumps on Renewed AI-Chip Demand Ahead of Micron Earnings",
+   "ticker": "MU",
+   "title": "Micron CEO drops a bombshell after Micron’s huge earnings beat",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings/?.tsrc=rss",
-   "time": "2026-12-17T22:06:54+00:00",
-   "ko": "마이크론 실적 앞두고 AI 칩 수요 기대에 엔비디아 급등"
-  },
-  {
-   "ticker": "PLTR",
-   "title": "Palantir Soars 6% in AI Rally as Karp Says Sovereign AI Copycats’ Products “Will Never Work”",
-   "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/palantir-soars-6-in-ai-rally-as-karp-says-sovereign-ai-copycats-products-will-never-work?ref=yahoofinance&tlnk=yf-261217-x958wj2w&.tsrc=rss",
-   "time": "2026-12-17T22:04:45+00:00",
-   "ko": "팔란티어 6% 상승, CEO \"국가 AI 모방품은 안 통한다\""
+   "link": "https://www.thestreet.com/investing/stocks/mu-micron-ceo-sanjay-mehrotra-says-data-center-demand-is-stronger-than-the-company-projected?.tsrc=rss",
+   "time": "2026-12-20T21:40:56+00:00",
+   "ko": "마이크론 CEO, 실적 발표 뒤 '공급 부족 계속' 강조"
   },
   {
    "ticker": "NVDA",
-   "title": "Perplexity CEO on new coding agent, enterprise expansions",
+   "title": "SpaceX's 2 Biggest AI Customers Pay It Billions of Dollars a Year. Here's What Happens to the Stock if AI Spending Stalls.",
    "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/video/perplexity-ceo-on-new-coding-agent-enterprise-expansions-220432367.html?.tsrc=rss",
-   "time": "2026-12-17T22:04:32+00:00",
-   "ko": "퍼플렉시티 CEO, 새 코딩 에이전트와 기업 확장"
+   "link": "https://www.fool.com/investing/2026/12/20/spacexs-2-biggest-ai-customers-pay-it-billions-of-dollars-a-year-heres-what-happens-to-the-stock-if-ai-spending-stalls/?.tsrc=rss",
+   "time": "2026-12-20T21:20:02+00:00",
+   "ko": "스페이스X의 두 큰 AI 고객이 내는 돈"
   },
   {
-   "ticker": "META",
-   "title": "Nebius Soars 10% as Anthropic’s $17 Billion Chip Loan Talks Lift Neoclouds",
+   "ticker": "NVDA",
+   "title": "Nvidia (NVDA) Unveils AI Chip Revenue Sharing As Senate Passes Export Curbs",
    "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/nebius-soars-10-as-anthropics-17-billion-chip-loan-talks-lift-neoclouds?ref=yahoofinance&tlnk=yf-261217-4rm7gv4c&.tsrc=rss",
-   "time": "2026-12-17T22:04:00+00:00",
-   "ko": "앤트로픽의 170억 달러 칩 대출 협상 보도에 네비우스 10% 급등"
+   "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-nvda-unveils-ai-chip-210703562.html?.tsrc=rss",
+   "time": "2026-12-20T21:07:03+00:00",
+   "ko": "엔비디아 AI 칩 수익 공유안 공개, 상원은 수출 규제 통과"
   },
   {
    "ticker": "GOOGL",
-   "title": "Deepwater’s Munster Shifts From ‘Cautious To Cautiously Optimistic’ On Alphabet As Google Clamps Down On Rival AI Agents",
+   "title": "Musk: “All Signs Suggest” Grok 4.9 “Will Be Strong,” Due in About a Month. Anthropic Should Watch January",
    "source": "Yahoo Finance",
-   "link": "https://stocktwits.com/news-articles/markets/equity/deepwater-s-munster-shifts-from-cautious-to-cautiously-optimistic-on-alphabet-as-google-clamps-down-on-rival-ai-agents/cNdcurFRa2x?.tsrc=rss",
-   "time": "2026-12-17T22:01:18+00:00",
-   "ko": "딥워터 먼스터, 알파벳 전망을 '조심'에서 '조심스러운 낙관'으로"
+   "link": "https://www.tikr.com/blog/musk-all-signs-suggest-grok-4-9-will-be-strong-due-in-about-a-month-anthropic-should-watch-january?ref=yahoofinance&tlnk=yf-261220-jhr3xwjw&.tsrc=rss",
+   "time": "2026-12-20T21:04:55+00:00",
+   "ko": "머스크 \"그록 4.9 강할 것, 한 달 뒤 출시\""
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Warren Buffett Said Pricing Power Is What Matters Most. These 3 Consumer Stocks Have Plenty of It.",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/20/warren-buffett-said-pricing-power-is-what-matters-most-these-3-consumer-stocks-have-plenty-of-it/?.tsrc=rss",
+   "time": "2026-12-20T20:50:02+00:00",
+   "ko": "버핏이 중시한 가격 결정력, 소비재 3종목"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "NuScale Stock Has Lost About 80% in 2026. Here's the Price I Expect at the End of 2027.",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/20/nuscale-stock-has-lost-about-80-in-2026-here-s-the-price-i-expect-at-the-end-of-2027/?.tsrc=rss",
+   "time": "2026-12-20T20:47:02+00:00",
+   "ko": "뉴스케일 올해 약 80% 하락, 2027년 말 예상 주가"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Unresolved questions orbit Kazakhstan’s Data Center Valley megaproject",
+   "source": "Yahoo Finance",
+   "link": "http://www.intellinews.com/unresolved-questions-orbit-kazakhstans-data-center-valley-megaproject/?.tsrc=rss",
+   "time": "2026-12-20T20:21:15+00:00",
+   "ko": "카자흐스탄 데이터센터 대형 사업의 남은 의문"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "The \"Magnificent Seven\" Ranked: Which Stocks to Buy and Which to Avoid in 2027",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/20/magnificent-seven-ranked-stocks-buy-and-which-avoid-in-2027/?.tsrc=rss",
+   "time": "2026-12-20T20:05:01+00:00",
+   "ko": "빅테크 7종목, 2027년 살 것과 피할 것"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "2 Space Stocks That Have Lost More Than Half Their Value Since May. I Think Both Are Worth Owning Through 2030.",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/20/2-space-stocks-that-have-lost-more-than-half-their-value-since-may-i-think-both-are-worth-owning-through-2030/?.tsrc=rss",
+   "time": "2026-12-20T19:43:01+00:00",
+   "ko": "5월 이후 반토막 난 우주주 2종목"
+  },
+  {
+   "ticker": "MU",
+   "title": "AI Has “Just Elongated the Cycle” for Memory, per Bloomberg Intelligence. Micron Hasn’t Escaped the Boom and Bust",
+   "source": "Yahoo Finance",
+   "link": "https://www.tikr.com/blog/ai-has-just-elongated-the-cycle-for-memory-per-bloomberg-intelligence-micron-hasnt-escaped-the-boom-and-bust?ref=yahoofinance&tlnk=yf-261220-m9h524x9&.tsrc=rss",
+   "time": "2026-12-20T19:21:41+00:00",
+   "ko": "블룸버그 \"AI가 메모리 호황을 길게 늘렸다\""
+  },
+  {
+   "ticker": "META",
+   "title": "“Close to a Trillion Dollars” of AI Debt Is Coming. Oracle and CoreWeave Will Pay Up to Get Theirs",
+   "source": "Yahoo Finance",
+   "link": "https://www.tikr.com/blog/close-to-a-trillion-dollars-of-ai-debt-is-coming-oracle-and-coreweave-will-pay-up-to-get-theirs?ref=yahoofinance&tlnk=yf-261220-c83mr8p3&.tsrc=rss",
+   "time": "2026-12-20T19:21:03+00:00",
+   "ko": "AI 부채 1조 달러 다가와, 오라클·코어위브 부담"
   }
  ],
  "congress": {
   "filings": [
+   {
+    "name": "Hon. Thomas H. Kean Jr",
+    "district": "NJ07",
+    "filed": "2026-12-17",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf"
+   },
+   {
+    "name": "Hon. Steve Cohen",
+    "district": "TN09",
+    "filed": "2026-12-17",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038013.pdf"
+   },
    {
     "name": "Hon. Scott H. Peters",
     "district": "CA50",
@@ -2270,18 +2273,6 @@
     "district": "MA04",
     "filed": "2026-12-10",
     "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036867.pdf"
-   },
-   {
-    "name": "Hon. Steve Cohen",
-    "district": "TN09",
-    "filed": "2026-12-08",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037975.pdf"
-   },
-   {
-    "name": "Hon. John J Mr McGuire III",
-    "district": "VA05",
-    "filed": "2026-12-08",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037974.pdf"
    }
   ],
   "pelosi": [
@@ -2292,29 +2283,29 @@
     "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037991.pdf"
    }
   ],
-  "since": "2026-11-17"
+  "since": "2026-11-20"
  },
  "summary": [
-  "12/17 미국은 나스닥 +4.14%, S&P500 +3.19%로 크게 올랐어요. 반도체지수는 +8.65%로 이틀 새 15% 가까이 반등했어요.",
-  "엔비디아 +11.75%, AMD +11.6%. 마이크론의 HBM 공장 계획과 삼성의 텍사스 투자 확대 보도로 AI 투자 믿음이 살아났어요.",
-  "다만 마이크론은 실적 발표 뒤 시간외에서 밀렸고, 10년물 금리 4.97%·유가 80달러로 금리 부담은 그대로예요."
+  "12/18 미국은 사흘째 올랐어요. 나스닥 +1.92%, S&P500 +1.46%, 11개 업종이 모두 올랐어요.",
+  "테슬라·팔란티어 등 대형주가 이끌었고 반도체지수는 +0.14%로 쉬었어요.",
+  "마이크론은 실적이 좋았지만 다음 분기 전망 실망으로 −6.22%. 이번 주는 23일 PCE 물가, 24일 조기 폐장, 25일 휴장이에요."
  ],
  "night": {
   "candidates": [
    {
     "symbol": "MU",
-    "reason": "좋은 실적에도 시간외 하락. 정규장에서 얼마나 밀리는지",
-    "close": 859.81
+    "reason": "좋은 실적에도 −6.2%. 낙폭을 되찾는지",
+    "close": 806.37
    },
    {
-    "symbol": "NVDA",
-    "reason": "+11.75% 급등 다음 날, 차익 매물이 나오는지",
-    "close": 137.77
+    "symbol": "PLTR",
+    "reason": "+4.9%로 20일 신고가 돌파가 이어지는지",
+    "close": 204.26
    },
    {
-    "symbol": "AVGO",
-    "reason": "20일 신고가 돌파가 이어지는지",
-    "close": 389.05
+    "symbol": "TSLA",
+    "reason": "+4.6%로 20일선을 되찾은 뒤 흐름",
+    "close": 393.33
    }
   ],
   "rules": [
@@ -2324,7 +2315,7 @@
    "장 시작 직후 15분은 지켜보기만 해요. 급등 추격은 하지 않아요.",
    "주문은 항상 직접 해요. 자동 주문은 쓰지 않아요."
   ],
-  "note": "12/17 종가 기준 지켜볼 후보예요. 매수 추천이 아니고, 주문은 직접 해요. 밤 11시 55분에 시가 돌파 스캔 결과를 단타 스캐너 페이지에 올려요."
+  "note": "12/18 종가 기준 지켜볼 후보예요. 매수 추천이 아니고, 주문은 직접 해요. 밤 11시 55분에 시가 돌파 스캔 결과를 단타 스캐너 페이지에 올려요."
  },
  "notes": [],
  "disclaimer": "참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요."
