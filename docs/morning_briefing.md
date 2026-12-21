@@ -94,3 +94,7 @@
 - 사용자 PC가 평일 18:30에 `scripts/kiwoom_collect.py` 로 조회만 해서 `kiwoom-data` 브랜치의 `web/data/kiwoom/latest.json` 에 올려요(PC가 꺼져 있었으면 켜질 때).
 - 아침 브리핑은 이 파일을 먼저 읽어요: `git fetch origin kiwoom-data:refs/remotes/origin/kiwoom-data` 후 `git show origin/kiwoom-data:web/data/kiwoom/latest.json`. `date` 가 직전 거래일이 맞으면 종가·등락률·5일선·200일선·거래량 배수, 종목별 외국인·기관 순매수(investors, 주식 수), 외국인·기관 매매 상위(flows_top), 외인 연속 매매(foreign_streak), 등락률 상위(top_gainers), 거래대금 상위(top_value)를 그대로 써요. 날짜가 오래됐으면 야후·언론으로 채우고 "키움 데이터 없음(PC 미실행)"이라고 적어요.
 - PER·PBR·ROE: 키움 값(info, 지난 결산 기준)과 우리 계산(최근 분기 연환산, DART)을 함께 적고, 버핏 판단은 둘 중 더 보수적인 쪽(PER·PBR 높은 쪽, ROE 낮은 쪽)으로 해요.
+
+## 13. 표현 규칙 (사용자 요청 2026-12-21)
+- 경제 흐름 보고서, 브리핑, 사이트 문구에서 "주식에 좋아요 / 불리해요 / 도움이 돼요 / 부담이에요" 같은 말 대신 "주가 상승 요인 / 주가 하락 요인"처럼 **상승·하락**으로 써요.
+- 예: "금리가 오르면 주식엔 불리해요" → "금리가 오르면 주가 하락 요인이에요".
