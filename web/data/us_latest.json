@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-21T22:44:48+00:00",
- "as_of": "2026-12-21 close",
+ "updated_at": "2026-12-22T22:44:37+00:00",
+ "as_of": "2026-12-22 close",
  "watchlist": [
   "NVDA",
   "MU",
@@ -1944,40 +1944,13 @@
  "scan": {
   "hits": [
    {
-    "symbol": "AVGO",
-    "setups": [
-     "20일 신고가 돌파"
-    ],
-    "price": 399.79,
-    "rsi": 69.3,
-    "close_date": "2026-12-21"
-   },
-   {
     "symbol": "META",
     "setups": [
      "20일 신고가 돌파"
     ],
-    "price": 722.49,
-    "rsi": 66.3,
-    "close_date": "2026-12-21"
-   },
-   {
-    "symbol": "PLTR",
-    "setups": [
-     "20일 신고가 돌파"
-    ],
-    "price": 207.04,
-    "rsi": 68.9,
-    "close_date": "2026-12-21"
-   },
-   {
-    "symbol": "ORCL",
-    "setups": [
-     "20일 신고가 돌파"
-    ],
-    "price": 120.98,
-    "rsi": 59.6,
-    "close_date": "2026-12-21"
+    "price": 732.04,
+    "rsi": 67.8,
+    "close_date": "2026-12-22"
    }
   ],
   "scanned": 12,
@@ -1985,178 +1958,196 @@
  },
  "moves": [
   {
-   "symbol": "GOOGL",
-   "price": 290.16,
-   "pct": 2.72,
-   "moving": false
-  },
-  {
-   "symbol": "AVGO",
-   "price": 399.79,
-   "pct": 2.42,
-   "moving": false
-  },
-  {
    "symbol": "AMD",
-   "price": 504.94,
-   "pct": -1.54,
-   "moving": false
+   "price": 475.64,
+   "pct": -5.8,
+   "moving": true
   },
   {
-   "symbol": "MSFT",
-   "price": 458.76,
-   "pct": 1.46,
-   "moving": false
-  },
-  {
-   "symbol": "META",
-   "price": 722.49,
-   "pct": 1.41,
-   "moving": false
-  },
-  {
-   "symbol": "PLTR",
-   "price": 207.04,
-   "pct": 1.36,
-   "moving": false
-  },
-  {
-   "symbol": "AAPL",
-   "price": 342.01,
-   "pct": 1.26,
-   "moving": false
-  },
-  {
-   "symbol": "TSM",
-   "price": 358.04,
-   "pct": 0.84,
-   "moving": false
+   "symbol": "NVDA",
+   "price": 134.93,
+   "pct": -4.6,
+   "moving": true
   },
   {
    "symbol": "MU",
-   "price": 800.0,
-   "pct": -0.79,
-   "moving": false
+   "price": 773.91,
+   "pct": -3.26,
+   "moving": true
   },
   {
-   "symbol": "TSLA",
-   "price": 391.54,
-   "pct": -0.46,
+   "symbol": "TSM",
+   "price": 347.09,
+   "pct": -3.06,
+   "moving": true
+  },
+  {
+   "symbol": "AVGO",
+   "price": 388.94,
+   "pct": -2.71,
    "moving": false
   },
   {
    "symbol": "ORCL",
-   "price": 120.98,
-   "pct": 0.43,
+   "price": 118.06,
+   "pct": -2.41,
    "moving": false
   },
   {
-   "symbol": "NVDA",
-   "price": 141.44,
+   "symbol": "META",
+   "price": 732.04,
+   "pct": 1.32,
+   "moving": false
+  },
+  {
+   "symbol": "PLTR",
+   "price": 205.75,
+   "pct": -0.62,
+   "moving": false
+  },
+  {
+   "symbol": "TSLA",
+   "price": 392.16,
    "pct": 0.16,
+   "moving": false
+  },
+  {
+   "symbol": "AAPL",
+   "price": 341.54,
+   "pct": -0.14,
+   "moving": false
+  },
+  {
+   "symbol": "GOOGL",
+   "price": 289.92,
+   "pct": -0.08,
+   "moving": false
+  },
+  {
+   "symbol": "MSFT",
+   "price": 458.91,
+   "pct": 0.03,
    "moving": false
   }
  ],
  "news": [
   {
    "ticker": "GOOGL",
-   "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
+   "title": "Stock Market Today, Dec. 22: Anthropic Falls Amid Tighter AI Chip Export Limits",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/?.tsrc=rss",
-   "time": "2026-12-21T22:20:15+00:00",
-   "ko": "알파벳, 제미나이 호평에 상승"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "If a Stock Market Crash Is Coming, Warren Buffett Said This Is the No. 1 Move Investors Should Make",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/21/if-a-stock-market-crash-is-coming-warren-buffett-said-this-is-the-no-1-move-investors-should-make/?.tsrc=rss",
-   "time": "2026-12-21T22:20:01+00:00",
-   "ko": "폭락이 온다면 버핏이 말한 첫 번째 행동"
-  },
-  {
-   "ticker": "MU",
-   "title": "Micron Is Moving Beyond Memory Chips Into Custom HBM. Here's Why It Matters.",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/21/micron-moving-beyond-memory-chips-custom-hbm-why-matters/?.tsrc=rss",
-   "time": "2026-12-21T22:09:02+00:00",
-   "ko": "마이크론, 맞춤형 HBM으로 사업 넓혀"
-  },
-  {
-   "ticker": "MU",
-   "title": "Data Centers Are “Not Building Fast Enough” for Micron, and an 87% Margin Can’t Fix It",
-   "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/data-centers-are-not-building-fast-enough-for-micron-and-an-87-margin-cant-fix-it?ref=yahoofinance&tlnk=yf-261221-x3hrfgg8&.tsrc=rss",
-   "time": "2026-12-21T22:06:29+00:00",
-   "ko": "마이크론 \"데이터센터가 충분히 빨리 안 지어져\""
-  },
-  {
-   "ticker": "AVGO",
-   "title": "Is KLA (KLAC) Still Undervalued On Its New Board Appointment?",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/kla-klac-still-undervalued-board-220627776.html?.tsrc=rss",
-   "time": "2026-12-21T22:06:27+00:00",
-   "ko": "KLA, 새 이사 선임 뒤에도 저평가일까"
-  },
-  {
-   "ticker": "MSFT",
-   "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crises —then cashing in on it",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-blasts-ai-labs-215548637.html?.tsrc=rss",
-   "time": "2026-12-21T21:55:48+00:00",
-   "ko": "MS CEO, AI 회사들의 보안 위기 책임 비판"
+   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/?.tsrc=rss",
+   "time": "2026-12-22T22:28:02+00:00",
+   "ko": "반도체 수출 규제 강화 속 앤트로픽 하락 (Claude를 만든 회사 소식이라 이해관계가 있어요)"
   },
   {
    "ticker": "AAPL",
-   "title": "From $1,000 to More Than $12,000 in a Decade: Apple’s Run Continues, With Shares Up More Than 20% in 2026",
+   "title": "Why Apple Remains Matt Maley’s Favorite Big Tech Stock",
    "source": "Yahoo Finance",
-   "link": "https://247wallst.com/investing/2026/12/21/from-1000-to-more-than-12000-in-a-decade-apples-run-continues-with-shares-up-more-than-20-in-2026/?.tsrc=rss",
-   "time": "2026-12-21T21:51:48+00:00",
-   "ko": "애플, 10년 새 1,000달러가 1만2,000달러로"
-  },
-  {
-   "ticker": "MSFT",
-   "title": "Cloudflare Soars 6% as Microsoft CEO Warns AI Cyber Costs Could Be a “Permanent Tax”",
-   "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/cloudflare-soars-6-as-microsoft-ceo-warns-ai-cyber-costs-could-be-a-permanent-tax?ref=yahoofinance&tlnk=yf-261221-4q2f7fh3&.tsrc=rss",
-   "time": "2026-12-21T21:50:35+00:00",
-   "ko": "클라우드플레어 6% 급등, 'AI 보안 비용 계속될 것'"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Cathie Wood Is Selling Palantir. Is the AI Stock Still a Buy for 2027?",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/21/cathie-wood-selling-palantir-is-ai-stock-still-buy-2027/?.tsrc=rss",
-   "time": "2026-12-21T21:50:01+00:00",
-   "ko": "캐시 우드, 팔란티어 매도"
+   "link": "https://finance.yahoo.com/video/why-apple-remains-matt-maley-222130436.html?.tsrc=rss",
+   "time": "2026-12-22T22:21:30+00:00",
+   "ko": "매트 말리가 애플을 가장 좋아하는 이유"
   },
   {
    "ticker": "GOOGL",
-   "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 on the same day OpenAI debuts new model",
+   "title": "Brookfield sells $3B hydropower stake as PJM grid shortfall deepens - Bloomberg",
    "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/article/anthropic-launches-claude-opus-56-and-sonnet-56-on-the-same-day-openai-debuts-new-model-214847850.html?.tsrc=rss",
-   "time": "2026-12-21T21:48:47+00:00",
-   "ko": "앤트로픽, 오퍼스·소넷 5.6 출시 (Claude를 만든 회사 소식이라 이해관계가 있어요)"
+   "link": "https://finance.yahoo.com/energy/articles/brookfield-sells-3b-hydropower-stake-220810891.html?.tsrc=rss",
+   "time": "2026-12-22T22:08:10+00:00",
+   "ko": "브룩필드, 30억 달러 수력발전 지분 매각, 전력망 부족 심화"
   },
   {
-   "ticker": "MU",
-   "title": "Why Sandisk Stock Is Still Going Down",
+   "ticker": "TSLA",
+   "title": "Is Rivian the Next Tesla -- or the Next Lucid? 1 Number Will Decide.",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/21/why-sandisk-stock-is-still-going-down/?.tsrc=rss",
-   "time": "2026-12-21T21:44:23+00:00",
-   "ko": "샌디스크 주가가 계속 내리는 이유"
+   "link": "https://www.fool.com/investing/2026/12/22/is-rivian-the-next-tesla-or-the-next-lucid-1-number-will-decide/?.tsrc=rss",
+   "time": "2026-12-22T21:50:02+00:00",
+   "ko": "리비안, 다음 테슬라일까 루시드일까"
+  },
+  {
+   "ticker": "TSLA",
+   "title": "Tesla applies for a permit to test its autonomous vehicles in California. Can it compete with Waymo and Zoox?",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/technology/ai/articles/tesla-applied-permit-test-autonomous-214724020.html?.tsrc=rss",
+   "time": "2026-12-22T21:47:24+00:00",
+   "ko": "테슬라, 캘리포니아 자율주행 시험 허가 신청"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Prediction: Here's the Corning Stock Price I Expect When 2027 Ends",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/22/prediction-here-s-the-corning-stock-price-i-expect-when-2027-ends/?.tsrc=rss",
+   "time": "2026-12-22T21:37:02+00:00",
+   "ko": "코닝 2027년 말 예상 주가"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "3 Reasons Netflix Could Bounce Back in 2027",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/22/3-reasons-netflix-could-bounce-back-in-2027/?.tsrc=rss",
+   "time": "2026-12-22T21:37:02+00:00",
+   "ko": "넷플릭스가 2027년에 반등할 3가지 이유"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Update: Wall Street Snaps 4-Day Rally Amid Looming Chip Export Curbs",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-snaps-4-day-213658641.html?.tsrc=rss",
+   "time": "2026-12-22T21:36:58+00:00",
+   "ko": "반도체 수출 규제에 뉴욕증시 나흘 상승 마감"
   },
   {
    "ticker": "AAPL",
-   "title": "Cybersecurity firm warns iPhone users to act now to avoid hacks",
+   "title": "The Firm Behind American Funds Runs a $38 Billion Dividend ETF. It Has Beaten the S&P 500 Since Its 2022 Launch.",
    "source": "Yahoo Finance",
-   "link": "https://www.thestreet.com/crypto/markets/cybersecurity-firm-warns-iphone-users-to-act-now-to-avoid-hacks?.tsrc=rss",
-   "time": "2026-12-21T21:37:36+00:00",
-   "ko": "보안 회사, 아이폰 사용자에 해킹 주의 경고"
+   "link": "https://247wallst.com/investing/etf/2026/12/22/the-firm-behind-american-funds-runs-a-38-billion-dividend-etf-it-has-beaten-the-sp-500-since-its-2022-launch/?.tsrc=rss",
+   "time": "2026-12-22T21:33:21+00:00",
+   "ko": "아메리칸펀드 운용사의 380억 달러 배당 ETF"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Nasdaq tanks, Nvidia slides as new China chip export rules spook investors",
+   "source": "Yahoo Finance",
+   "link": "https://nypost.com/2026/12/22/business/nasdaq-tanks-nvidia-slides-as-new-china-chip-export-rules-spook-investors/?.tsrc=rss",
+   "time": "2026-12-22T21:32:04+00:00",
+   "ko": "중국 반도체 수출 규제에 나스닥·엔비디아 하락"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "How major US stock indexes fared Tuesday 12/22/2026",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212427266.html?.tsrc=rss",
+   "time": "2026-12-22T21:24:27+00:00",
+   "ko": "12/22 미국 주요 지수 결과"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Chipmakers Were Hit By Congress' AI Export Control Bills. Stocks Ended a Four-Day Rally and Fell.",
+   "source": "Yahoo Finance",
+   "link": "https://www.ibtimes.com/stocks-fall-ai-export-controls-nvidia-credit-downgrade-3811224?.tsrc=rss",
+   "time": "2026-12-22T21:24:07+00:00",
+   "ko": "의회의 AI 수출 통제 법안에 반도체주 타격"
   }
  ],
  "congress": {
   "filings": [
+   {
+    "name": "Hon. Jared Moskowitz",
+    "district": "FL23",
+    "filed": "2026-12-21",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037985.pdf"
+   },
+   {
+    "name": "Hon. Dan Newhouse",
+    "district": "WA04",
+    "filed": "2026-12-18",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038037.pdf"
+   },
+   {
+    "name": "Hon. John James",
+    "district": "MI10",
+    "filed": "2026-12-18",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036884.pdf"
+   },
    {
     "name": "Hon. Thomas H. Kean Jr",
     "district": "NJ07",
@@ -2168,6 +2159,12 @@
     "district": "TN09",
     "filed": "2026-12-17",
     "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038013.pdf"
+   },
+   {
+    "name": "Hon. David Kustoff",
+    "district": "TN08",
+    "filed": "2026-12-16",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116452.pdf"
    },
    {
     "name": "Hon. Scott H. Peters",
@@ -2206,79 +2203,48 @@
     "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037978.pdf"
    },
    {
-    "name": "Hon. Rudy C. Yakym III",
-    "district": "IN02",
+    "name": "Hon. Nicole Malliotakis",
+    "district": "NY11",
     "filed": "2026-12-14",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038041.pdf"
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116449.pdf"
    },
    {
-    "name": "Hon. Suzan K. DelBene",
-    "district": "WA01",
+    "name": "Hon. Diana Harshbarger",
+    "district": "TN01",
     "filed": "2026-12-14",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037982.pdf"
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116448.pdf"
    },
    {
-    "name": "Hon. Jonathan Jackson",
-    "district": "IL01",
+    "name": "Hon. Diana Harshbarger",
+    "district": "TN01",
     "filed": "2026-12-14",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037936.pdf"
-   },
-   {
-    "name": "Hon. Nancy Pelosi",
-    "district": "CA11",
-    "filed": "2026-12-11",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037991.pdf"
-   },
-   {
-    "name": "Hon. Rohit Khanna",
-    "district": "CA17",
-    "filed": "2026-12-10",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116437.pdf"
-   },
-   {
-    "name": "Hon. David J. Taylor",
-    "district": "OH02",
-    "filed": "2026-12-10",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038015.pdf"
-   },
-   {
-    "name": "Hon. Jake Auchincloss",
-    "district": "MA04",
-    "filed": "2026-12-10",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036867.pdf"
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116447.pdf"
    }
   ],
-  "pelosi": [
-   {
-    "name": "Hon. Nancy Pelosi",
-    "district": "CA11",
-    "filed": "2026-12-11",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037991.pdf"
-   }
-  ],
-  "since": "2026-11-21"
+  "pelosi": [],
+  "since": "2026-11-22"
  },
  "summary": [
-  "12/21 미국은 나흘째 올랐어요. 다우 +0.45%, S&P500 +0.66%, 나스닥 +0.52%로 2만5,000선을 되찾았어요.",
-  "알파벳은 새 AI 모델 호평으로 올랐지만, 상원이 반도체 수출 규제 법안을 통과시켜 반도체지수는 −0.67%였어요.",
-  "10년물 금리가 5%를 넘었어요. 23일 PCE 물가와 24일 조기 폐장, 25일 휴장이 이어져요."
+  "12/22 미국은 나흘 상승을 멈췄어요. 나스닥 −1.08%, S&P500 −0.42%, 다우 −0.04%.",
+  "하원이 중국 대상 AI 반도체 수출통제법을 통과시켰고, S&P가 엔비디아 신용등급을 낮춰 엔비디아 −4.6%, 반도체지수 −4.57%였어요.",
+  "유가가 3% 넘게 올랐고, 오늘 밤 PCE 물가가 1월 금리 인상 여부를 가를 변수예요."
  ],
  "night": {
   "candidates": [
    {
-    "symbol": "AVGO",
-    "reason": "+2.4%로 20일 신고가 돌파가 이어지는지",
-    "close": 399.79
+    "symbol": "NVDA",
+    "reason": "수출통제법·신용등급 강등 뒤 PCE 결과에 따른 반등 여부",
+    "close": 134.93
+   },
+   {
+    "symbol": "META",
+    "reason": "하락장에서도 20일 신고가 돌파",
+    "close": 732.04
    },
    {
     "symbol": "MU",
-    "reason": "수출 규제 법안 하원 심의 결과에 따른 반도체 흐름",
-    "close": 800.0
-   },
-   {
-    "symbol": "PLTR",
-    "reason": "20일 신고가 돌파, 캐시 우드 매도 소식 뒤 흐름",
-    "close": 207.04
+    "reason": "메모리 업종 흐름, 한국 반도체와 같이 봐요",
+    "close": 773.91
    }
   ],
   "rules": [
@@ -2288,7 +2254,7 @@
    "장 시작 직후 15분은 지켜보기만 해요. 급등 추격은 하지 않아요.",
    "주문은 항상 직접 해요. 자동 주문은 쓰지 않아요."
   ],
-  "note": "12/21 종가 기준 지켜볼 후보예요. 매수 추천이 아니고, 주문은 직접 해요. 밤 시가 돌파 스캔은 PC가 돌아오는 23일 이후 다시 시작해요."
+  "note": "12/22 종가 기준 지켜볼 후보예요. 매수 추천이 아니고, 주문은 직접 해요. 밤 시가 돌파 스캔은 PC가 돌아오면 다시 시작해요."
  },
  "notes": [],
  "disclaimer": "참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요."
