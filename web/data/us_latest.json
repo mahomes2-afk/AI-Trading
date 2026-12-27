@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T22:45:11+00:00",
+ "updated_at": "2026-12-27T22:45:27+00:00",
  "as_of": "2026-12-24 close",
  "watchlist": [
   "NVDA",
@@ -2069,100 +2069,100 @@
  ],
  "news": [
   {
-   "ticker": "AMD",
-   "title": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
+   "ticker": "NVDA",
+   "title": "Fantastic News for SpaceX Stock Investors",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/?.tsrc=rss",
-   "time": "2026-12-24T22:24:47+00:00",
-   "ko": "엔비디아, 스페이스X 2,500억 달러 주문 보도에 상승"
+   "link": "https://www.fool.com/investing/2026/12/27/fantastic-news-for-spacex-stock-investors/?.tsrc=rss",
+   "time": "2026-12-27T22:32:02+00:00",
+   "ko": "스페이스X 투자자에게 좋은 소식 (의견 글)"
+  },
+  {
+   "ticker": "MSFT",
+   "title": "Steve Ballmer Paid a Record $2 Billion for the Clippers in 2014 and Said It ‘Doesn’t Look Like the Craziest Thing I’ve Ever Acquired.’ The NBA Just Sold a Las Vegas Team for $10.5 Billion. The Same $2 Billion in Microsoft Stock Would Be Worth $21 Billion",
+   "source": "Yahoo Finance",
+   "link": "https://247wallst.com/investing/2026/12/27/steve-ballmer-paid-a-record-2-billion-for-the-clippers-in-2014-and-said-it-doesnt-look-like-the-craziest-thing-ive-ever-acquired-the-nba-just-sold-a-las-vegas-team-for-10-5-billion-the-sam/?.tsrc=rss",
+   "time": "2026-12-27T22:23:00+00:00",
+   "ko": "스티브 발머, 클리퍼스 인수 뒤 투자 이야기"
   },
   {
    "ticker": "NVDA",
-   "title": "Nvidia Just Flagged a New Risk for the AI Boom. Here's Where I'd Invest Instead in 2027.",
+   "title": "Trump won't sign chip export control bill, saying it 'does serious damage' to US-China relations",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/24/nvidia-flagged-new-risk-for-ai-boom-where-id-invest-instead-in-2027/?.tsrc=rss",
-   "time": "2026-12-24T22:20:02+00:00",
-   "ko": "엔비디아가 밝힌 AI 붐의 새 위험 요인 (의견 글)"
-  },
-  {
-   "ticker": "AMD",
-   "title": "Jim Cramer splits Nvidia and AMD stocks with blunt CEO warning",
-   "source": "Yahoo Finance",
-   "link": "https://www.thestreet.com/investing/stocks/jim-cramer-splits-nvidia-amd-stocks-ceo-warning?.tsrc=rss",
-   "time": "2026-12-24T22:17:00+00:00",
-   "ko": "짐 크레이머, 엔비디아와 AMD를 다르게 평가"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "3 Defense Stocks Retail Investors Are Watching After New AI Chip Export Controls",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/3-defense-stocks-retail-investors-221126055.html?.tsrc=rss",
-   "time": "2026-12-24T22:11:26+00:00",
-   "ko": "새 AI 칩 수출통제 뒤 개인투자자가 보는 방산주 3개"
-  },
-  {
-   "ticker": "TSM",
-   "title": "Cathie Wood Loads Up on TSMC Stock, Cuts Anthropic Stake",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-loads-tsmc-stock-221006381.html?.tsrc=rss",
-   "time": "2026-12-24T22:10:06+00:00",
-   "ko": "캐시 우드, TSMC 늘리고 Anthropic 지분 줄임 (Claude를 만든 회사 소식이라 이해관계가 있어요)"
+   "link": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html?.tsrc=rss",
+   "time": "2026-12-27T22:15:12+00:00",
+   "ko": "트럼프, 반도체 수출통제법 서명 거부 '미·중 관계에 큰 손상'(발효는 허용)"
   },
   {
    "ticker": "GOOGL",
-   "title": "Stock Market Today, Dec. 24: Anthropic Stock Hits Record High, Putting Its $2 Trillion Valuation in Focus",
+   "title": "Everyone Still Uses Zoom, but $1,000 Invested at Its 2020 Peak Is Worth Less Than $200",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/?.tsrc=rss",
-   "time": "2026-12-24T22:08:42+00:00",
-   "ko": "Anthropic 주가 사상 최고 (Claude를 만든 회사 소식이라 이해관계가 있어요)"
+   "link": "https://247wallst.com/investing/2026/12/27/everyone-still-uses-zoom-but-1000-invested-at-its-2020-peak-is-worth-less-than-200/?.tsrc=rss",
+   "time": "2026-12-27T22:14:57+00:00",
+   "ko": "줌, 2020년 고점 투자 1,000달러가 지금은 더 적어요"
   },
   {
    "ticker": "NVDA",
-   "title": "The 1 Number I'm Watching to See if Enterprise Products Can Keep Raising Its Payout in 2027",
+   "title": "Tesla Stock Has Started 3 Years in a Row With a Double-Digit Drop. History Says How the Year Usually Ends.",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/24/the-1-number-im-watching-to-see-if-enterprise-products-can-keep-raising-its-payout-in-2027/?.tsrc=rss",
-   "time": "2026-12-24T22:05:02+00:00",
-   "ko": "엔터프라이즈 프로덕츠 배당 인상 지속 여부 (의견 글)"
+   "link": "https://www.fool.com/investing/2026/12/27/tesla-stock-has-started-3-years-in-a-row-with-a-double-digit-drop-history-says-how-the-year-usually-ends/?.tsrc=rss",
+   "time": "2026-12-27T22:13:01+00:00",
+   "ko": "테슬라, 3년 연속 연초 두 자릿수 하락 (의견 글)"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Johnson & Johnson Has Raised Its Dividend 64 Years in a Row. History Says Year 65 Arrives in 2027.",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/27/johnson-johnson-has-raised-its-dividend-64-years-in-a-row-history-says-year-65-arrives-in-2027/?.tsrc=rss",
+   "time": "2026-12-27T22:05:01+00:00",
+   "ko": "존슨앤드존슨 64년 연속 배당 인상"
+  },
+  {
+   "ticker": "GOOGL",
+   "title": "Cerebras Lawsuit Highlights a $36 Billion AI Accounting Risk for Big Tech",
+   "source": "Yahoo Finance",
+   "link": "https://beincrypto.com/cerebras-lawsuit-ai-accounting-risk/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "time": "2026-12-27T22:00:00+00:00",
+   "ko": "세레브라스 소송, 빅테크 AI 회계 위험 부각"
   },
   {
    "ticker": "AAPL",
-   "title": "Prediction: A $12,000 Investment in Apple Now Will Be Worth This Much by the End of 2027",
+   "title": "How a Chinese Attack on Taiwan Could Hit US Stocks as White House Sounds Alarm",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/24/prediction-a-usd12-000-investment-in-apple-now-will-be-worth-this-much-by-the-end-of-2027/?.tsrc=rss",
-   "time": "2026-12-24T21:57:02+00:00",
-   "ko": "애플 1만2천 달러 투자 전망 (의견 글)"
-  },
-  {
-   "ticker": "GOOGL",
-   "title": "Big Tech Is Dragging the Market Lower. Here's Why That Matters for Your ETF Portfolio.",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/24/big-tech-is-dragging-the-market-lower-heres-why-that-matters-for-your-etf-portfolio/?.tsrc=rss",
-   "time": "2026-12-24T21:57:02+00:00",
-   "ko": "빅테크가 시장을 끌어내릴 때 ETF 투자자가 볼 점 (의견 글)"
+   "link": "https://beincrypto.com/chinese-attack-taiwan-us-stocks/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "time": "2026-12-27T21:45:00+00:00",
+   "ko": "중국의 대만 공격이 미국 증시에 줄 영향 (의견 글)"
   },
   {
    "ticker": "NVDA",
-   "title": "Centrus Energy vs. Nano Nuclear: Which Nuclear Stock Has the Clearer Path in 2027?",
+   "title": "Prediction: When SpaceX Retires the Falcon 9, It Will Create a Bonanza for Boeing",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/24/centrus-energy-vs-nano-nuclear-which-nuclear-stock-has-the-clearer-path-in-2027/?.tsrc=rss",
-   "time": "2026-12-24T21:50:02+00:00",
-   "ko": "센트러스 vs 나노뉴클리어, 원전주 비교 (의견 글)"
+   "link": "https://www.fool.com/investing/2026/12/27/prediction-when-spacex-retires-the-falcon-9-it-will-create-a-bonanza-for-boeing/?.tsrc=rss",
+   "time": "2026-12-27T21:35:02+00:00",
+   "ko": "팰컨9 은퇴가 보잉에 줄 기회 (의견 글)"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Anthony Scaramucci Says US Government Could ‘Keep Pounding’ Nvidia’s Jensen Huang Until He Quits If China Chip Allegations Prove True",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/technology/articles/anthony-scaramucci-says-us-government-213004653.html?.tsrc=rss",
+   "time": "2026-12-27T21:30:04+00:00",
+   "ko": "스카라무치, 中 칩 의혹 사실이면 정부가 젠슨 황 압박할 것"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "3 ETFs to Buy and Hold for the Next Decade, According to Vanguard Analysts",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/27/3-etfs-to-buy-and-hold-for-the-next-decade-according-to-vanguard-analysts/?.tsrc=rss",
+   "time": "2026-12-27T21:21:03+00:00",
+   "ko": "뱅가드가 꼽은 10년 보유 ETF 3개"
   },
   {
    "ticker": "TSLA",
-   "title": "Musk Thinks Cybercab Could Hit “200 Miles per Gallon Equivalent.” That Widens Tesla’s Robotaxi Cost Edge",
+   "title": "Musk: Model Y Is “the Best-Selling Car in the World.” Europe Now Agrees, and Q4 Deliveries Should Show It",
    "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/musk-thinks-cybercab-could-hit-200-miles-per-gallon-equivalent-that-widens-teslas-robotaxi-cost-edge?ref=yahoofinance&tlnk=yf-261224-vg39hqmv&.tsrc=rss",
-   "time": "2026-12-24T21:45:20+00:00",
-   "ko": "머스크, 사이버캡 효율 전망 언급 (테슬라 로보택시)"
-  },
-  {
-   "ticker": "TSLA",
-   "title": "Musk: “200 Miles per Gallon Equivalent Might Be Possible” for Cybercab. So Where Does That Leave Lucid?",
-   "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/musk-200-miles-per-gallon-equivalent-might-be-possible-for-cybercab-so-where-does-that-leave-lucid?ref=yahoofinance&tlnk=yf-261224-gqv2h28m&.tsrc=rss",
-   "time": "2026-12-24T21:34:34+00:00",
-   "ko": "머스크, 사이버캡 효율 전망 언급 (테슬라 로보택시)"
+   "link": "https://www.tikr.com/blog/musk-model-y-is-the-best-selling-car-in-the-world-europe-now-agrees-and-q4-deliveries-should-show-it?ref=yahoofinance&tlnk=yf-261227-fhc8p723&.tsrc=rss",
+   "time": "2026-12-27T21:20:33+00:00",
+   "ko": "머스크 '모델Y 세계 판매 1위', 유럽 자료도 확인"
   }
  ],
  "congress": {
@@ -2259,18 +2259,18 @@
    }
   ],
   "pelosi": [],
-  "since": "2026-11-24"
+  "since": "2026-11-27"
  },
  "summary": [
-  "12/24 미국은 조기 폐장 속에 올랐어요. 다우 +0.86%(50,539), S&P500 +0.71%, 나스닥 +0.63%.",
-  "미·중 무역휴전 6개월 연장과 트럼프의 반도체 수출통제법 거부권 시사가 주가 상승 요인이 됐어요. 반도체지수는 −0.9%였어요.",
-  "25일은 휴장, 26~27일은 주말이라 28일(월)에 다시 거래해요. 1월 금리 인상 예상은 그대로예요."
+  "미국은 24일 조기 폐장 뒤 쉬었어요. 24일 다우 +0.86%(50,539), S&P500 +0.71%, 나스닥 +0.63%, 반도체지수 −0.9%.",
+  "27일 트럼프 대통령이 반도체 수출통제법에 서명은 안 하지만 발효는 허용하겠다고 밝혔어요. 중국은 희토류 보복을 검토 중이에요. 반도체 주가 하락 요인이에요.",
+  "오늘 밤(한국 시간 28일 밤) 미국이 다시 열려요. 1월 금리 인상 예상은 그대로예요."
  ],
  "night": {
   "candidates": [
    {
     "symbol": "NVDA",
-    "reason": "주문 보도 뒤 흐름, 수출통제법 거부권 소식",
+    "reason": "수출통제법 발효 소식 뒤 첫 거래",
     "close": 141.83
    },
    {
@@ -2291,7 +2291,7 @@
    "장 시작 직후 15분은 지켜보기만 해요. 급등 추격은 하지 않아요.",
    "주문은 항상 직접 해요. 자동 주문은 쓰지 않아요."
   ],
-  "note": "12/24 종가 기준 지켜볼 후보예요. 매수 추천이 아니에요. 25일은 휴장이고 주말이 이어져, 미국은 28일(월) 밤(한국 시간)에 다시 열려요."
+  "note": "12/24 종가 기준 지켜볼 후보예요. 매수 추천이 아니에요. 미국은 오늘 밤(한국 시간) 연휴 뒤 처음 열려요."
  },
  "notes": [],
  "disclaimer": "참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요."
