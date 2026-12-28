@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-27T22:45:27+00:00",
- "as_of": "2026-12-24 close",
+ "updated_at": "2026-12-28T22:46:15+00:00",
+ "as_of": "2026-12-28 close",
  "watchlist": [
   "NVDA",
   "MU",
@@ -1944,50 +1944,41 @@
  "scan": {
   "hits": [
    {
-    "symbol": "AAPL",
-    "setups": [
-     "20일선 회복"
-    ],
-    "price": 345.67,
-    "rsi": 52.9,
-    "close_date": "2026-12-24"
-   },
-   {
     "symbol": "META",
     "setups": [
-     "20일 신고가 돌파",
      "bull_flag"
     ],
-    "price": 736.89,
-    "rsi": 68.3,
-    "close_date": "2026-12-24"
+    "price": 729.11,
+    "rsi": 65.5,
+    "close_date": "2026-12-28"
    },
    {
     "symbol": "AVGO",
     "setups": [
+     "20일 신고가 돌파",
      "bull_flag"
     ],
-    "price": 398.38,
-    "rsi": 66.4,
-    "close_date": "2026-12-24"
+    "price": 404.12,
+    "rsi": 67.7,
+    "close_date": "2026-12-28"
    },
    {
     "symbol": "PLTR",
     "setups": [
-     "20일 신고가 돌파"
+     "bull_flag"
     ],
-    "price": 208.16,
-    "rsi": 68.8,
-    "close_date": "2026-12-24"
+    "price": 206.82,
+    "rsi": 67.3,
+    "close_date": "2026-12-28"
    },
    {
     "symbol": "ORCL",
     "setups": [
      "bull_flag"
     ],
-    "price": 120.04,
-    "rsi": 58.3,
-    "close_date": "2026-12-24"
+    "price": 117.71,
+    "rsi": 55.3,
+    "close_date": "2026-12-28"
    }
   ],
   "scanned": 12,
@@ -1995,174 +1986,174 @@
  },
  "moves": [
   {
+   "symbol": "TSLA",
+   "price": 385.83,
+   "pct": -1.95,
+   "moving": false
+  },
+  {
    "symbol": "ORCL",
-   "price": 120.04,
-   "pct": 1.88,
+   "price": 117.71,
+   "pct": -1.94,
    "moving": false
   },
   {
    "symbol": "MU",
-   "price": 760.19,
-   "pct": -1.41,
-   "moving": false
-  },
-  {
-   "symbol": "MSFT",
-   "price": 466.63,
-   "pct": 1.4,
-   "moving": false
-  },
-  {
-   "symbol": "AMD",
-   "price": 481.1,
-   "pct": -1.34,
-   "moving": false
-  },
-  {
-   "symbol": "GOOGL",
-   "price": 292.91,
-   "pct": 1.21,
-   "moving": false
-  },
-  {
-   "symbol": "AAPL",
-   "price": 345.67,
-   "pct": 0.95,
-   "moving": false
-  },
-  {
-   "symbol": "META",
-   "price": 736.89,
-   "pct": 0.91,
-   "moving": false
-  },
-  {
-   "symbol": "NVDA",
-   "price": 141.83,
-   "pct": 0.72,
-   "moving": false
-  },
-  {
-   "symbol": "TSM",
-   "price": 348.11,
-   "pct": -0.5,
+   "price": 746.26,
+   "pct": -1.81,
    "moving": false
   },
   {
    "symbol": "AVGO",
-   "price": 398.38,
-   "pct": -0.32,
+   "price": 404.12,
+   "pct": 1.44,
+   "moving": false
+  },
+  {
+   "symbol": "META",
+   "price": 729.11,
+   "pct": -1.06,
+   "moving": false
+  },
+  {
+   "symbol": "GOOGL",
+   "price": 290.16,
+   "pct": -0.94,
    "moving": false
   },
   {
    "symbol": "PLTR",
-   "price": 208.16,
-   "pct": 0.16,
+   "price": 206.82,
+   "pct": -0.64,
    "moving": false
   },
   {
-   "symbol": "TSLA",
-   "price": 393.52,
-   "pct": -0.13,
+   "symbol": "AMD",
+   "price": 484.13,
+   "pct": 0.63,
+   "moving": false
+  },
+  {
+   "symbol": "MSFT",
+   "price": 463.73,
+   "pct": -0.62,
+   "moving": false
+  },
+  {
+   "symbol": "AAPL",
+   "price": 343.76,
+   "pct": -0.55,
+   "moving": false
+  },
+  {
+   "symbol": "TSM",
+   "price": 348.03,
+   "pct": -0.02,
+   "moving": false
+  },
+  {
+   "symbol": "NVDA",
+   "price": 141.85,
+   "pct": 0.01,
    "moving": false
   }
  ],
  "news": [
   {
-   "ticker": "NVDA",
-   "title": "Fantastic News for SpaceX Stock Investors",
+   "ticker": "MU",
+   "title": "Micron Stock Price Forecast — What Financial Analysts Expect in 2027",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/27/fantastic-news-for-spacex-stock-investors/?.tsrc=rss",
-   "time": "2026-12-27T22:32:02+00:00",
-   "ko": "스페이스X 투자자에게 좋은 소식 (의견 글)"
-  },
-  {
-   "ticker": "MSFT",
-   "title": "Steve Ballmer Paid a Record $2 Billion for the Clippers in 2014 and Said It ‘Doesn’t Look Like the Craziest Thing I’ve Ever Acquired.’ The NBA Just Sold a Las Vegas Team for $10.5 Billion. The Same $2 Billion in Microsoft Stock Would Be Worth $21 Billion",
-   "source": "Yahoo Finance",
-   "link": "https://247wallst.com/investing/2026/12/27/steve-ballmer-paid-a-record-2-billion-for-the-clippers-in-2014-and-said-it-doesnt-look-like-the-craziest-thing-ive-ever-acquired-the-nba-just-sold-a-las-vegas-team-for-10-5-billion-the-sam/?.tsrc=rss",
-   "time": "2026-12-27T22:23:00+00:00",
-   "ko": "스티브 발머, 클리퍼스 인수 뒤 투자 이야기"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Trump won't sign chip export control bill, saying it 'does serious damage' to US-China relations",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html?.tsrc=rss",
-   "time": "2026-12-27T22:15:12+00:00",
-   "ko": "트럼프, 반도체 수출통제법 서명 거부 '미·중 관계에 큰 손상'(발효는 허용)"
-  },
-  {
-   "ticker": "GOOGL",
-   "title": "Everyone Still Uses Zoom, but $1,000 Invested at Its 2020 Peak Is Worth Less Than $200",
-   "source": "Yahoo Finance",
-   "link": "https://247wallst.com/investing/2026/12/27/everyone-still-uses-zoom-but-1000-invested-at-its-2020-peak-is-worth-less-than-200/?.tsrc=rss",
-   "time": "2026-12-27T22:14:57+00:00",
-   "ko": "줌, 2020년 고점 투자 1,000달러가 지금은 더 적어요"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Tesla Stock Has Started 3 Years in a Row With a Double-Digit Drop. History Says How the Year Usually Ends.",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/27/tesla-stock-has-started-3-years-in-a-row-with-a-double-digit-drop-history-says-how-the-year-usually-ends/?.tsrc=rss",
-   "time": "2026-12-27T22:13:01+00:00",
-   "ko": "테슬라, 3년 연속 연초 두 자릿수 하락 (의견 글)"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Johnson & Johnson Has Raised Its Dividend 64 Years in a Row. History Says Year 65 Arrives in 2027.",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/27/johnson-johnson-has-raised-its-dividend-64-years-in-a-row-history-says-year-65-arrives-in-2027/?.tsrc=rss",
-   "time": "2026-12-27T22:05:01+00:00",
-   "ko": "존슨앤드존슨 64년 연속 배당 인상"
-  },
-  {
-   "ticker": "GOOGL",
-   "title": "Cerebras Lawsuit Highlights a $36 Billion AI Accounting Risk for Big Tech",
-   "source": "Yahoo Finance",
-   "link": "https://beincrypto.com/cerebras-lawsuit-ai-accounting-risk/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-   "time": "2026-12-27T22:00:00+00:00",
-   "ko": "세레브라스 소송, 빅테크 AI 회계 위험 부각"
-  },
-  {
-   "ticker": "AAPL",
-   "title": "How a Chinese Attack on Taiwan Could Hit US Stocks as White House Sounds Alarm",
-   "source": "Yahoo Finance",
-   "link": "https://beincrypto.com/chinese-attack-taiwan-us-stocks/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-   "time": "2026-12-27T21:45:00+00:00",
-   "ko": "중국의 대만 공격이 미국 증시에 줄 영향 (의견 글)"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Prediction: When SpaceX Retires the Falcon 9, It Will Create a Bonanza for Boeing",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/27/prediction-when-spacex-retires-the-falcon-9-it-will-create-a-bonanza-for-boeing/?.tsrc=rss",
-   "time": "2026-12-27T21:35:02+00:00",
-   "ko": "팰컨9 은퇴가 보잉에 줄 기회 (의견 글)"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Anthony Scaramucci Says US Government Could ‘Keep Pounding’ Nvidia’s Jensen Huang Until He Quits If China Chip Allegations Prove True",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/articles/anthony-scaramucci-says-us-government-213004653.html?.tsrc=rss",
-   "time": "2026-12-27T21:30:04+00:00",
-   "ko": "스카라무치, 中 칩 의혹 사실이면 정부가 젠슨 황 압박할 것"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "3 ETFs to Buy and Hold for the Next Decade, According to Vanguard Analysts",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/27/3-etfs-to-buy-and-hold-for-the-next-decade-according-to-vanguard-analysts/?.tsrc=rss",
-   "time": "2026-12-27T21:21:03+00:00",
-   "ko": "뱅가드가 꼽은 10년 보유 ETF 3개"
+   "link": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-price-forecast-financial-222944784.html?.tsrc=rss",
+   "time": "2026-12-28T22:29:44+00:00",
+   "ko": "마이크론 2027년 주가 전망 (의견 글)"
   },
   {
    "ticker": "TSLA",
-   "title": "Musk: Model Y Is “the Best-Selling Car in the World.” Europe Now Agrees, and Q4 Deliveries Should Show It",
+   "title": "Stock Market Today, Dec. 28: Stocks Slip as Tensions with Cuba and New AI Chip Export Curbs Weigh on Tech",
    "source": "Yahoo Finance",
-   "link": "https://www.tikr.com/blog/musk-model-y-is-the-best-selling-car-in-the-world-europe-now-agrees-and-q4-deliveries-should-show-it?ref=yahoofinance&tlnk=yf-261227-fhc8p723&.tsrc=rss",
-   "time": "2026-12-27T21:20:33+00:00",
-   "ko": "머스크 '모델Y 세계 판매 1위', 유럽 자료도 확인"
+   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/28/stock-market-today-dec-28-stocks-slip-as-tensions-with-cuba-and-new-ai-chip-export-curbs-weigh-on-tech/?.tsrc=rss",
+   "time": "2026-12-28T22:16:55+00:00",
+   "ko": "쿠바 긴장과 새 AI 칩 수출 규제에 증시 약세"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Opera Limited (OPRA): A 77% Upside Target at 9.8x Earnings, With E-Commerce Slowing",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/technology/ai/articles/opera-limited-opra-77-upside-221131523.html?.tsrc=rss",
+   "time": "2026-12-28T22:11:31+00:00",
+   "ko": "오페라, 목표가 77% 위 (의견 글)"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Monday.com (MNDY): $36 Million in AI ARR as Growth Slows to the High Teens",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/technology/ai/articles/monday-com-mndy-36-million-221122632.html?.tsrc=rss",
+   "time": "2026-12-28T22:11:22+00:00",
+   "ko": "먼데이닷컴, AI 매출 3,600만 달러, 성장 둔화"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Penguin Solutions (PENG): Revenue Up 68% and a 104% Upside Target, Tied to the Memory Cycle",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/technology/ai/articles/penguin-solutions-peng-revenue-68-221113944.html?.tsrc=rss",
+   "time": "2026-12-28T22:11:13+00:00",
+   "ko": "펭귄 솔루션스, 매출 68% 증가 (메모리 경기 연동)"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Innodata (INOD): Two Customers Making Up 74% of Revenue Of The Data Engineering Company",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/technology/ai/articles/innodata-inod-two-customers-making-221102068.html?.tsrc=rss",
+   "time": "2026-12-28T22:11:02+00:00",
+   "ko": "이노데이터, 고객 2곳이 매출의 74%"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Pagaya Technologies (PGY): AI Underwriting at 9.4x Earnings, With Fee Margins Under Pressure",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/technology/ai/articles/pagaya-technologies-pgy-ai-underwriting-221053779.html?.tsrc=rss",
+   "time": "2026-12-28T22:10:53+00:00",
+   "ko": "파가야, AI 대출심사, 수수료 마진 압박"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Forget NVIDIA: 5 Under-the-Radar AI Stocks",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/technology/ai/articles/forget-nvidia-5-under-radar-221041736.html?.tsrc=rss",
+   "time": "2026-12-28T22:10:41+00:00",
+   "ko": "엔비디아 말고 덜 알려진 AI주 5개 (의견 글)"
+  },
+  {
+   "ticker": "MU",
+   "title": "Update: US Equities Fall on China Chip Export Curbs, Cuba Strike",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/us-equities-fall-china-chip-215645713.html?.tsrc=rss",
+   "time": "2026-12-28T21:56:45+00:00",
+   "ko": "중국 칩 수출 규제·쿠바 공습에 미국 증시 하락"
+  },
+  {
+   "ticker": "GOOGL",
+   "title": "Amazon Web Services Is Losing Market Share, but This Expected Problem Hasn't Shown Up Yet (and Maybe It Never Will)",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/28/amazon-web-services-is-losing-market-share-but-this-expected-problem-hasn-t-shown-up-yet-and-maybe-it-never-will/?.tsrc=rss",
+   "time": "2026-12-28T21:52:01+00:00",
+   "ko": "AWS 점유율 하락, 아직 문제는 안 보여요 (의견 글)"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "3 Healthcare Stocks to Buy for 2027 as Investors Rotate Out of AI",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/28/3-healthcare-stocks-to-buy-for-2027-as-investors-rotate-out-of-ai/?.tsrc=rss",
+   "time": "2026-12-28T21:52:01+00:00",
+   "ko": "AI에서 빠지는 돈, 2027년 헬스케어주 3개 (의견 글)"
+  },
+  {
+   "ticker": "NVDA",
+   "title": "Is There a Future for NuScale Power (SMR) After Losing Romania?",
+   "source": "Yahoo Finance",
+   "link": "https://www.fool.com/investing/2026/12/28/is-there-a-future-for-nuscale-power-smr-after-losing-romania/?.tsrc=rss",
+   "time": "2026-12-28T21:35:01+00:00",
+   "ko": "뉴스케일, 루마니아 사업 잃은 뒤 전망"
   }
  ],
  "congress": {
@@ -2259,29 +2250,29 @@
    }
   ],
   "pelosi": [],
-  "since": "2026-11-27"
+  "since": "2026-11-28"
  },
  "summary": [
-  "미국은 24일 조기 폐장 뒤 쉬었어요. 24일 다우 +0.86%(50,539), S&P500 +0.71%, 나스닥 +0.63%, 반도체지수 −0.9%.",
-  "27일 트럼프 대통령이 반도체 수출통제법에 서명은 안 하지만 발효는 허용하겠다고 밝혔어요. 중국은 희토류 보복을 검토 중이에요. 반도체 주가 하락 요인이에요.",
-  "오늘 밤(한국 시간 28일 밤) 미국이 다시 열려요. 1월 금리 인상 예상은 그대로예요."
+  "12/28 미국은 조금 내렸어요. 다우 −0.11%, S&P500 −0.16%, 나스닥 −0.38%. 반도체지수는 +0.84%였어요.",
+  "미국의 쿠바 공습과 반도체 수출통제법 발효 결정이 부담이었지만, 영향은 크지 않았어요. 유가는 1.3% 내렸어요.",
+  "10년물 금리는 5.03%로 그대로예요. 1월 금리 인상 예상도 그대로예요."
  ],
  "night": {
   "candidates": [
    {
-    "symbol": "NVDA",
-    "reason": "수출통제법 발효 소식 뒤 첫 거래",
-    "close": 141.83
+    "symbol": "AVGO",
+    "reason": "20일 신고가 돌파 + 깃발형 차트",
+    "close": 404.12
    },
    {
     "symbol": "META",
-    "reason": "20일 신고가 돌파 + 깃발형 차트",
-    "close": 736.89
+    "reason": "깃발형 차트 유지",
+    "close": 729.11
    },
    {
     "symbol": "PLTR",
-    "reason": "20일 신고가 돌파 이어짐",
-    "close": 208.16
+    "reason": "깃발형 차트",
+    "close": 206.82
    }
   ],
   "rules": [
@@ -2291,7 +2282,7 @@
    "장 시작 직후 15분은 지켜보기만 해요. 급등 추격은 하지 않아요.",
    "주문은 항상 직접 해요. 자동 주문은 쓰지 않아요."
   ],
-  "note": "12/24 종가 기준 지켜볼 후보예요. 매수 추천이 아니에요. 미국은 오늘 밤(한국 시간) 연휴 뒤 처음 열려요."
+  "note": "12/28 종가 기준 지켜볼 후보예요. 매수 추천이 아니에요."
  },
  "notes": [],
  "disclaimer": "참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요."
