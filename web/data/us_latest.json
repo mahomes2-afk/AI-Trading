@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-28T22:46:15+00:00",
- "as_of": "2026-12-28 close",
+ "updated_at": "2026-12-29T22:44:58+00:00",
+ "as_of": "2026-12-29 close",
  "watchlist": [
   "NVDA",
   "MU",
@@ -1948,37 +1948,46 @@
     "setups": [
      "bull_flag"
     ],
-    "price": 729.11,
-    "rsi": 65.5,
-    "close_date": "2026-12-28"
+    "price": 722.07,
+    "rsi": 62.9,
+    "close_date": "2026-12-29"
    },
    {
     "symbol": "AVGO",
     "setups": [
-     "20일 신고가 돌파",
      "bull_flag"
     ],
-    "price": 404.12,
-    "rsi": 67.7,
-    "close_date": "2026-12-28"
+    "price": 397.98,
+    "rsi": 64.6,
+    "close_date": "2026-12-29"
    },
    {
-    "symbol": "PLTR",
+    "symbol": "AMD",
     "setups": [
      "bull_flag"
     ],
-    "price": 206.82,
-    "rsi": 67.3,
-    "close_date": "2026-12-28"
+    "price": 476.95,
+    "rsi": 50.9,
+    "close_date": "2026-12-29"
    },
    {
     "symbol": "ORCL",
     "setups": [
      "bull_flag"
     ],
-    "price": 117.71,
-    "rsi": 55.3,
-    "close_date": "2026-12-28"
+    "price": 115.26,
+    "rsi": 52.3,
+    "close_date": "2026-12-29"
+   },
+   {
+    "symbol": "PLTR",
+    "setups": [
+     "20일 신고가 돌파",
+     "bull_flag"
+    ],
+    "price": 208.53,
+    "rsi": 68.2,
+    "close_date": "2026-12-29"
    }
   ],
   "scanned": 12,
@@ -1986,178 +1995,190 @@
  },
  "moves": [
   {
-   "symbol": "TSLA",
-   "price": 385.83,
-   "pct": -1.95,
-   "moving": false
+   "symbol": "MU",
+   "price": 712.35,
+   "pct": -4.54,
+   "moving": true
   },
   {
    "symbol": "ORCL",
-   "price": 117.71,
-   "pct": -1.94,
-   "moving": false
-  },
-  {
-   "symbol": "MU",
-   "price": 746.26,
-   "pct": -1.81,
-   "moving": false
-  },
-  {
-   "symbol": "AVGO",
-   "price": 404.12,
-   "pct": 1.44,
-   "moving": false
-  },
-  {
-   "symbol": "META",
-   "price": 729.11,
-   "pct": -1.06,
+   "price": 115.26,
+   "pct": -2.08,
    "moving": false
   },
   {
    "symbol": "GOOGL",
-   "price": 290.16,
-   "pct": -0.94,
-   "moving": false
-  },
-  {
-   "symbol": "PLTR",
-   "price": 206.82,
-   "pct": -0.64,
-   "moving": false
-  },
-  {
-   "symbol": "AMD",
-   "price": 484.13,
-   "pct": 0.63,
-   "moving": false
-  },
-  {
-   "symbol": "MSFT",
-   "price": 463.73,
-   "pct": -0.62,
-   "moving": false
-  },
-  {
-   "symbol": "AAPL",
-   "price": 343.76,
-   "pct": -0.55,
+   "price": 285.55,
+   "pct": -1.59,
    "moving": false
   },
   {
    "symbol": "TSM",
-   "price": 348.03,
-   "pct": -0.02,
+   "price": 342.59,
+   "pct": -1.56,
+   "moving": false
+  },
+  {
+   "symbol": "AVGO",
+   "price": 397.98,
+   "pct": -1.52,
+   "moving": false
+  },
+  {
+   "symbol": "AMD",
+   "price": 476.95,
+   "pct": -1.48,
    "moving": false
   },
   {
    "symbol": "NVDA",
-   "price": 141.85,
-   "pct": 0.01,
+   "price": 140.11,
+   "pct": -1.23,
+   "moving": false
+  },
+  {
+   "symbol": "META",
+   "price": 722.07,
+   "pct": -0.97,
+   "moving": false
+  },
+  {
+   "symbol": "PLTR",
+   "price": 208.53,
+   "pct": 0.83,
+   "moving": false
+  },
+  {
+   "symbol": "MSFT",
+   "price": 461.84,
+   "pct": -0.41,
+   "moving": false
+  },
+  {
+   "symbol": "TSLA",
+   "price": 384.24,
+   "pct": -0.41,
+   "moving": false
+  },
+  {
+   "symbol": "AAPL",
+   "price": 343.4,
+   "pct": -0.1,
    "moving": false
   }
  ],
  "news": [
   {
-   "ticker": "MU",
-   "title": "Micron Stock Price Forecast — What Financial Analysts Expect in 2027",
+   "ticker": "META",
+   "title": "Polygon Tops $1 Trillion in Stablecoin Transfers in Record 2026",
    "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-price-forecast-financial-222944784.html?.tsrc=rss",
-   "time": "2026-12-28T22:29:44+00:00",
-   "ko": "마이크론 2027년 주가 전망 (의견 글)"
-  },
-  {
-   "ticker": "TSLA",
-   "title": "Stock Market Today, Dec. 28: Stocks Slip as Tensions with Cuba and New AI Chip Export Curbs Weigh on Tech",
-   "source": "Yahoo Finance",
-   "link": "https://www.fool.com/coverage/stock-market-today/2026/12/28/stock-market-today-dec-28-stocks-slip-as-tensions-with-cuba-and-new-ai-chip-export-curbs-weigh-on-tech/?.tsrc=rss",
-   "time": "2026-12-28T22:16:55+00:00",
-   "ko": "쿠바 긴장과 새 AI 칩 수출 규제에 증시 약세"
+   "link": "https://www.cryptoprowl.com/releases/polygon-tops-1-trillion-in-stablecoin-transfers-in-record-2026-8564?.tsrc=rss",
+   "time": "2026-12-29T22:28:00+00:00",
+   "ko": "폴리곤, 2026년 스테이블코인 전송 1조 달러 돌파"
   },
   {
    "ticker": "NVDA",
-   "title": "Opera Limited (OPRA): A 77% Upside Target at 9.8x Earnings, With E-Commerce Slowing",
+   "title": "Why StubHub Stock Took a Hit on Tuesday",
    "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/opera-limited-opra-77-upside-221131523.html?.tsrc=rss",
-   "time": "2026-12-28T22:11:31+00:00",
-   "ko": "오페라, 목표가 77% 위 (의견 글)"
+   "link": "https://www.fool.com/investing/2026/12/29/why-stubhub-stock-took-a-hit-on-tuesday/?.tsrc=rss",
+   "time": "2026-12-29T22:26:06+00:00",
+   "ko": "스텁허브 주가가 화요일에 내린 이유"
   },
   {
-   "ticker": "NVDA",
-   "title": "Monday.com (MNDY): $36 Million in AI ARR as Growth Slows to the High Teens",
+   "ticker": "AAPL",
+   "title": "Tim Cook Was Told He’d Be ‘a Fool’ to Leave Compaq for Apple in 1998. Apple Promised to Buy Back His Stock Options for $3 Million if He Wanted Out. He Cashed Them In Early, and They Would Be Worth $27 Billion Today",
    "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/monday-com-mndy-36-million-221122632.html?.tsrc=rss",
-   "time": "2026-12-28T22:11:22+00:00",
-   "ko": "먼데이닷컴, AI 매출 3,600만 달러, 성장 둔화"
+   "link": "https://247wallst.com/investing/2026/12/29/tim-cook-was-told-hed-be-a-fool-to-leave-compaq-for-apple-in-1998-apple-promised-to-buy-back-his-stock-options-for-3-million-if-he-wanted-out-he-cashed-them-in-early-and-they-would-be-worth/?.tsrc=rss",
+   "time": "2026-12-29T22:23:00+00:00",
+   "ko": "팀 쿡이 1998년 애플로 옮긴 이야기"
   },
   {
-   "ticker": "NVDA",
-   "title": "Penguin Solutions (PENG): Revenue Up 68% and a 104% Upside Target, Tied to the Memory Cycle",
+   "ticker": "ORCL",
+   "title": "Oracle Commodity Closes Non-Brokered Private Placement for Gross Proceeds of $150,000",
    "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/penguin-solutions-peng-revenue-68-221113944.html?.tsrc=rss",
-   "time": "2026-12-28T22:11:13+00:00",
-   "ko": "펭귄 솔루션스, 매출 68% 증가 (메모리 경기 연동)"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Innodata (INOD): Two Customers Making Up 74% of Revenue Of The Data Engineering Company",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/innodata-inod-two-customers-making-221102068.html?.tsrc=rss",
-   "time": "2026-12-28T22:11:02+00:00",
-   "ko": "이노데이터, 고객 2곳이 매출의 74%"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Pagaya Technologies (PGY): AI Underwriting at 9.4x Earnings, With Fee Margins Under Pressure",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/pagaya-technologies-pgy-ai-underwriting-221053779.html?.tsrc=rss",
-   "time": "2026-12-28T22:10:53+00:00",
-   "ko": "파가야, AI 대출심사, 수수료 마진 압박"
-  },
-  {
-   "ticker": "NVDA",
-   "title": "Forget NVIDIA: 5 Under-the-Radar AI Stocks",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/ai/articles/forget-nvidia-5-under-radar-221041736.html?.tsrc=rss",
-   "time": "2026-12-28T22:10:41+00:00",
-   "ko": "엔비디아 말고 덜 알려진 AI주 5개 (의견 글)"
-  },
-  {
-   "ticker": "MU",
-   "title": "Update: US Equities Fall on China Chip Export Curbs, Cuba Strike",
-   "source": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/us-equities-fall-china-chip-215645713.html?.tsrc=rss",
-   "time": "2026-12-28T21:56:45+00:00",
-   "ko": "중국 칩 수출 규제·쿠바 공습에 미국 증시 하락"
+   "link": "https://finance.yahoo.com/markets/commodities/articles/oracle-commodity-closes-non-brokered-221700626.html?.tsrc=rss",
+   "time": "2026-12-29T22:17:00+00:00",
+   "ko": "오라클 커머디티(소형주) 15만 달러 사모 조달"
   },
   {
    "ticker": "GOOGL",
-   "title": "Amazon Web Services Is Losing Market Share, but This Expected Problem Hasn't Shown Up Yet (and Maybe It Never Will)",
+   "title": "Google's Gemini breach: Can AI labs protect their most valuable asset?",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/28/amazon-web-services-is-losing-market-share-but-this-expected-problem-hasn-t-shown-up-yet-and-maybe-it-never-will/?.tsrc=rss",
-   "time": "2026-12-28T21:52:01+00:00",
-   "ko": "AWS 점유율 하락, 아직 문제는 안 보여요 (의견 글)"
+   "link": "https://finance.yahoo.com/video/googles-gemini-breach-can-ai-labs-protect-their-most-valuable-asset-221431581.html?.tsrc=rss",
+   "time": "2026-12-29T22:14:31+00:00",
+   "ko": "구글 제미나이 해킹, AI 회사가 핵심 자산을 지킬 수 있나"
+  },
+  {
+   "ticker": "MSFT",
+   "title": "Why IonQ's Sold-Out Year Doesn't Settle The Stock",
+   "source": "Yahoo Finance",
+   "link": "https://www.trefis.com/stock/ionq/articles/639811/why-ionq-s-sold-out-year-doesn-t-settle-the-stock/2026-12-29?.tsrc=rss",
+   "time": "2026-12-29T22:07:55+00:00",
+   "ko": "아이온큐, 올해 매진에도 주가는 미지수"
+  },
+  {
+   "ticker": "TSLA",
+   "title": "Cathie Wood Bet $5 Million on Herself at an Age When Most Americans Are Planning for Retirement",
+   "source": "Yahoo Finance",
+   "link": "https://247wallst.com/investing/2026/12/29/cathie-wood-bet-5-million-on-herself-at-an-age-when-most-americans-are-planning-for-retirement/?.tsrc=rss",
+   "time": "2026-12-29T22:07:16+00:00",
+   "ko": "캐시 우드, 자기 회사에 500만 달러 투자"
+  },
+  {
+   "ticker": "MSFT",
+   "title": "Oracle Stock Halved, Yet Buying Now May Be Early",
+   "source": "Yahoo Finance",
+   "link": "https://www.trefis.com/stock/orcl/articles/639813/oracle-stock-halved-yet-buying-now-may-be-early/2026-12-29?.tsrc=rss",
+   "time": "2026-12-29T21:58:34+00:00",
+   "ko": "오라클 주가 반토막, 지금 사기엔 이를 수도 (의견 글)"
+  },
+  {
+   "ticker": "GOOGL",
+   "title": "Update: US Equities Fall for Second Day as Alphabet Slides After Google Cyberattack",
+   "source": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/us-equities-fall-second-day-215506467.html?.tsrc=rss",
+   "time": "2026-12-29T21:55:06+00:00",
+   "ko": "구글 해킹에 알파벳 하락, 미국 증시 이틀째 약세"
   },
   {
    "ticker": "NVDA",
-   "title": "3 Healthcare Stocks to Buy for 2027 as Investors Rotate Out of AI",
+   "title": "Opinion: Renting Chips Is “Actually Positive for the Nvidia Model,” per Dan Ives. CoreWeave Holders Should Hope He’s Wrong",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/28/3-healthcare-stocks-to-buy-for-2027-as-investors-rotate-out-of-ai/?.tsrc=rss",
-   "time": "2026-12-28T21:52:01+00:00",
-   "ko": "AI에서 빠지는 돈, 2027년 헬스케어주 3개 (의견 글)"
+   "link": "https://www.tikr.com/blog/opinion-renting-chips-is-actually-positive-for-the-nvidia-model-per-dan-ives-coreweave-holders-should-hope-hes-wrong?ref=yahoofinance&tlnk=yf-261229-9qj73grj&.tsrc=rss",
+   "time": "2026-12-29T21:54:11+00:00",
+   "ko": "댄 아이브스 '칩 대여는 엔비디아에 긍정적' (의견 글)"
   },
   {
-   "ticker": "NVDA",
-   "title": "Is There a Future for NuScale Power (SMR) After Losing Romania?",
+   "ticker": "AVGO",
+   "title": "3 of My Favorite AI Stocks for 2027",
    "source": "Yahoo Finance",
-   "link": "https://www.fool.com/investing/2026/12/28/is-there-a-future-for-nuscale-power-smr-after-losing-romania/?.tsrc=rss",
-   "time": "2026-12-28T21:35:01+00:00",
-   "ko": "뉴스케일, 루마니아 사업 잃은 뒤 전망"
+   "link": "https://www.fool.com/investing/2026/12/29/3-of-my-favorite-ai-stocks-for-2027/?.tsrc=rss",
+   "time": "2026-12-29T21:50:02+00:00",
+   "ko": "2027년 좋아하는 AI주 3개 (의견 글)"
+  },
+  {
+   "ticker": "AAPL",
+   "title": "Trump: “Almost All Chips Are Made in China (Taiwan!).” Here’s the Downside Scenario for TSMC and Nvidia",
+   "source": "Yahoo Finance",
+   "link": "https://www.tikr.com/blog/trump-almost-all-chips-are-made-in-china-taiwan-heres-the-downside-scenario-for-tsmc-and-nvidia?ref=yahoofinance&tlnk=yf-261229-ffpm33m9&.tsrc=rss",
+   "time": "2026-12-29T21:48:40+00:00",
+   "ko": "트럼프 '거의 모든 칩은 대만산', TSMC 위험 시나리오"
   }
  ],
  "congress": {
   "filings": [
+   {
+    "name": "Hon. David J. Taylor",
+    "district": "OH02",
+    "filed": "2026-12-28",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038113.pdf"
+   },
+   {
+    "name": "Hon. Suzan K. DelBene",
+    "district": "WA01",
+    "filed": "2026-12-28",
+    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038077.pdf"
+   },
    {
     "name": "Hon. Dwight Evans",
     "district": "PA03",
@@ -2235,44 +2256,32 @@
     "district": "NY06",
     "filed": "2026-12-16",
     "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20021826.pdf"
-   },
-   {
-    "name": "Hon. William R. Timmons IV",
-    "district": "SC04",
-    "filed": "2026-12-15",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038054.pdf"
-   },
-   {
-    "name": "Hon. Gilbert Cisneros",
-    "district": "CA31",
-    "filed": "2026-12-15",
-    "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038026.pdf"
    }
   ],
   "pelosi": [],
-  "since": "2026-11-28"
+  "since": "2026-11-29"
  },
  "summary": [
-  "12/28 미국은 조금 내렸어요. 다우 −0.11%, S&P500 −0.16%, 나스닥 −0.38%. 반도체지수는 +0.84%였어요.",
-  "미국의 쿠바 공습과 반도체 수출통제법 발효 결정이 부담이었지만, 영향은 크지 않았어요. 유가는 1.3% 내렸어요.",
-  "10년물 금리는 5.03%로 그대로예요. 1월 금리 인상 예상도 그대로예요."
+  "12/29 미국은 이틀째 내렸어요. 다우 −0.05%, S&P500 −0.34%, 나스닥 −0.62%, 반도체지수 −1.94%.",
+  "10년물 금리가 한때 5.10%까지 올랐고 반도체 수출 규제 우려가 이어졌어요. 구글 해킹 소식에 알파벳도 내렸어요.",
+  "금리가 더 오르면 기술주 주가 하락 요인이에요. 1월 금리 인상 예상은 그대로예요."
  ],
  "night": {
   "candidates": [
    {
-    "symbol": "AVGO",
+    "symbol": "PLTR",
     "reason": "20일 신고가 돌파 + 깃발형 차트",
-    "close": 404.12
+    "close": 208.53
    },
    {
     "symbol": "META",
     "reason": "깃발형 차트 유지",
-    "close": 729.11
+    "close": 722.07
    },
    {
-    "symbol": "PLTR",
+    "symbol": "AVGO",
     "reason": "깃발형 차트",
-    "close": 206.82
+    "close": 397.98
    }
   ],
   "rules": [
@@ -2282,7 +2291,7 @@
    "장 시작 직후 15분은 지켜보기만 해요. 급등 추격은 하지 않아요.",
    "주문은 항상 직접 해요. 자동 주문은 쓰지 않아요."
   ],
-  "note": "12/28 종가 기준 지켜볼 후보예요. 매수 추천이 아니에요."
+  "note": "12/29 종가 기준 지켜볼 후보예요. 매수 추천이 아니에요."
  },
  "notes": [],
  "disclaimer": "참고용 정보이며 투자 권유가 아니에요. 자동 주문은 하지 않아요."
